@@ -2,45 +2,175 @@
  "slug": "posh-hair-studio-acworth",
  "name": "Posh Hair Studio of Acworth",
  "theme": "beauty",
- "eyebrow": "Hair salon \u00b7 Acworth, GA",
- "tagline": "Cuts, color and styling in a relaxed studio on Cobb Pkwy. Book your next appointment in a few taps.",
+ "eyebrow": "Hair salon \u00b7 Inside My Salon Suite \u00b7 Acworth, GA",
+ "tagline": "Master stylist Sandra Schell's private studio for cuts, color, balayage, keratin and updos. Book online in a few taps.",
  "highlights": [
-  "Book online",
-  "Open evenings",
-  "Cobb Pkwy, Acworth"
+  "Book online 24/7",
+  "Evening appointments Tue to Thu",
+  "Kid friendly, free parking"
  ],
- "about_title": "Your hair, done beautifully",
- "about": "Posh Hair Studio of Acworth is a welcoming salon on Cobb Pkwy for cuts, color and styling. Whether you need a fresh trim, a new color or a polished look for an event, the studio takes the time to get it right, with online booking and evening hours that fit a busy week.",
+ "about_title": "A private suite, a master stylist",
+ "about": "Posh Hair Studio is master stylist Sandra Schell's studio inside My Salon Suite on Cobb Pkwy in Acworth. It's a quiet, one-on-one space: no busy salon floor, just you and your stylist. Sandra does it all, from custom cuts and Deva curl cuts to color, highlights, balayage, color correction, keratin smoothing, perms and special-occasion updos. She also offers free hair topper consultations and fittings.",
  "menu": [
   {
-   "title": "Services",
-   "kicker": "Book your chair",
-   "note": "Call or book online for pricing and availability.",
+   "title": "Cuts & styling",
+   "kicker": "Haircuts",
    "items": [
     {
-     "name": "Women's cuts & styling"
+     "name": "Women's haircut",
+     "desc": "Custom cut for your style"
     },
     {
-     "name": "Color & highlights"
+     "name": "Women's haircut & blow-dry",
+     "desc": "Cut plus professional blowout and style"
     },
     {
-     "name": "Blowouts"
+     "name": "Deva Curl cut",
+     "desc": "Curl-friendly cutting method"
     },
     {
-     "name": "Treatments",
-     "desc": "Healthy, shiny hair"
+     "name": "Men's haircut"
     },
     {
-     "name": "Special occasion styles"
+     "name": "Kids' cuts",
+     "desc": "Boys and girls under 15"
     },
     {
-     "name": "Men's & kids' cuts"
+     "name": "Updo",
+     "desc": "Weddings, proms and events",
+     "price": "$80"
+    },
+    {
+     "name": "Conditioning treatment",
+     "desc": "Restores protein and moisture"
+    }
+   ]
+  },
+  {
+   "title": "Color",
+   "kicker": "Color & highlights",
+   "items": [
+    {
+     "name": "All-over color",
+     "desc": "Gray coverage or a new shade"
+    },
+    {
+     "name": "Gloss / toner"
+    },
+    {
+     "name": "Partial or full highlights",
+     "desc": "Foils placed where you want brightness"
+    },
+    {
+     "name": "Balayage",
+     "desc": "Soft, hand-painted color"
+    },
+    {
+     "name": "Color splash, cut & blowout",
+     "desc": "Root touch-up at crown and sides",
+     "price": "$105"
+    },
+    {
+     "name": "Color correction",
+     "desc": "With haircut and blowout"
+    },
+    {
+     "name": "Men's color"
+    }
+   ]
+  },
+  {
+   "title": "Smoothing & more",
+   "kicker": "Treatments",
+   "note": "Prices shown where listed on Posh Hair Studio's booking page. Please give 24 hours notice to cancel.",
+   "items": [
+    {
+     "name": "Kenra keratin smoothing",
+     "desc": "Cuts frizz for up to 60 shampoos",
+     "price": "$250"
+    },
+    {
+     "name": "Perm, haircut & blow-dry",
+     "price": "$125"
+    },
+    {
+     "name": "Hair topper consultation & fitting",
+     "price": "Free"
+    },
+    {
+     "name": "Brow and lip waxing"
     }
    ]
   }
  ],
  "phone": "(470) 313-4304",
  "email": "schellsandra@yahoo.com",
- "address": "3335 Cobb Pkwy NW, Acworth, GA 30101",
- "visit_title": "Book your next visit"
+ "address": "3335 Cobb Pkwy NW, Suite 202 (inside My Salon Suite), Acworth, GA 30101",
+ "visit_title": "Book your next visit",
+ "ctas": [
+  {
+   "label": "Book online",
+   "url": "https://www.vagaro.com/sandraschell/services"
+  }
+ ],
+ "why": [
+  "One-on-one in a private salon suite",
+  "Master stylist with color correction experience",
+  "Free hair topper consultations",
+  "Kid friendly, free parking, WiFi"
+ ],
+ "badge": "Master stylist",
+ "hours": [
+  [
+   "Tuesday to Thursday",
+   "10 AM - 7:30 PM"
+  ],
+  [
+   "Friday",
+   "9 AM - 5 PM"
+  ],
+  [
+   "Saturday to Monday",
+   "Closed"
+  ]
+ ],
+ "map_query": "3335 Cobb Pkwy NW, Acworth, GA 30101",
+ "stats": [
+  {
+   "n": "30+",
+   "label": "Services offered"
+  },
+  {
+   "n": "1",
+   "label": "Private one-on-one suite"
+  },
+  {
+   "n": "3",
+   "label": "Late nights a week"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I book?",
+   "a": "Book online any time through Vagaro, or call (470) 313-4304."
+  },
+  {
+   "q": "Where exactly are you?",
+   "a": "Inside My Salon Suite at 3335 Cobb Pkwy NW, Suite 202, Acworth. Free parking."
+  },
+  {
+   "q": "Do you do kids' cuts?",
+   "a": "Yes. Boys' and girls' cuts for kids under 15."
+  },
+  {
+   "q": "What payment do you take?",
+   "a": "Visa, MasterCard, Discover, American Express, cash and check."
+  },
+  {
+   "q": "What is your cancellation policy?",
+   "a": "Please give 24 hours notice to avoid a cancellation fee."
+  }
+ ],
+ "band_title": "Ready for a fresh look?",
+ "band_text": "Pick a time that works for you and book online in seconds."
 }

@@ -34,12 +34,12 @@
      "desc": "Names, monograms and logos"
     },
     {
-     "name": "Gifts",
-     "desc": "Personalized towels, blankets and more"
+     "name": "Embroidered gifts",
+     "desc": "Towels, aprons, lined bags and baby bibs"
     },
     {
-     "name": "Small business & teams",
-     "desc": "Logos on shirts and hats"
+     "name": "Custom shirts",
+     "desc": "Names and designs machine-embroidered on shirts"
     }
    ]
   }
@@ -47,5 +47,41 @@
  "phone": "(404) 626-7236",
  "email": "lucysom@yahoo.com",
  "area": "Acworth, GA",
- "visit_title": "Bring us your next project"
+ "visit_title": "Bring us your next project",
+ "why": [
+  "Careful, personal work on every piece",
+  "Local and home-based in Acworth",
+  "Alterations and custom embroidery in one place",
+  "Easy to reach by call or text"
+ ],
+ "stats": [
+  {
+   "n": "6",
+   "label": "Services"
+  },
+  {
+   "n": "1",
+   "label": "Text to get started"
+  },
+  {
+   "n": "100%",
+   "label": "Local to Acworth"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I get something altered?",
+   "a": "Call or text (404) 626-7236 with what you need. We'll set up a drop-off in Acworth and let you know timing."
+  },
+  {
+   "q": "Can you embroider a name on a gift?",
+   "a": "Yes. Towels, aprons, bags, baby bibs, shirts and more."
+  },
+  {
+   "q": "Do you have a storefront?",
+   "a": "We're a home-based business in Acworth. Drop-off and pickup details are shared when you reach out."
+  }
+ ],
+ "band_title": "Need it fixed or personalized?",
+ "band_text": "Send a quick text and we'll take care of it."
 }

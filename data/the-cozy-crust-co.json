@@ -89,5 +89,46 @@
   "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/780487060_17872649349632577_1120520910407874204_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tuiAydYp1ewQ7kNvwFMRei7&_nc_oc=Adr-LwFOOA6XvHMVZ_aPvPq8L7v47YapkkCWPJTsznOeuvJXYb7Iv_z-8aKM2oTpcs_SCveglQmbMc96d36RpO09&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV9KXFf9Mf5hEU122ay4uGZ2ueITcyOogajbOf7zVyQKQ&oe=6B20E450",
   "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/771119084_17870967717632577_6118847663288969610_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DcCnbrpZpr4Q7kNvwF91kLK&_nc_oc=Ado_2ToUtuM9Whz14AXetKRZbZpIqxCe2wjQkijvDzlVYM2njITnNH9-EHq2ok1hS7tKFMjDqMavVIoSobgW_vJ2&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUTKo2nmctfyJe2vWXstc-i4WmmAberxX8TkHYR87g9GQ&oe=6B20E194",
   "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/766357845_17870426094632577_7070969068092330339_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=0GWZOYL2TS0Q7kNvwHfmHUl&_nc_oc=AdoUFWf28rZ7A2cEG61JoG05ONVQGYjsma-oyjxvryyN5g_tWillK3-C46WvUDZSHJBUqp4HQnfOFhz_abGwA7U9&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXHqgIkqgmWb95BVPYcTXH7wyx0Y-VVrsj1uFIcsW-hig&oe=6B20F039"
- ]
+ ],
+ "stats": [
+  {
+   "n": "10",
+   "label": "Breads & cookies on the menu"
+  },
+  {
+   "n": "$6",
+   "label": "Loaves start at"
+  },
+  {
+   "n": "1",
+   "label": "New bread drop each week"
+  }
+ ],
+ "badge": "Made from scratch",
+ "why": [
+  "Sourdough, challah and sandwich loaves from scratch",
+  "Small batches, so everything is fresh",
+  "A new rotating menu every week",
+  "Easy online pre-order, pickup in Acworth"
+ ],
+ "faq": [
+  {
+   "q": "How does ordering work?",
+   "a": "Each week opens a new bread drop. Pre-order online before orders close, then pick up on your chosen day."
+  },
+  {
+   "q": "Where do I pick up?",
+   "a": "Pickup is in Acworth, near Citrine Way. The exact address is shared after you order."
+  },
+  {
+   "q": "Do you deliver?",
+   "a": "No, pickup only for now."
+  },
+  {
+   "q": "How do I hear about the next drop?",
+   "a": "Follow @thecozycrustco on Instagram, or sign up for email alerts on the order page."
+  }
+ ],
+ "band_title": "This week's bread drop",
+ "band_text": "Grab your favorite loaf before orders close."
 }

@@ -2,37 +2,125 @@
  "slug": "chosen-eats",
  "name": "Chosen Eats",
  "theme": "food",
- "eyebrow": "Food truck \u00b7 Acworth, GA",
- "tagline": "Hot, fresh food from the window. See the menu and find out where the truck is parked this week.",
+ "eyebrow": "Jamaican x Southern food truck \u00b7 Acworth, GA",
+ "tagline": "Bringing the heat with Jamaican spices and Southern comfort. From jerk chicken to smoked jerk BBQ ribs, the best of both worlds.",
  "highlights": [
-  "Food truck",
-  "Events & catering",
-  "Acworth and nearby"
+  "Jerk chicken \u00b7 Oxtails \u00b7 Brisket",
+  "Food truck + catering",
+  "Mild or spicy, pick your heat"
  ],
- "about_title": "Good food, wherever we park",
- "about": "Chosen Eats is a local food truck serving Acworth and the surrounding area. Find the truck at lunch spots, neighborhood nights and events, or book it for your next party, office lunch or celebration.",
+ "about_title": "Island flavor, Southern soul",
+ "about": "Chosen Eats is an Acworth food truck and catering business that mixes Jamaican spices with Southern comfort food. Think tender oxtail with rice and peas, steamed cabbage and sweet plantain, jerk chicken, smoked jerk BBQ ribs and BBQ brisket, plus crowd favorites like the Bang Bang Bowl. You'll find the truck at Truck & Tap, apartment communities, neighborhoods and festivals around Cobb County.",
  "menu": [
   {
-   "title": "Where's the truck this week?",
-   "kicker": "Schedule",
-   "note": "On a live site, this list updates in seconds from your phone, so regulars always know where to find you.",
+   "title": "Plates",
+   "kicker": "From the truck",
    "items": [
     {
-     "name": "Weekday lunch",
-     "desc": "Check Facebook for today's stop"
+     "name": "Oxtail plate",
+     "desc": "Tender oxtail, rice and peas, steamed cabbage, sweet plantain"
     },
     {
-     "name": "Weekend events",
-     "desc": "Festivals, breweries and neighborhood nights"
+     "name": "Jerk chicken",
+     "desc": "Classic Jamaican jerk, bringing the heat"
     },
     {
-     "name": "Private bookings",
-     "desc": "Parties, offices, churches and schools"
+     "name": "Jerk BBQ ribs",
+     "desc": "Smoked ribs with a jerk BBQ glaze"
+    },
+    {
+     "name": "BBQ brisket",
+     "desc": "Slow-smoked and tender"
+    },
+    {
+     "name": "Fried catfish",
+     "desc": "Crispy, Southern-style"
+    },
+    {
+     "name": "Bang Bang Bowl",
+     "desc": "Crowd favorite. Chicken or shrimp over rice and veggies, mild or spicy"
+    }
+   ]
+  },
+  {
+   "title": "Specials",
+   "kicker": "Watch for these",
+   "note": "The menu changes by stop. Check Instagram stories for today's menu.",
+   "items": [
+    {
+     "name": "Brisket quesadillas"
+    },
+    {
+     "name": "Brisket loaded fries"
     }
    ]
   }
  ],
  "email": "choseneatsfoodtruck@gmail.com",
  "area": "Acworth, GA and nearby",
- "visit_title": "Book the truck"
+ "visit_title": "Book the truck",
+ "ctas": [
+  {
+   "label": "See this week's stops",
+   "url": "https://www.instagram.com/thechoseneats/"
+  }
+ ],
+ "why": [
+  "Jamaican spices meet Southern comfort",
+  "Made with love, plate by plate",
+  "Mild or spicy: you pick the heat",
+  "Book the truck for parties, offices and communities"
+ ],
+ "badge": "Jamaican x Southern",
+ "gallery_title": "Fresh off the truck",
+ "stats": [
+  {
+   "n": "6",
+   "label": "Signature plates"
+  },
+  {
+   "n": "2",
+   "label": "Cuisines, one truck"
+  },
+  {
+   "n": "2",
+   "label": "Heat levels: mild or spicy"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where is the truck this week?",
+   "a": "We post every stop with dates and times on Instagram @thechoseneats. You'll often find us at Truck & Tap, apartment communities and local events."
+  },
+  {
+   "q": "Can I book you for an event?",
+   "a": "Yes. Email choseneatsfoodtruck@gmail.com with your date, location and headcount."
+  },
+  {
+   "q": "Is the food spicy?",
+   "a": "You choose. Many dishes come mild or spicy."
+  },
+  {
+   "q": "Do you do catering?",
+   "a": "Yes. Chosen Eats is a food truck and catering business."
+  }
+ ],
+ "band_title": "Hungry for something different?",
+ "band_text": "Catch the truck this week or bring Chosen Eats to your next event.",
+ "social": [
+  {
+   "label": "Instagram: @thechoseneats",
+   "url": "https://www.instagram.com/thechoseneats/"
+  }
+ ],
+ "photos": [
+  "https://www.instagram.com/p/DI5ZImLN96g/media/?size=l",
+  "https://www.instagram.com/p/DK2SH3AxO_d/media/?size=l",
+  "https://www.instagram.com/p/DH_50WBxYMG/media/?size=l",
+  "https://www.instagram.com/p/DHWUPxRx158/media/?size=l",
+  "https://www.instagram.com/p/DJZRwzaxVff/media/?size=l",
+  "https://www.instagram.com/p/DINQk3WRBXY/media/?size=l",
+  "https://www.instagram.com/p/DJHf39TRv4a/media/?size=l",
+  "https://www.instagram.com/p/DH3bWpOR8lU/media/?size=l"
+ ]
 }

@@ -16,7 +16,7 @@
   }
  ],
  "about_title": "BBQ for the tastebudz",
- "about": "Styles BBQ is pitmaster Greco Styles' food truck, rolling out of Cobb Pkwy in Kennesaw. You'll find the truck at lunch spots, campus food truck days and festivals like BBQ and Brews in Ball Ground, serving plates with two sides, sandwiches and wings. Planning an event? Book the truck or ask about catering.",
+ "about": "Styles BBQ is pitmaster Greco Styles' food truck, rolling out of Cobb Pkwy in Kennesaw. You'll find the truck at lunch spots, campus food truck days and festivals like BBQ and Brews in Ball Ground, serving plates with two sides, sandwiches and wings. Planning an event? Book the truck or ask about catering. Past stops include food truck Thursdays at GSU, the Pigs and Peaches Festival and the 4th of July fireworks in downtown Kennesaw.",
  "menu": [
   {
    "title": "Plates & sandwiches",
@@ -116,5 +116,46 @@
   5,
   2,
   3
- ]
+ ],
+ "stats": [
+  {
+   "n": "12",
+   "label": "Menu items"
+  },
+  {
+   "n": "2",
+   "label": "Sides with every plate"
+  },
+  {
+   "n": "1",
+   "label": "Truck full of smoke"
+  }
+ ],
+ "badge": "Good food, good vibes",
+ "why": [
+  "Smoked low and slow, made to order",
+  "Plates come with two sides",
+  "Find us at lunch spots, campus food truck days and festivals",
+  "Book the truck for your party, office or event"
+ ],
+ "faq": [
+  {
+   "q": "Where is the truck today?",
+   "a": "We post our stops on Facebook and Instagram. Follow @gstylesbbq so you never miss us."
+  },
+  {
+   "q": "Can I book the truck for an event?",
+   "a": "Yes. Call (770) 324-0919 or email tastebudzbygstyles@gmail.com with your date, location and headcount."
+  },
+  {
+   "q": "Do you cater?",
+   "a": "Yes. Ask about catering trays for parties, offices and family events."
+  },
+  {
+   "q": "What comes with a plate?",
+   "a": "Plates come with two sides. See the full menu above."
+  }
+ ],
+ "band_title": "Hungry yet?",
+ "band_text": "Catch the truck around Kennesaw or bring Styles BBQ to your next event."
 }

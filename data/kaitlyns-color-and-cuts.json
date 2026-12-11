@@ -10,7 +10,7 @@
   "New clients: ask about $10 off"
  ],
  "about_title": "Color that grows out beautifully",
- "about": "Kaitlyn specializes in dimensional color and lived-in blonding that looks great on day one and still looks great weeks later. She also does cuts, blowouts and men's cuts. You'll find her chair at Between the Shears Hair Salon and Barber Shop in downtown Acworth, Monday to Friday.",
+ "about": "Kaitlyn specializes in dimensional color and lived-in blonding that looks great on day one and still looks great weeks later. She also does cuts, blowouts and men's cuts. You'll find her chair at Between the Shears Hair Salon and Barber Shop in downtown Acworth, Monday to Friday. Between the Shears is a women-owned salon and barber shop in downtown Acworth, rated 5.0 on Google.",
  "menu": [
   {
    "title": "Services",
@@ -50,5 +50,45 @@
  "phone": "(470) 305-9648",
  "email": "kaitlyngeyer@yahoo.com",
  "address": "4138 S Main St, Acworth, GA 30101",
- "visit_title": "Call or text to book"
+ "visit_title": "Call or text to book",
+ "why": [
+  "Color that grows out softly, fewer touch-ups",
+  "Honest pricing, posted up front",
+  "Relaxed downtown Acworth salon",
+  "Easy booking by call or text"
+ ],
+ "stats": [
+  {
+   "n": "$25",
+   "label": "Men's cuts"
+  },
+  {
+   "n": "5",
+   "label": "Days a week"
+  },
+  {
+   "n": "3",
+   "label": "Hours for a full foil"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I book with Kaitlyn?",
+   "a": "Call or text (470) 305-9648."
+  },
+  {
+   "q": "What is lived-in blonding?",
+   "a": "Soft, blended blonde that grows out naturally, so you can go longer between appointments."
+  },
+  {
+   "q": "How much is a full foil?",
+   "a": "A full foil with base color is $170 and takes about 3 hours. Final price depends on hair length and thickness."
+  },
+  {
+   "q": "Where are you?",
+   "a": "Inside Between the Shears Hair Salon and Barber Shop, 4138 S Main St, Acworth. Monday to Friday, 9 AM to 4:30 PM."
+  }
+ ],
+ "band_title": "Ready to go blonder?",
+ "band_text": "Text Kaitlyn to grab your spot this week."
 }

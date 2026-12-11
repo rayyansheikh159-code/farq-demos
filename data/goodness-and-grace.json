@@ -2,36 +2,72 @@
  "slug": "goodness-and-grace",
  "name": "Goodness & Grace",
  "theme": "bakery",
- "eyebrow": "Home bakery \u00b7 Acworth, GA",
- "tagline": "Homemade breads and sweet treats, baked fresh to order. Pre-order this week's bake and pick up in Acworth.",
+ "eyebrow": "Boutique bakes & bites \u00b7 Acworth, GA",
+ "tagline": "Custom cakes, hand-decorated sugar cookies, cupcakes and banana bread. Discover the goodness, served with grace.",
  "highlights": [
-  "Pre-orders",
-  "Banana bread with mini chocolate chips",
-  "Made from scratch"
+  "100% recommend on Facebook (33 reviews)",
+  "The Grace Case: open weekends",
+  "Delivery, pickup and pop-ups"
  ],
- "about_title": "Baked with love, shared with grace",
- "about": "Goodness & Grace is a home bakery in Acworth baking small batches of comforting favorites, like banana bread loaded with mini chocolate chips. Watch for pre-order windows, reserve yours, and pick it up fresh.",
+ "about_title": "Every bite, made with care",
+ "about": "Goodness & Grace is a boutique bakery in Acworth run by baker and cookie artist April. We blend traditional recipes with modern skill to make specialty bakes, custom cakes, cupcakes, cookie cakes and hand-decorated sugar cookies for birthdays, baby showers, weddings and holidays. Swing by The Grace Case, our self-serve bakery stand, for banana bread by the slice and weekend treats, or let us cater your holiday meal.",
  "menu": [
   {
-   "title": "Favorites",
-   "kicker": "Menu",
-   "note": "Menu changes with each pre-order. Message to reserve yours.",
+   "title": "Cakes",
+   "kicker": "Celebrate",
+   "note": "Holiday pre-sale prices shown. Custom cake pricing depends on size and design.",
    "items": [
     {
-     "name": "Banana bread",
-     "desc": "Moist, with mini chocolate chips"
+     "name": "Classic cakes",
+     "desc": "Red velvet with American buttercream, Very Vanilla, or chocolate",
+     "price": "$38"
     },
     {
-     "name": "Seasonal loaves",
-     "desc": "Rotating flavors"
+     "name": "Premium cakes",
+     "desc": "White chocolate peppermint, sugar plum, or cookie butter",
+     "price": "$45"
     },
     {
-     "name": "Sweet treats",
-     "desc": "Cookies and bars for gifts and parties"
+     "name": "Custom cakes",
+     "desc": "Birthdays, showers and weddings, with tastings to pick your flavors"
     },
     {
-     "name": "Custom orders",
-     "desc": "Holidays, teachers and party trays"
+     "name": "Cookie cakes & cupcakes"
+    }
+   ]
+  },
+  {
+   "title": "Cookies & treats",
+   "kicker": "Sweet things",
+   "items": [
+    {
+     "name": "Hand-decorated sugar cookies",
+     "desc": "Custom sets for holidays, parties and gifts"
+    },
+    {
+     "name": "Holiday treat boxes",
+     "desc": "A little something for everyone",
+     "price": "$55 / $90"
+    },
+    {
+     "name": "Strawberry Crunch",
+     "desc": "A customer favorite"
+    }
+   ]
+  },
+  {
+   "title": "Banana bread",
+   "kicker": "House favorite",
+   "items": [
+    {
+     "name": "By the slice at The Grace Case",
+     "desc": "Mini chocolate chip, pecan or walnut",
+     "price": "$4"
+    },
+    {
+     "name": "Whole loaf, pre-order",
+     "desc": "Mini chocolate chip or pecan",
+     "price": "$16"
     }
    ]
   }
@@ -39,5 +75,101 @@
  "phone": "678-296-1540",
  "email": "goodnessngrace23@gmail.com",
  "area": "Acworth, GA (pre-order pickup)",
- "visit_title": "Reserve your loaf"
+ "visit_title": "Reserve your loaf",
+ "ctas": [
+  {
+   "label": "Call or text to order",
+   "url": "tel:6782961540"
+  },
+  {
+   "label": "Follow on Facebook",
+   "url": "https://www.facebook.com/people/Goodness-Grace/61553633087549/"
+  }
+ ],
+ "why": [
+  "Custom cakes with flavor and icing tastings",
+  "Hand-decorated sugar cookies for every occasion",
+  "The Grace Case self-serve stand on weekends",
+  "Delivery, pickup, pop-ups and holiday catering"
+ ],
+ "badge": "100% recommended",
+ "gallery_title": "Made by hand",
+ "reviews": [
+  {
+   "text": "Goodness and Grace has catered our Thanksgiving for the past three years. The BEST Thanksgiving food we've ever had!",
+   "src": "Brittany W., Facebook"
+  },
+  {
+   "text": "The cake was moist, decorated nicely and delicious! They worked in my last minute order.",
+   "src": "Becky P., Facebook"
+  },
+  {
+   "text": "We had so much fun sampling cake flavors and icing combos. It was such a hit with all our friends.",
+   "src": "Jessie P., Facebook"
+  },
+  {
+   "text": "If you haven't tried the Strawberry Crunch you are really missing out. Everything I got was so good!",
+   "src": "Angie B., Facebook"
+  },
+  {
+   "text": "The most beautiful baby shower cake, cupcakes and cookies. It's worth the drive!",
+   "src": "Morgan H., Facebook"
+  }
+ ],
+ "hours": [
+  [
+   "The Grace Case",
+   "Saturday & Sunday, 10 AM - 8:30 PM"
+  ],
+  [
+   "Custom orders",
+   "Call, text or message any time"
+  ]
+ ],
+ "stats": [
+  {
+   "n": "6.6K",
+   "label": "Facebook followers"
+  },
+  {
+   "n": "100%",
+   "label": "Recommend us"
+  },
+  {
+   "n": "33",
+   "label": "Facebook reviews"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I order a custom cake or cookies?",
+   "a": "Call or text 678-296-1540, email goodnessngrace23@gmail.com, or message us on Facebook."
+  },
+  {
+   "q": "What is The Grace Case?",
+   "a": "Our self-serve bakery stand in Acworth, stocked with banana bread slices and treats. It's open weekends, and we post the menu on Facebook."
+  },
+  {
+   "q": "Do you deliver?",
+   "a": "Yes. We offer delivery, pickup and pop-ups."
+  },
+  {
+   "q": "Do you cater holiday meals?",
+   "a": "Yes. Ask about holiday catering, like Thanksgiving dinner."
+  }
+ ],
+ "band_title": "Planning something sweet?",
+ "band_text": "Tell us about your celebration and we'll make it special.",
+ "social": [
+  {
+   "label": "Facebook: Goodness & Grace",
+   "url": "https://www.facebook.com/people/Goodness-Grace/61553633087549/"
+  }
+ ],
+ "photos": [
+  "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/939720989_122271706478121102_3405161903817329322_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1220&ctp=s2048x1220&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=kHtPjf17Zw8Q7kNvwHWBkcv&_nc_oc=AdpthoduiW9wikyFOc70awe_6f8HojS5r2nhrYfyz7L4EVnVzW8fus-jo2vYwyO2jUiYsgMGpvRVLGJcViqzO3uh&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=eSDN1ss9JBltFj1yceprSA&_nc_ss=79389&oh=00_AQVu8z1NdKMyVM4LBmd8Dnb49XrMtzkFuXnjEiXx00lCdQ&oe=6B220CF3",
+  "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/939650459_122271706364121102_2428585430839296670_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=w8GCnZUaotgQ7kNvwHcX9C2&_nc_oc=Adrs-2mkkTvJ_tABj9ppDKY4gH8UAp_8p1IR_eRKq4kgDHWzUi4y--1rt0DhyRNG0FqwVVrlnOsx5FgbMpu2LAyL&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=BQA5GRJxD1m_bI7ddlAmIw&_nc_ss=79389&oh=00_AQWdI333VZ2UTLjfGB05z1ZVRj5xhSdoMKTsQhPAgAcztg&oe=6B221087",
+  "https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/939704926_122271706052121102_321993241265869809_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1664&ctp=s2048x1664&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=o5yVeXT2Z40Q7kNvwFoW0uI&_nc_oc=Ado-O5MpSViGdXhvRxIs1Z3WM6KzKvxNW45cp3n1n0P97I9QJmc0VUsWIRyWzP-ZmqA1yAfKIRt5Kt4Qd1k4mjxW&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=nEmyyZ6kez_A_Cp4FaDC0g&_nc_ss=79389&oh=00_AQXEcV58W77ATHsVBDoF9jaxgDd696Stsek-SsZE9Rq7UA&oe=6B21EF67",
+  "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/939720029_122271706394121102_1581223023914346863_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Hnw6zL5QBQEQ7kNvwHrnBil&_nc_oc=AdqrHcbuXiqYip8DRB-4sGsBBLJLoC0SMFolP6sQR0nXchvw85YPFFjBja54bbu5-k5RLcQMAF2-QsEpCrHcN7vG&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=_xQMrEO_CddQNhl_1eGaWw&_nc_ss=79389&oh=00_AQW7LbgNukYlnC6SIRzy7xzgTLIr_He7Fi7T9wJ0zeLjCA&oe=6B221C43"
+ ]
 }

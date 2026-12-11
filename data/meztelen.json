@@ -2,8 +2,8 @@
  "slug": "meztelen",
  "name": "Meztelen Pastries & Bakery",
  "theme": "bakery",
- "eyebrow": "European cottage bakery \u00b7 Kennesaw, GA",
- "tagline": "Authentic European pastries and breads, baked in small batches by pastry chef Melanie Bagyi.",
+ "eyebrow": "Hungarian-American cottage bakery \u00b7 Kennesaw, GA",
+ "tagline": "Authentic European pastries and breads, from Hungarian strudel to beigli, baked in small batches by Melanie Bagyi.",
  "highlights": [
   "Always organic and/or non-GMO",
   "Never bromated, bleached or enriched flour",
@@ -11,33 +11,113 @@
  ],
  "ctas": [
   {
-   "label": "Order on Instagram",
+   "label": "Place an order",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdyFzTSPd3mJ5F0Djo_gUQ76ZX3sDdy0OHiYK0kGyu8nxgctw/viewform"
+  },
+  {
+   "label": "Follow on Instagram",
    "url": "https://www.instagram.com/_meztelen"
   }
  ],
- "about_title": "Real European pastry, right here in Kennesaw",
- "about": "Meztelen is a cottage food home bakery run by owner and self-taught pastry chef Melanie Bagyi. Every bake uses carefully curated ingredients: always organic and/or non-GMO, and never bromated, bleached or enriched flour. From weekly pastry drops to wedding dessert tables, everything is made by hand in small batches.",
+ "about_title": "Meztelen means \"naked\" in Hungarian",
+ "about": "And that's the idea: bare, honest ingredients. Meztelen is a Hungarian-American cottage food home bakery in Kennesaw, run by owner and self-taught pastry chef Melanie Bagyi. Every bake is always organic and/or non-GMO, and never uses bromated, bleached or enriched flour. Think apple strudel, Gerbeaud and Esterhazy slices, walnut beigli and fresh challah, made by hand in small batches for weekly orders, farmers' markets, holidays and events.",
  "menu": [
   {
-   "title": "What we bake",
-   "kicker": "Menu",
-   "note": "Menu changes with each bake. Follow on Instagram for this week's lineup.",
+   "title": "Hungarian classics",
+   "kicker": "From the old country",
    "items": [
     {
-     "name": "European pastries",
-     "desc": "Flaky, buttery, made from scratch"
+     "name": "Apple strudel",
+     "desc": "Hand-stretched dough, apples, lemon zest"
     },
     {
-     "name": "Artisan breads",
-     "desc": "Clean ingredients, no bleached or enriched flour"
+     "name": "Cherry strudel",
+     "desc": "Cherries, cinnamon and clove"
     },
     {
-     "name": "Weddings & events",
-     "desc": "Dessert tables and pastry spreads for your big day"
+     "name": "Farmer's cheese strudel",
+     "desc": "Farmer's cheese, sour cream, lemon zest"
     },
     {
-     "name": "Custom orders",
-     "desc": "Message ahead for parties and gifts"
+     "name": "Gerbeaud slice",
+     "desc": "Walnuts, apricot jam, dark chocolate"
+    },
+    {
+     "name": "Esterhazy slice",
+     "desc": "Walnut layers, white and dark chocolate"
+    },
+    {
+     "name": "Walnut roll (beigli)",
+     "desc": "Classic holiday roll, cinnamon and clove"
+    },
+    {
+     "name": "Pecan roll (beigli)",
+     "desc": "Pecans and orange zest"
+    },
+    {
+     "name": "Farmer's cheese bundle",
+     "desc": "Flaky pastry with farmer's cheese"
+    }
+   ]
+  },
+  {
+   "title": "Pastries & sweets",
+   "kicker": "Treats",
+   "items": [
+    {
+     "name": "Chocolate swirl",
+     "desc": "Puff pastry or farmer's cheese dough, hazelnut chocolate"
+    },
+    {
+     "name": "Apple pie slice",
+     "desc": "Apples, walnuts, cinnamon"
+    },
+    {
+     "name": "Cherry pie slice",
+     "desc": "Cherries, walnuts, cinnamon"
+    },
+    {
+     "name": "Frosted donut",
+     "desc": "Vanilla or chocolate frosted"
+    },
+    {
+     "name": "Cinnamon roll",
+     "desc": "Soft, buttery, cinnamon swirl"
+    },
+    {
+     "name": "Lamington",
+     "desc": "Sponge cake, cocoa and coconut"
+    },
+    {
+     "name": "Crepe",
+     "desc": "Thin and tender"
+    },
+    {
+     "name": "Almond bar / Pecan bar",
+     "desc": "Buttery bars with maple and nuts"
+    }
+   ]
+  },
+  {
+   "title": "Breads",
+   "kicker": "Fresh loaves",
+   "note": "Every item has a full ingredient and allergen list. Menu changes with each bake.",
+   "items": [
+    {
+     "name": "Challah",
+     "desc": "Classic or chocolate"
+    },
+    {
+     "name": "Artisan white bread",
+     "desc": "Simple, clean ingredients"
+    },
+    {
+     "name": "Jalape\u00f1o cheddar bread",
+     "desc": "A little heat, lots of cheese"
+    },
+    {
+     "name": "Brioche buns",
+     "desc": "Fruit or chocolate chip"
     }
    ]
   }
@@ -54,6 +134,10 @@
   {
    "label": "Facebook: Meztelen Pastries & Bakery",
    "url": "https://www.facebook.com/people/Meztelen-Pastries-Bakery/61569067552289/"
+  },
+  {
+   "label": "Join the email list",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSc3CmmjnsVPHAyc8-Goky4vgufRxbiJnHRGtBdGySllHZGjBQ/viewform"
   }
  ],
  "photos": [
@@ -71,5 +155,50 @@
   3,
   5,
   1
- ]
+ ],
+ "why": [
+  "Always organic and/or non-GMO",
+  "Never bromated, bleached or enriched flour",
+  "Old-world Hungarian and European recipes",
+  "Full ingredient list for every item"
+ ],
+ "badge": "Organic \u00b7 Non-GMO",
+ "stats": [
+  {
+   "n": "24",
+   "label": "Menu items"
+  },
+  {
+   "n": "100%",
+   "label": "Organic or non-GMO"
+  },
+  {
+   "n": "0",
+   "label": "Bleached or bromated flour"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I order?",
+   "a": "Fill out the order form (button at the top), or message @_meztelen on Instagram."
+  },
+  {
+   "q": "Where do I pick up?",
+   "a": "Orders are picked up in Kennesaw. Details are shared when you order."
+  },
+  {
+   "q": "Do you list ingredients and allergens?",
+   "a": "Yes. Every item has a full ingredient list and allergens (wheat, milk, egg, tree nuts)."
+  },
+  {
+   "q": "Do you do weddings and events?",
+   "a": "Yes. Reach out by email at meztelenllc@gmail.com for dessert tables and pastry spreads."
+  },
+  {
+   "q": "Is this a licensed bakery?",
+   "a": "Meztelen is a Georgia cottage food operation. Cottage food bakeries are not subject to state food safety inspections."
+  }
+ ],
+ "band_title": "Taste real European pastry",
+ "band_text": "Order this week's bake, or catch Meztelen at the farmers' market."
 }
