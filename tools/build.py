@@ -22,6 +22,8 @@ def photos(d, slug):
     for i, src in enumerate(d.get("photos", []), 1):
         local = os.path.join(ROOT, slug, "img", f"{i}.jpg")
         out.append(f"img/{i}.jpg" if os.path.exists(local) else src)
+    if d.get("use"):  # optional: photo numbers to show, in order (first = hero)
+        out = [out[i-1] for i in d["use"] if 0 < i <= len(out)]
     return out
 
 def build(path):
