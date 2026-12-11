@@ -53,15 +53,23 @@
  "gallery_title": "From our chairs",
  "reviews": [
   {
+   "text": "A one-stop-shop where you can get pampered and some nice apparel in one visit.",
+   "src": "Google review"
+  },
+  {
+   "text": "Bre did my box braids and they were done quickly and beautifully.",
+   "src": "Google review"
+  },
+  {
+   "text": "Tammie is so personable. The staff treats you as part of the family.",
+   "src": "Google review"
+  },
+  {
+   "text": "Tammi worked with my mixed kids' hair texture. It's hard to find good braiders in Acworth.",
+   "src": "Google review"
+  },
+  {
    "text": "Great work and great service, will return.",
-   "src": "Google review"
-  },
-  {
-   "text": "The staff here is very friendly and treats you as part of the family.",
-   "src": "Google review"
-  },
-  {
-   "text": "Also, great prices and selections/sizes on clothing.",
    "src": "Google review"
   }
  ],
@@ -76,13 +84,106 @@
   "https://lh3.googleusercontent.com/grass-cs/AABkmLen6oX9cFy4sK3u0PDKhfIYLv5oQHPkiIfTmJxqgz2zIaKBSzsRfLxa6fUJtvYMlFWMerEp36YGHT7nIKNDC3rrTrZ-I3edCH4inGC3QaO9RhTZZlsWRU5o06IcVyofvmg5QJs=w1600",
   "https://lh3.googleusercontent.com/grass-cs/AABkmLeIMCIRi8ojDVje5C33UkrYZrOpBVYfYqwUDUgDDaRfSQInj7uqqLFNSEHI3WMXeWJRXOft19ohVj_0eH3n5hyRIGKXF9a7QTaheZqJyOTuQhBD1ww0Tr1QjwbSJUXmbiNLn_vhow=w1600",
   "https://lh3.googleusercontent.com/grass-cs/AABkmLcG5oXPTKY3tSwXOgoEwIbLXSkbwTTIURxmHnFKoc1q3kjlGZFMMdlao_Ab6VGrBMnsQcpDByhYmFJWySzSUjwCR_g7ZUVrnh6egU1p2QX_V9mh4G7CiyvUMl6La7Dl5FP6t-s=w1600",
-  "https://lh3.googleusercontent.com/grass-cs/AABkmLciJ8NdNpD9jjb_1GYCmP0_udHHPQuy5Tfrh9tsmhDSAUrlTmSxnWeZv1rXjRgTwsGFGeGiGrLA7-Sy6JuudFOrZNZIXEVC9uFpm-zbBe8BYg9uuK3SpeU--s1DOJIBUXM0FY4rvA=w1600"
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLciJ8NdNpD9jjb_1GYCmP0_udHHPQuy5Tfrh9tsmhDSAUrlTmSxnWeZv1rXjRgTwsGFGeGiGrLA7-Sy6JuudFOrZNZIXEVC9uFpm-zbBe8BYg9uuK3SpeU--s1DOJIBUXM0FY4rvA=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7-JzMdec-mSXTylB0131BdgZQY7MAalgLvsSyWkcfyX8M6yYPD07-W2SR_1ECQjkcg3nv6InjPsrqcOojYwUaIjJ9vzZZmNTG2ABETQRW_emuQP2VWEIyBvkK0bjzp6diR9SPoKw=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6YvG6mVQSYQX0smp9oP2GBAJCBKDgd0uedPXN4DfyN_UZ6NgM0qgk3Znmy_DBEdecygUmdyPGd-FjNv_Aq1vi609xj7fsOlDDwy4z9jjMiS1u2IKoiX2b9A65yC-ZiAL2-cwEr=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb40IOl4N3GFqqx2qrzUo7Ln4EQr3BYYsI1hynZb_FNLu0MtoKYLf-_Y2eAEZQBpqt6ZuHLzS2ppL55-TcrOVl-UK4TfkDQKvsGoK9tZzvgWN1NcE0ZKQwd0uZQrlalmsHYd0No=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7W5ztck6nVVMdw4nsHCCN34fjI0G2nVRk1oAwTXZnxip9astOddr5T4jefsVEOtc-WywGwFVeUVLqYM0r5oduMxLKROK_SOLJd5rPh3a9hZQTFrl8bNt_4XLbN3p2PwUdm1ISc=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5bzhW0TT6UAhNNErESEyr_3s7qIYVHoHxCjixkntdGt3EQ4Xd2zyPwhSOqTl6ANVExdUlV-Sl55kiZfQgPWiFRupqo-qkdcFoLopfi-1XHCxV-geP3hqjcrOcNBzA7do_aG6KDig=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4rewQaEPzwOGJYoAC1MhXdq3XdNbhdpMh25CY_TLmLKC2TYoU9QBe-G3KYOlD73UjwAxVaXQfCC2wyVw97Hyxs1zBC_Ajcml-po_H_mZpiO7SdoNZlXpXFvRbBrxn3M7oyZKqK=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4F2dYgTGqsUp75e_ZbVFzRthZFBNR4zEJ84_kTideDI6ScHlqUf4inxQ4rotwZwra8PrWDvYRnRGxsIHNQTiLelfY7n6d6KWwKriSQ3G3iy_o3dkLYqTsRkvWMfykqi0KUuIWN=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb79XgysYAywkEdIuE2SyxQ1CZt3PaMTRdIhcD8bZMfSpj67fM-JeIxzdhYlcLQIHpvT35pH5vHTMFGl5IyCFGOyLo2IuQBbZolFMu5GjgbyRH33YXZM3CXmh2uQy9CdXKFYeGH2=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7IwQ6mDhB3y3p-HF13bBM8ONqfWZ0ry0Rk4WNs44ZPAFB3YkwLPKsOGY0MpQ-ALudu0K1vx_HBUVpdHM1MWravbExYMZbfQLZUhMFbXeSdgFZywv_z6MhwnPQmFLq37lrVxyI_3w=w1600",
+  "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4kW_dVi8STjRIZtYCw3t4sHhACOr6oY4ab6Jwm2IJKoROltFaj6U_E9nflxA9T5ZmwL6eG0Ze4E4-NtY0APnNTLP1u_ao-Qhkw4zUPqaFIHgy-T8wtdYIVDVSJuXL38o1VKxYb=w1600"
  ],
  "use": [
   6,
   1,
   2,
   3,
-  4
- ]
+  4,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "rating": "4.3",
+ "review_count": "66 Google reviews",
+ "stats": [
+  {
+   "n": "4.3",
+   "label": "Google rating"
+  },
+  {
+   "n": "66",
+   "label": "Google reviews"
+  },
+  {
+   "n": "3",
+   "label": "Salon, barber & boutique"
+  }
+ ],
+ "badge": "Salon + barber + boutique",
+ "why": [
+  "Stylists who treat you like family",
+  "Braids, locs, cuts and color under one roof",
+  "Kid-friendly, all hair textures welcome",
+  "Shop the Sheartique boutique while you're here"
+ ],
+ "hours": [
+  [
+   "Monday",
+   "Closed"
+  ],
+  [
+   "Tuesday",
+   "10 AM - 4 PM"
+  ],
+  [
+   "Wednesday",
+   "10 AM - 4 PM"
+  ],
+  [
+   "Thursday",
+   "10 AM - 4 PM"
+  ],
+  [
+   "Friday",
+   "9 AM - 4 PM"
+  ],
+  [
+   "Saturday",
+   "9 AM - 5 PM"
+  ],
+  [
+   "Sunday",
+   "Closed"
+  ]
+ ],
+ "faq": [
+  {
+   "q": "How do I book?",
+   "a": "Call (770) 635-7214 to book with Tammie, Bre or another stylist."
+  },
+  {
+   "q": "Do you do kids' hair?",
+   "a": "Yes. Our stylists work with kids and every hair texture."
+  },
+  {
+   "q": "What is Sheartique?",
+   "a": "Our boutique inside the salon, with tops, bottoms, outerwear and accessories. You can also shop at sheartique.com."
+  },
+  {
+   "q": "Where are you?",
+   "a": "3450 Acworth Due West Rd, Suite 320, Kennesaw, GA 30144."
+  }
+ ],
+ "band_title": "Ready for your next look?",
+ "band_text": "Braids, locs, cuts and a little shopping, all in one visit."
 }
