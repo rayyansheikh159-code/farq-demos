@@ -1,0 +1,54 @@
+{
+ "slug": "kaitlyns-color-and-cuts",
+ "name": "Kaitlyn's Color & Cuts",
+ "theme": "beauty",
+ "eyebrow": "Hair color & cuts \u00b7 Acworth, GA",
+ "tagline": "Dimensional, lived-in blonding, color and cuts by Kaitlyn, inside Between the Shears on South Main Street.",
+ "highlights": [
+  "Lived-in blonding",
+  "Color \u00b7 Cuts \u00b7 Blowouts",
+  "New clients: ask about $10 off"
+ ],
+ "about_title": "Color that grows out beautifully",
+ "about": "Kaitlyn specializes in dimensional color and lived-in blonding that looks great on day one and still looks great weeks later. She also does cuts, blowouts and men's cuts. You'll find her chair at Between the Shears Hair Salon and Barber Shop in downtown Acworth, Monday to Friday.",
+ "menu": [
+  {
+   "title": "Services",
+   "kicker": "Book your chair",
+   "note": "Prices from Kaitlyn's public posts. Final price depends on hair length and thickness.",
+   "items": [
+    {
+     "name": "Full foil with base color",
+     "desc": "About 3 hours",
+     "price": "$170"
+    },
+    {
+     "name": "Lived-in blonding",
+     "desc": "Soft, dimensional, low-maintenance"
+    },
+    {
+     "name": "Root touch-up",
+     "desc": "Keep your color fresh"
+    },
+    {
+     "name": "Women's cut & blowout"
+    },
+    {
+     "name": "Men's haircut",
+     "desc": "About 35 minutes",
+     "price": "$25"
+    }
+   ]
+  }
+ ],
+ "hours": [
+  [
+   "Monday to Friday",
+   "9:00 AM to 4:30 PM"
+  ]
+ ],
+ "phone": "(470) 305-9648",
+ "email": "kaitlyngeyer@yahoo.com",
+ "address": "4138 S Main St, Acworth, GA 30101",
+ "visit_title": "Call or text to book"
+}

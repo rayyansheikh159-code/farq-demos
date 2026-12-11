@@ -1,0 +1,70 @@
+{
+ "slug": "georgia-auto-crew",
+ "name": "Georgia Auto Crew",
+ "theme": "auto",
+ "eyebrow": "Used cars \u00b7 Paint & body \u00b7 Acworth, GA",
+ "tagline": "Quality pre-owned cars at fair prices, with personal service, plus paint and collision repair on the same lot.",
+ "highlights": [
+  "Paint & body shop rated 4.9 on Google (37 reviews)",
+  "Buy \u00b7 Sell \u00b7 Trade",
+  "Bells Ferry Rd, Acworth"
+ ],
+ "about_title": "Buy, sell and fix, all in one place",
+ "about": "Georgia Auto Crew buys and sells used cars, SUVs and sedans in Acworth, with affordable prices and personal service. On the same lot, Georgia Auto Painting handles collision repair, scratch and dent repair, and full paint jobs, so the crew can get your car looking right before or after you drive it home.",
+ "menu": [
+  {
+   "title": "What we do",
+   "kicker": "Services",
+   "items": [
+    {
+     "name": "Used car sales",
+     "desc": "Hondas, SUVs, sedans and more, ready to drive"
+    },
+    {
+     "name": "We buy cars",
+     "desc": "Sell or trade in your current vehicle"
+    },
+    {
+     "name": "Collision repair",
+     "desc": "Accident damage fixed right"
+    },
+    {
+     "name": "Paint jobs",
+     "desc": "Full repaints and color matching"
+    },
+    {
+     "name": "Scratch & dent repair",
+     "desc": "Fast turnaround on small fixes"
+    },
+    {
+     "name": "Commercial vehicles",
+     "desc": "Vans and work trucks welcome"
+    }
+   ]
+  }
+ ],
+ "gallery_title": "Work from the shop",
+ "reviews": [
+  {
+   "text": "Excellent job and great service, good prices.",
+   "src": "Google review, Georgia Auto Painting"
+  },
+  {
+   "text": "They offer competitive prices and have a friendly and knowledgeable staff.",
+   "src": "Google review, Georgia Auto Painting"
+  },
+  {
+   "text": "They provide extra services as well for a good price.",
+   "src": "Google review, Georgia Auto Painting"
+  }
+ ],
+ "phone": "(678) 927-8397",
+ "email": "georgiaautopaintingcrew@gmail.com",
+ "address": "5733 Bells Ferry Rd, Acworth, GA 30102",
+ "visit_title": "Come see the lot",
+ "photos": [
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLepYdULfQkw8sDGZOBrvzdOcB8F7MB_7hCf_wqTMk3gZm1bug91Qbh4YuWAcZB3QTRw0DpLD0W4J3GJE8bZxK9WWwJNa-hlfWsqHjDwmB_HlsD_h3_frq0Z8uCKGSerGD8YvQ4=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLfJqKqp4e6FiKpOOJ0yPnCQY8IjAT3Cu1ej1sx1NR7A0uOuEt1K9K9ITrROjBlLISmom9_FGkRFIhIbuiQMc3bG5-J7lMZpdzywuLoC0LXFnckCjlPq2jHFVTC7BBHtpeCpa98=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLeaNUofSL9UoXx6sW7y6JqWM9TCDw2ymrtFjuj3YXv3un7XNARuInAR0QydhIbOTUjSc09_M93QkAKKyXA2cqek7-jRu0JwYlSaphmFPoTiOH0rn9jrebeR6ubXhQOAxfMsvQc0=w1600"
+ ]
+}

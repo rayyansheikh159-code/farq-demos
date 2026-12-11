@@ -1,0 +1,87 @@
+{
+ "slug": "global-auto-films",
+ "name": "Global Auto Films",
+ "theme": "auto",
+ "eyebrow": "PPF \u00b7 Tint \u00b7 Wraps \u00b7 Kennesaw, GA",
+ "tagline": "Professional automotive restyling. Color-change wraps, paint protection film, ceramic coating and window tint.",
+ "highlights": [
+  "5.0 on Google (13 reviews)",
+  "Chrome & color-change wraps",
+  "Quick turnaround"
+ ],
+ "ctas": [
+  {
+   "label": "See recent builds",
+   "url": "https://www.instagram.com/globalautofilm"
+  }
+ ],
+ "about_title": "Make your car look like nobody else's",
+ "about": "Global Auto Films is a Kennesaw restyling shop for people who care how their car looks. From full chrome and color-change wraps to track-ready livery kits, paint protection film, ceramic coatings and window tint, every job gets clean lines and careful prep. Customers keep coming back for the quality, the quick response and the fast turnaround.",
+ "menu": [
+  {
+   "title": "Services",
+   "kicker": "What we do",
+   "note": "Send your year, make and model for a quote.",
+   "items": [
+    {
+     "name": "Color-change vinyl wraps",
+     "desc": "Full wraps, chrome and satin finishes"
+    },
+    {
+     "name": "Paint protection film (PPF)",
+     "desc": "Guard your paint from chips and scratches"
+    },
+    {
+     "name": "Ceramic coating",
+     "desc": "Deep gloss that is easy to keep clean"
+    },
+    {
+     "name": "Window tint",
+     "desc": "Ceramic and carbon tint"
+    },
+    {
+     "name": "Chrome delete & graphics",
+     "desc": "Custom decals and livery kits"
+    },
+    {
+     "name": "Headlight & taillight tint",
+     "desc": "Finish the look"
+    }
+   ]
+  }
+ ],
+ "gallery_title": "Recent builds",
+ "reviews": [
+  {
+   "text": "Great quality work at great pricing! They got my IS350 looking better than ever.",
+   "src": "Google review"
+  },
+  {
+   "text": "They definitely made my dream car come to life! 10/10 highly recommend.",
+   "src": "Google review"
+  },
+  {
+   "text": "Quick to respond, and get the work done timely. I will definitely be coming back.",
+   "src": "Google review"
+  }
+ ],
+ "phone": "(678) 918-1512",
+ "area": "Kennesaw, GA. Call or text for an appointment.",
+ "visit_title": "Get a quote",
+ "social": [
+  {
+   "label": "Instagram: @globalautofilm",
+   "url": "https://www.instagram.com/globalautofilm"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/geougc-cs/AA-BZgh3gwabcr2KcyXhGKWnbnyRJzOsrXWYrVlI0mBBQ-KYSiPgYx7nEuycYPms_c467vCQs8heBOMt4apziTWbGhWHt9XD2DvmRpUH6_EOEj-votn_HVfx2mkp3vYma3MgE_S2NOwed-jjzC9h6_DAd7aB4FMKigLhJTh4CQzNbFoNa8oRSVn5byHqW6wo1VmB6y9L_31tk_7o=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcPmz4k4VviSFJi1dA-9QCe9p0RjqEnUc9ISPFl7ri90UneWfhzmI_zErB4xS120QTvXaPY0sz-jm35gYiwlpofNZEbTXzS_y83P774Cdcbf-8v6T4ybY42ssQnu5nRa-QprktPoCP8Pk5J=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcmC7WgGexgkox-UdhKs5uZvJ-1eOFPpdtCbF1DFaCx0ygyMdR3E3P6hEA0uxzOopIviYAtwGcHnS-OVSzyeIlHudCAinC4rv5W31zf5n5bm6SksDhHjp82nJa9dSNN2YTse80LVFTH-bpv=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcJrWvzDYz5fQkaLwshOkCiOsQBagIZf78GjPOGlVBfw60HqZxRNka-6-8RrCGXSgd2KC3LljM-_4y_TlxRTUZ-QMZ8oGViw3aCAXAbjsVVYI9VYH9Yywjce4E4c01gl6mEntlUqw=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLeOlg2qIV2T5xBLJYcCXcujY_DAFs_xwk3ZVSSnZTA3fQjkhw2As11W8yziyHpxg3iu_jz6Kcn20R-qHZrTFFAlXgUf86U5-i7JnEjqpG4ib8FaDS5_Hl_Ef7Jitl3_I8TdiP4=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcP8-4MtamdOu_ilsvPNfKkKmL_3Pn0eiN5fmauJn2s4QYDwpz0E3iF-Uncdn7xHMAcTWcWHZmN8OgaTTUvLWdruX_xofiX3-mF5HgHUYVVTV5_4YncLNK8xytlK5r3LoC9ZS5fYg=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLdvyDYSinrHGw1jqzKcmcflVdTF0RAC8J2N1uUyXRkZu_9gJ7nOyi8LBnqhUhq_97iMCkGDK48EzcA9cQgFwGIt9W42S188hu_gBiYCS34TFWaqqMgphML6HV51-gn_MlKAsGA=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcAM6Uorve4t0TJoU6A_V9IuL1Hgp3gDgWiQVdpAj73y8Li1gSu4m7c6qPRoj1M8jzcjEeQN1hwBTgY_vsCYqb-6Q52QtjSamf2b07DJ91DelIh7Fn-crZvveEX-ZllT-3yjMOQtZ-3AP5q=w1600"
+ ]
+}

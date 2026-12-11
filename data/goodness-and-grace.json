@@ -1,0 +1,43 @@
+{
+ "slug": "goodness-and-grace",
+ "name": "Goodness & Grace",
+ "theme": "bakery",
+ "eyebrow": "Home bakery \u00b7 Acworth, GA",
+ "tagline": "Homemade breads and sweet treats, baked fresh to order. Pre-order this week's bake and pick up in Acworth.",
+ "highlights": [
+  "Pre-orders",
+  "Banana bread with mini chocolate chips",
+  "Made from scratch"
+ ],
+ "about_title": "Baked with love, shared with grace",
+ "about": "Goodness & Grace is a home bakery in Acworth baking small batches of comforting favorites, like banana bread loaded with mini chocolate chips. Watch for pre-order windows, reserve yours, and pick it up fresh.",
+ "menu": [
+  {
+   "title": "Favorites",
+   "kicker": "Menu",
+   "note": "Menu changes with each pre-order. Message to reserve yours.",
+   "items": [
+    {
+     "name": "Banana bread",
+     "desc": "Moist, with mini chocolate chips"
+    },
+    {
+     "name": "Seasonal loaves",
+     "desc": "Rotating flavors"
+    },
+    {
+     "name": "Sweet treats",
+     "desc": "Cookies and bars for gifts and parties"
+    },
+    {
+     "name": "Custom orders",
+     "desc": "Holidays, teachers and party trays"
+    }
+   ]
+  }
+ ],
+ "phone": "678-296-1540",
+ "email": "goodnessngrace23@gmail.com",
+ "area": "Acworth, GA (pre-order pickup)",
+ "visit_title": "Reserve your loaf"
+}

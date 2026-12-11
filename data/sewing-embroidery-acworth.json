@@ -1,0 +1,51 @@
+{
+ "slug": "sewing-embroidery-acworth",
+ "name": "Sewing & Embroidery Done Just For You",
+ "theme": "retail",
+ "eyebrow": "Sewing \u00b7 Alterations \u00b7 Embroidery \u00b7 Acworth, GA",
+ "tagline": "Hems, zippers, repairs and custom embroidery, done by hand with care, right here in Acworth.",
+ "highlights": [
+  "Alterations & repairs",
+  "Custom embroidery",
+  "Local and personal"
+ ],
+ "about_title": "Your clothes, fixed and made personal",
+ "about": "Need pants hemmed before Monday, a zipper replaced on a favorite jacket, or a name stitched on a gift? Sewing & Embroidery Done Just For You handles everyday alterations and custom embroidery for neighbors across Acworth, with careful work and a personal touch.",
+ "menu": [
+  {
+   "title": "Services",
+   "kicker": "What we do",
+   "note": "Call or text with what you need and we'll let you know timing.",
+   "items": [
+    {
+     "name": "Hems",
+     "desc": "Pants, skirts, dresses and sleeves"
+    },
+    {
+     "name": "Zippers",
+     "desc": "Replacements for jackets, pants and bags"
+    },
+    {
+     "name": "Repairs",
+     "desc": "Tears, seams and buttons"
+    },
+    {
+     "name": "Custom embroidery",
+     "desc": "Names, monograms and logos"
+    },
+    {
+     "name": "Gifts",
+     "desc": "Personalized towels, blankets and more"
+    },
+    {
+     "name": "Small business & teams",
+     "desc": "Logos on shirts and hats"
+    }
+   ]
+  }
+ ],
+ "phone": "(404) 626-7236",
+ "email": "lucysom@yahoo.com",
+ "area": "Acworth, GA",
+ "visit_title": "Bring us your next project"
+}

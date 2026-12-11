@@ -1,0 +1,81 @@
+{
+ "slug": "shear-beauty-and-barber",
+ "name": "Shear Beauty & Barber",
+ "theme": "beauty",
+ "eyebrow": "Salon \u00b7 Barber \u00b7 Boutique \u00b7 Kennesaw, GA",
+ "tagline": "A family-like salon where you can get your hair done, get a fresh cut, and pick up a new outfit in one visit.",
+ "highlights": [
+  "4.3 on Google (66 reviews)",
+  "Braids \u00b7 Locs \u00b7 Cuts",
+  "Boutique inside"
+ ],
+ "ctas": [
+  {
+   "label": "Shop the boutique",
+   "url": "https://sheartique.com"
+  }
+ ],
+ "about_title": "Look good, feel good",
+ "about": "Shear Beauty & Barber is a one-stop shop off Cobb Pkwy and Acworth Due West Rd. Stylists like Tammie and Bre treat every client like family, from box braids and locs to color and fresh cuts. And while you're here, the Sheartique boutique has new tops, outerwear and accessories at great prices.",
+ "menu": [
+  {
+   "title": "Services",
+   "kicker": "Book your chair",
+   "note": "Call to book or ask about pricing.",
+   "items": [
+    {
+     "name": "Box braids",
+     "desc": "Neat, quick and done with care"
+    },
+    {
+     "name": "Locs",
+     "desc": "Starter locs, retwists and styling"
+    },
+    {
+     "name": "Barber cuts",
+     "desc": "Cuts, fades and lineups"
+    },
+    {
+     "name": "Color & treatments",
+     "desc": "Healthy hair, vibrant color"
+    },
+    {
+     "name": "Kids",
+     "desc": "Kid-friendly and family-friendly"
+    },
+    {
+     "name": "Sheartique boutique",
+     "desc": "Tops, bottoms, outerwear and accessories"
+    }
+   ]
+  }
+ ],
+ "gallery_title": "From our chairs",
+ "reviews": [
+  {
+   "text": "Great work and great service, will return.",
+   "src": "Google review"
+  },
+  {
+   "text": "The staff here is very friendly and treats you as part of the family.",
+   "src": "Google review"
+  },
+  {
+   "text": "Also, great prices and selections/sizes on clothing.",
+   "src": "Google review"
+  }
+ ],
+ "phone": "(770) 635-7214",
+ "email": "shearbeautyandbarber1@gmail.com",
+ "address": "3450 Acworth Due West Rd Ste 320, Kennesaw, GA 30144",
+ "visit_title": "Book your visit",
+ "photos": [
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLecKyYC9gUxv_OjVs1ABUs2lWtAiH7JmODEcwVKbuT0EBy9hBae93XkI1E7Glktz7YU7mo7WvWZhS1ybLfqf003wHd5D1CvV9ehinbuvjQH7r45vr6T9Y_ETog04Xgtbd0x2XmYUA=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLdByqWvknJQSmrjTp5K9n1BQKilPAj_DRkGYiP29_-H4P5ZwNIWJZae829fgC8vCGbzyYWukFDDYI5Nt3tOjEr0UKh9Y019pDY0rBdNhosPjeU6Qm_GSdUTKJOYsEQU1ebJjF9h=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcHJON3MMm4-D2STfd3M-f-Bfn8YZ2D0AGSUGY8QCzbvEM1hxem-u1HRMW-Zw7cP4in1hsjGFLvaZfRzrbKv6SEVcOAlQjWCS3OoxMLA3oW26XdpbhF6x5RVjYLy5gptJ8rN3nQ=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLen6oX9cFy4sK3u0PDKhfIYLv5oQHPkiIfTmJxqgz2zIaKBSzsRfLxa6fUJtvYMlFWMerEp36YGHT7nIKNDC3rrTrZ-I3edCH4inGC3QaO9RhTZZlsWRU5o06IcVyofvmg5QJs=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLeIMCIRi8ojDVje5C33UkrYZrOpBVYfYqwUDUgDDaRfSQInj7uqqLFNSEHI3WMXeWJRXOft19ohVj_0eH3n5hyRIGKXF9a7QTaheZqJyOTuQhBD1ww0Tr1QjwbSJUXmbiNLn_vhow=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLcG5oXPTKY3tSwXOgoEwIbLXSkbwTTIURxmHnFKoc1q3kjlGZFMMdlao_Ab6VGrBMnsQcpDByhYmFJWySzSUjwCR_g7ZUVrnh6egU1p2QX_V9mh4G7CiyvUMl6La7Dl5FP6t-s=w1600",
+  "https://lh3.googleusercontent.com/grass-cs/AABkmLciJ8NdNpD9jjb_1GYCmP0_udHHPQuy5Tfrh9tsmhDSAUrlTmSxnWeZv1rXjRgTwsGFGeGiGrLA7-Sy6JuudFOrZNZIXEVC9uFpm-zbBe8BYg9uuK3SpeU--s1DOJIBUXM0FY4rvA=w1600"
+ ]
+}

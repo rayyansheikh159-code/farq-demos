@@ -1,0 +1,38 @@
+{
+ "slug": "chosen-eats",
+ "name": "Chosen Eats",
+ "theme": "food",
+ "eyebrow": "Food truck \u00b7 Acworth, GA",
+ "tagline": "Hot, fresh food from the window. See the menu and find out where the truck is parked this week.",
+ "highlights": [
+  "Food truck",
+  "Events & catering",
+  "Acworth and nearby"
+ ],
+ "about_title": "Good food, wherever we park",
+ "about": "Chosen Eats is a local food truck serving Acworth and the surrounding area. Find the truck at lunch spots, neighborhood nights and events, or book it for your next party, office lunch or celebration.",
+ "menu": [
+  {
+   "title": "Where's the truck this week?",
+   "kicker": "Schedule",
+   "note": "On a live site, this list updates in seconds from your phone, so regulars always know where to find you.",
+   "items": [
+    {
+     "name": "Weekday lunch",
+     "desc": "Check Facebook for today's stop"
+    },
+    {
+     "name": "Weekend events",
+     "desc": "Festivals, breweries and neighborhood nights"
+    },
+    {
+     "name": "Private bookings",
+     "desc": "Parties, offices, churches and schools"
+    }
+   ]
+  }
+ ],
+ "email": "choseneatsfoodtruck@gmail.com",
+ "area": "Acworth, GA and nearby",
+ "visit_title": "Book the truck"
+}

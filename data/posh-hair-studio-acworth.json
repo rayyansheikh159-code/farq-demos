@@ -1,0 +1,46 @@
+{
+ "slug": "posh-hair-studio-acworth",
+ "name": "Posh Hair Studio of Acworth",
+ "theme": "beauty",
+ "eyebrow": "Hair salon \u00b7 Acworth, GA",
+ "tagline": "Cuts, color and styling in a relaxed studio on Cobb Pkwy. Book your next appointment in a few taps.",
+ "highlights": [
+  "Book online",
+  "Open evenings",
+  "Cobb Pkwy, Acworth"
+ ],
+ "about_title": "Your hair, done beautifully",
+ "about": "Posh Hair Studio of Acworth is a welcoming salon on Cobb Pkwy for cuts, color and styling. Whether you need a fresh trim, a new color or a polished look for an event, the studio takes the time to get it right, with online booking and evening hours that fit a busy week.",
+ "menu": [
+  {
+   "title": "Services",
+   "kicker": "Book your chair",
+   "note": "Call or book online for pricing and availability.",
+   "items": [
+    {
+     "name": "Women's cuts & styling"
+    },
+    {
+     "name": "Color & highlights"
+    },
+    {
+     "name": "Blowouts"
+    },
+    {
+     "name": "Treatments",
+     "desc": "Healthy, shiny hair"
+    },
+    {
+     "name": "Special occasion styles"
+    },
+    {
+     "name": "Men's & kids' cuts"
+    }
+   ]
+  }
+ ],
+ "phone": "(470) 313-4304",
+ "email": "schellsandra@yahoo.com",
+ "address": "3335 Cobb Pkwy NW, Acworth, GA 30101",
+ "visit_title": "Book your next visit"
+}

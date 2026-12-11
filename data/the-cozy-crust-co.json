@@ -1,0 +1,93 @@
+{
+ "slug": "the-cozy-crust-co",
+ "name": "The Cozy Crust Co.",
+ "theme": "bakery",
+ "eyebrow": "Home micro bakery \u00b7 Acworth, GA",
+ "tagline": "Rising dough and baking joy. Sourdough, yeast breads and cookies, made from scratch in small weekly batches.",
+ "highlights": [
+  "Pre-order weekly bread drops",
+  "Pickup in Acworth",
+  "Serving Acworth & Paulding County"
+ ],
+ "ctas": [
+  {
+   "label": "Order this week's drop",
+   "url": "https://findhomegrown.com/store/the-cozy-crust-co/1362"
+  }
+ ],
+ "about_title": "Fresh bread, baked in small batches",
+ "about": "The Cozy Crust Co. bakes fresh bread and sweet treats from scratch in a home kitchen in Acworth. Each week brings a new, rotating selection of small-batch bakes, available by pre-order only. Grab your favorites or try something new, then pick up in Acworth.",
+ "menu": [
+  {
+   "title": "Breads",
+   "kicker": "Menu",
+   "note": "Prices from The Cozy Crust Co. order page. The menu rotates each week.",
+   "items": [
+    {
+     "name": "Sourdough, Classic",
+     "price": "$10"
+    },
+    {
+     "name": "Sourdough, Jalape\u00f1o Cheddar",
+     "price": "$12"
+    },
+    {
+     "name": "Challah",
+     "price": "$12"
+    },
+    {
+     "name": "English Muffins",
+     "price": "$8"
+    },
+    {
+     "name": "Sandwich Bread",
+     "price": "$6"
+    },
+    {
+     "name": "Cinnamon Sugar Swirl Sandwich Bread",
+     "price": "$8"
+    }
+   ]
+  },
+  {
+   "title": "Cookies",
+   "kicker": "Sweet treats",
+   "items": [
+    {
+     "name": "Brown Butter Five Chip",
+     "price": "$20"
+    },
+    {
+     "name": "Chocolate Chip",
+     "price": "$17"
+    },
+    {
+     "name": "Snickerdoodle",
+     "price": "$15"
+    },
+    {
+     "name": "Sugar",
+     "price": "$15"
+    }
+   ]
+  }
+ ],
+ "gallery_title": "Out of the oven",
+ "email": "thecozycrustco@gmail.com",
+ "area": "Acworth, GA. Pickup only; the exact spot is shared after you order.",
+ "visit_title": "Order and pick up",
+ "social": [
+  {
+   "label": "Instagram: @thecozycrustco",
+   "url": "https://www.instagram.com/thecozycrustco/"
+  }
+ ],
+ "photos": [
+  "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/892917890_17881693356632577_4029211574044043222_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Eim6QY_2KtgQ7kNvwGyFztF&_nc_oc=AdpI9KdbEQQ6afasbrDLtWUVSdBVb1ycr6Tk8DSicpyBGTsdY3f4OKgP94JHMKG-gOQ18qEXqfTfAHhJrsoh2Xct&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXczgt8vGlQzdOkmlJbudF8pqzpUqGE13LdfDIZTtq-jQ&oe=6B20FC11",
+  "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/901004445_17881425246632577_6125598382206089935_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PP_q_OG-iG0Q7kNvwGaRM8I&_nc_oc=Adrjf1rVANOnIARZoQ2DLd1cUJfW-GuDx6Or4KOI_9HZMeBmzmc57Eqs17St33xip1YUIhJyEh81PpzweCbGBdZn&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWnEdLL5UcjxNksy9HXr33INlC3tFUIUrumIDmpt4oXkw&oe=6B20F77B",
+  "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/809225977_17874761763632577_2981832499735816887_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=eRCX7fCHAiMQ7kNvwEft-Pc&_nc_oc=Adoa81PRuhHPdgnsCDlyDHxDTKMfKZ7ay59NKcL2ugE6rkDqSYV8TfVYl7_B0g5FtR0pCLqgl3ePzVeKkKpaMrnv&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWsEzkWNnsDeVtAYp084prxc1aAnPen5bWH-W-doAI2Vg&oe=6B21126A",
+  "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/780487060_17872649349632577_1120520910407874204_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tuiAydYp1ewQ7kNvwFMRei7&_nc_oc=Adr-LwFOOA6XvHMVZ_aPvPq8L7v47YapkkCWPJTsznOeuvJXYb7Iv_z-8aKM2oTpcs_SCveglQmbMc96d36RpO09&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV9KXFf9Mf5hEU122ay4uGZ2ueITcyOogajbOf7zVyQKQ&oe=6B20E450",
+  "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/771119084_17870967717632577_6118847663288969610_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DcCnbrpZpr4Q7kNvwF91kLK&_nc_oc=Ado_2ToUtuM9Whz14AXetKRZbZpIqxCe2wjQkijvDzlVYM2njITnNH9-EHq2ok1hS7tKFMjDqMavVIoSobgW_vJ2&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUTKo2nmctfyJe2vWXstc-i4WmmAberxX8TkHYR87g9GQ&oe=6B20E194",
+  "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/766357845_17870426094632577_7070969068092330339_n.heic?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=0GWZOYL2TS0Q7kNvwHfmHUl&_nc_oc=AdoUFWf28rZ7A2cEG61JoG05ONVQGYjsma-oyjxvryyN5g_tWillK3-C46WvUDZSHJBUqp4HQnfOFhz_abGwA7U9&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=InZP-dAGCAzkUvuT8rVSlg&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXHqgIkqgmWb95BVPYcTXH7wyx0Y-VVrsj1uFIcsW-hig&oe=6B20F039"
+ ]
+}
