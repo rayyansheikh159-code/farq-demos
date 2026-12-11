@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
-"""Build demo sites: data/<slug>.json -> <slug>/index.html  (photos in <slug>/img/N.jpg, downloaded by the GitHub Action)."""
-import json, os, sys, html, glob
+"""Build demo sites: data/<slug>.json -> <slug>/index.html  (photos in <slug>/img/N.jpg, downloaded by the GitHub Action).
+
+Data fields (all optional except slug/name): theme, eyebrow, tagline, highlights[], ctas[{label,url}],
+stats[{n,label}], about_title, about, why[], menu[{title,kicker,note,items[{name,desc,price}]}],
+gallery_title, reviews[{text,src}], rating, review_count, faq[{q,a}], hours[[day,time]],
+phone, email, address | area, map_query, visit_title, social[{label,url}], photos[], use[].
+"""
+import json, os, sys, html, glob, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-THEMES = {  # bg, surface, accent, accent2, text, font pair
- "food":   ("#1c1410","#2a1d16","#e2582b","#f3b23c","#fbf4ec","'Fraunces',serif"),
- "bakery": ("#fdf6f0","#ffffff","#c2547a","#e9a35b","#3b2a25","'Fraunces',serif"),
- "beauty": ("#faf5f2","#ffffff","#a8576b","#c9a27e","#2f2427","'Playfair Display',serif"),
- "barber": ("#121417","#1c1f24","#c8a165","#8a6b3e","#f2efe9","'Oswald',sans-serif"),
- "auto":   ("#0f1115","#181b21","#e63946","#f1c40f","#f1f3f6","'Oswald',sans-serif"),
- "home":   ("#f4f7f2","#ffffff","#2f7d4a","#9cc36b","#1f2a22","'Poppins',sans-serif"),
+THEMES = {  # bg, surface, accent, accent2, text, heading font
+ "food":   ("#16100c","#221812","#ea5a2a","#f6b73c","#fbf4ec","'Fraunces',serif"),
+ "bakery": ("#fdf7f1","#ffffff","#b8516f","#e3a35a","#3b2a25","'Fraunces',serif"),
+ "beauty": ("#fbf6f3","#ffffff","#a5506a","#c9a27e","#2f2427","'Playfair Display',serif"),
+ "barber": ("#111316","#1b1e23","#c8a165","#8a6b3e","#f2efe9","'Oswald',sans-serif"),
+ "auto":   ("#0c0e12","#161a20","#e63946","#f1c40f","#f1f3f6","'Oswald',sans-serif"),
+ "home":   ("#f3f7f1","#ffffff","#2f7d4a","#9cc36b","#1f2a22","'Poppins',sans-serif"),
  "retail": ("#f7f4ef","#ffffff","#1f3a5f","#c79a3b","#1d2430","'Playfair Display',serif"),
  "service":("#f5f7fb","#ffffff","#3157d5","#22b8cf","#1a2033","'Poppins',sans-serif"),
 }
-FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=Oswald:wght@500;700&family=Playfair+Display:wght@600;800&family=Poppins:wght@500;700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&family=Playfair+Display:wght@600;800&family=Poppins:wght@500;700&display=swap"
 e = lambda s: html.escape(str(s or ""), quote=True)
-
-def tel(p): return "".join(c for c in p if c.isdigit() or c=="+")
+tel = lambda p: "".join(c for c in p if c.isdigit() or c == "+")
+STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.8z"/></svg>'
+ICONS = {
+ "phone": '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg>',
+ "clock": '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.4l3.5 2.1-.8 1.3L11 13V7h2z"/></svg>',
+ "pin":   '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>',
+ "mail":  '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>',
+ "check": '<svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg>',
+}
 
 def photos(d, slug):
     out = []
@@ -26,89 +39,204 @@ def photos(d, slug):
         out = [out[i-1] for i in d["use"] if 0 < i <= len(out)]
     return out
 
+def initials(name):
+    w = [x for x in re.split(r"[\s&.'-]+", name) if x and x[0].isalnum()]
+    return "".join(x[0] for x in w[:2]).upper()
+
 def build(path):
     d = json.load(open(path)); slug = d["slug"]
-    bg, sf, ac, ac2, tx, hf = THEMES.get(d.get("theme","service"), THEMES["service"])
-    dark = bg.startswith("#1") or bg.startswith("#0")
-    muted = "rgba(255,255,255,.68)" if dark else "rgba(0,0,0,.6)"
-    line = "rgba(255,255,255,.1)" if dark else "rgba(0,0,0,.08)"
+    bg, sf, ac, ac2, tx, hf = THEMES.get(d.get("theme", "service"), THEMES["service"])
+    dark = bg[1] in "01"
+    mu = "rgba(255,255,255,.7)" if dark else "rgba(0,0,0,.62)"
+    ln = "rgba(255,255,255,.1)" if dark else "rgba(0,0,0,.08)"
     ph = photos(d, slug); hero = ph[0] if ph else ""
-    name = d["name"]; phone = d.get("phone","")
+    name = d["name"]; phone = d.get("phone", "")
+    is_menu = d.get("theme") in ("food", "bakery")
+    menu_label = "Menu" if is_menu else "Services"
+
     ctas = []
-    if phone: ctas.append(f'<a class="btn" href="tel:{tel(phone)}">Call {e(phone)}</a>')
+    if phone: ctas.append(f'<a class="btn" href="tel:{tel(phone)}">{ICONS["phone"]}Call {e(phone)}</a>')
     for c in d.get("ctas", []): ctas.append(f'<a class="btn ghost" href="{e(c["url"])}" target="_blank" rel="noopener">{e(c["label"])}</a>')
-    chips = "".join(f"<span>{e(c)}</span>" for c in d.get("highlights", []))
+    if not ctas and d.get("email"): ctas.append(f'<a class="btn" href="mailto:{e(d["email"])}">{ICONS["mail"]}Email us</a>')
+
+    nav = [("about", "About")]
     secs = []
-    if d.get("about"):
-        secs.append(f'<section id="about"><div class="wrap two"><div><p class="kicker">About</p><h2>{e(d.get("about_title","Who we are"))}</h2><p class="lead">{e(d["about"])}</p></div>' +
-                    (f'<img class="aboutimg" src="{e(ph[1] if len(ph)>1 else hero)}" alt="{e(name)}" loading="lazy">' if ph else '') + '</div></section>')
-    for grp in d.get("menu", []):
-        items = "".join(f'<div class="item"><div><h3>{e(i["name"])}</h3>' + (f'<p>{e(i["desc"])}</p>' if i.get("desc") else "") + '</div>' +
-                        (f'<span class="price">{e(i["price"])}</span>' if i.get("price") else "") + '</div>' for i in grp["items"])
-        secs.append(f'<section class="alt"><div class="wrap"><p class="kicker">{e(grp.get("kicker","Menu"))}</p><h2>{e(grp["title"])}</h2><div class="grid items">{items}</div>' +
-                    (f'<p class="note">{e(grp["note"])}</p>' if grp.get("note") else "") + '</div></section>')
+    # stats
+    if d.get("stats"):
+        st = "".join(f'<div class="stat rv"><b data-count="{e(s["n"])}">{e(s["n"])}</b><span>{e(s["label"])}</span></div>' for s in d["stats"])
+        secs.append(f'<section class="stats"><div class="wrap statgrid">{st}</div></section>')
+    # about
+    why = "".join(f'<li class="rv">{ICONS["check"]}<span>{e(w)}</span></li>' for w in d.get("why", []))
+    aimg = ph[1] if len(ph) > 1 else hero
+    secs.append(f'''<section id="about"><div class="wrap two">
+<div><p class="kicker rv">About</p><h2 class="rv">{e(d.get("about_title","Who we are"))}</h2><p class="lead rv">{e(d.get("about",""))}</p>{f'<ul class="why">{why}</ul>' if why else ''}</div>
+{f'<div class="aboutpic rv"><img src="{e(aimg)}" alt="{e(name)}" loading="lazy"><div class="badge">{e(d.get("badge", d.get("eyebrow","").split("·")[0].strip()))}</div></div>' if aimg else f'<div class="aboutpic mono rv"><span>{e(initials(name))}</span></div>'}
+</div></section>''')
+    # menu / services
+    if d.get("menu"):
+        nav.append(("menu", menu_label))
+        groups = []
+        for gi, grp in enumerate(d["menu"]):
+            items = "".join(f'<div class="card rv" style="--d:{i%6*70}ms"><div class="ct"><h3>{e(it["name"])}</h3>' + (f'<span class="price">{e(it["price"])}</span>' if it.get("price") else "") + '</div>' + (f'<p>{e(it["desc"])}</p>' if it.get("desc") else "") + '</div>' for i, it in enumerate(grp["items"]))
+            groups.append(f'<div class="grp"><p class="kicker rv">{e(grp.get("kicker", menu_label))}</p><h2 class="rv">{e(grp["title"])}</h2><div class="cards">{items}</div>' + (f'<p class="note rv">{e(grp["note"])}</p>' if grp.get("note") else "") + '</div>')
+        secs.append(f'<section id="menu" class="alt"><div class="wrap">{"".join(groups)}</div></section>')
+    # gallery
     if len(ph) > 1:
-        g = "".join(f'<img src="{e(p)}" alt="{e(name)} photo" loading="lazy">' for p in ph[1:9])
-        secs.append(f'<section><div class="wrap"><p class="kicker">Gallery</p><h2>{e(d.get("gallery_title","See the work"))}</h2><div class="gallery">{g}</div></div></section>')
+        nav.append(("gallery", "Gallery"))
+        g = "".join(f'<button class="gi rv" style="--d:{i%4*80}ms" data-src="{e(p)}" aria-label="Open photo {i+1}"><img src="{e(p)}" alt="{e(name)} photo {i+1}" loading="lazy"></button>' for i, p in enumerate(ph[1:13]))
+        secs.append(f'<section id="gallery"><div class="wrap"><p class="kicker rv">Gallery</p><h2 class="rv">{e(d.get("gallery_title","See the work"))}</h2><div class="gallery">{g}</div></div></section>')
+    # reviews
     if d.get("reviews"):
-        r = "".join(f'<blockquote>“{e(x["text"])}”<cite>{e(x.get("src",""))}</cite></blockquote>' for x in d["reviews"])
-        secs.append(f'<section class="alt"><div class="wrap"><p class="kicker">Reviews</p><h2>What people say</h2><div class="grid reviews">{r}</div></div></section>')
+        nav.append(("reviews", "Reviews"))
+        stars = STAR * 5
+        head = ""
+        if d.get("rating"):
+            head = f'<div class="rating rv"><span class="big">{e(d["rating"])}</span><span class="stars">{stars}</span><span>{e(d.get("review_count",""))}</span></div>'
+        r = "".join(f'<figure class="rev{" on" if i==0 else ""}"><span class="stars">{stars}</span><blockquote>“{e(x["text"])}”</blockquote><figcaption>{e(x.get("src",""))}</figcaption></figure>' for i, x in enumerate(d["reviews"]))
+        dots = "".join(f'<button class="dot{" on" if i==0 else ""}" aria-label="Review {i+1}"></button>' for i in range(len(d["reviews"])))
+        secs.append(f'<section id="reviews" class="alt"><div class="wrap narrow center"><p class="kicker rv">Reviews</p><h2 class="rv">What people say</h2>{head}<div class="slider rv">{r}</div><div class="dots">{dots}</div></div></section>')
+    # faq
+    if d.get("faq"):
+        f = "".join(f'<details class="rv"><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in d["faq"])
+        secs.append(f'<section id="faq"><div class="wrap narrow"><p class="kicker rv">FAQ</p><h2 class="rv">Good to know</h2><div class="faq">{f}</div></div></section>')
+    # CTA band
+    secs.append(f'<section class="band"><div class="wrap center"><h2 class="rv">{e(d.get("band_title", "Ready when you are"))}</h2><p class="rv">{e(d.get("band_text", "Call, text or message us. We usually reply fast."))}</p><div class="ctas center rv">{"".join(ctas)}</div></div></section>')
+    # visit
+    nav.append(("visit", "Contact"))
     info = []
-    if d.get("hours"): info.append('<div><h3>Hours</h3>' + "".join(f'<p><b>{e(k)}</b> {e(v)}</p>' for k,v in d["hours"]) + '</div>')
+    if d.get("hours"):
+        info.append(f'<div class="box rv"><h3>{ICONS["clock"]}Hours</h3>' + "".join(f'<p class="hr"><b>{e(k)}</b><span>{e(v)}</span></p>' for k, v in d["hours"]) + '</div>')
     loc = d.get("address") or d.get("area")
-    if loc: info.append(f'<div><h3>{"Find us" if d.get("address") else "Service area"}</h3><p>{e(loc)}</p>' +
-                        (f'<p><a href="https://maps.google.com/?q={e(d["address"])}" target="_blank" rel="noopener">Get directions →</a></p>' if d.get("address") else "") + '</div>')
+    if loc:
+        info.append(f'<div class="box rv"><h3>{ICONS["pin"]}{"Find us" if d.get("address") else "Service area"}</h3><p>{e(loc)}</p>' +
+                    (f'<p><a href="https://maps.google.com/?q={e(d["address"])}" target="_blank" rel="noopener">Get directions →</a></p>' if d.get("address") else "") + '</div>')
     cont = []
     if phone: cont.append(f'<p><a href="tel:{tel(phone)}">{e(phone)}</a></p>')
     if d.get("email"): cont.append(f'<p><a href="mailto:{e(d["email"])}">{e(d["email"])}</a></p>')
     for s in d.get("social", []): cont.append(f'<p><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["label"])}</a></p>')
-    if cont: info.append('<div><h3>Contact</h3>' + "".join(cont) + '</div>')
-    secs.append(f'<section id="visit"><div class="wrap"><p class="kicker">Visit</p><h2>{e(d.get("visit_title","Get in touch"))}</h2><div class="grid info">{"".join(info)}</div><div class="ctas center">{"".join(ctas)}</div></div></section>')
+    if cont: info.append(f'<div class="box rv"><h3>{ICONS["mail"]}Contact</h3>' + "".join(cont) + '</div>')
+    mq = d.get("map_query") or d.get("address") or d.get("area", "")
+    mapf = f'<div class="map rv"><iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q={e(mq)}&z={14 if d.get("address") else 11}&output=embed"></iframe></div>' if mq else ""
+    secs.append(f'<section id="visit"><div class="wrap"><p class="kicker rv">Visit</p><h2 class="rv">{e(d.get("visit_title","Get in touch"))}</h2><div class="info">{"".join(info)}</div>{mapf}</div></section>')
+
+    navl = "".join(f'<a href="#{k}">{v}</a>' for k, v in nav)
+    chips = "".join(f'<span>{e(c)}</span>' for c in d.get("highlights", []))
+    call = f'<a class="fab" href="tel:{tel(phone)}" aria-label="Call {e(name)}">{ICONS["phone"]}</a>' if phone else ""
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} | Demo website preview</title><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo website preview for {e(name)}, made by Farq LLC. Not the official site.">
+<meta property="og:title" content="{e(name)}: demo website preview"><meta property="og:description" content="{e(d.get('tagline',''))}">
+{f'<meta property="og:image" content="{e(hero)}">' if hero else ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet">
 <style>
-:root{{--bg:{bg};--sf:{sf};--ac:{ac};--ac2:{ac2};--tx:{tx};--mu:{muted};--ln:{line};--hf:{hf}}}
-*{{box-sizing:border-box;margin:0}}body{{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}}
-a{{color:var(--ac)}}img{{display:block;max-width:100%}}
-.demo{{position:sticky;top:0;z-index:9;background:#111;color:#fff;font-size:13px;text-align:center;padding:8px 14px}}.demo b{{color:#ffd166}}
-.wrap{{max-width:1080px;margin:0 auto;padding:0 22px}}
-header.hero{{position:relative;min-height:86vh;display:flex;align-items:flex-end;color:#fff;background:#222 center/cover no-repeat}}
-header.hero:before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.78))}}
-header.hero.noimg{{background:linear-gradient(135deg,var(--ac),var(--ac2))}}
-.hero .wrap{{position:relative;padding-bottom:64px;width:100%}}
-.hero .eyebrow{{text-transform:uppercase;letter-spacing:.18em;font-size:13px;opacity:.85}}
-.hero h1{{font-family:var(--hf);font-size:clamp(42px,7vw,84px);line-height:1.02;margin:10px 0 14px}}
-.hero p.tag{{font-size:clamp(18px,2.3vw,22px);max-width:640px;opacity:.92}}
-.chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}}.chips span{{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-size:14px}}
-.ctas{{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}}.ctas.center{{justify-content:center;margin-top:36px}}
-.btn{{background:var(--ac);color:#fff;text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:600}}
-.btn.ghost{{background:transparent;border:1.5px solid currentColor;color:inherit}}
-section{{padding:84px 0}}section.alt{{background:var(--sf)}}
-.kicker{{color:var(--ac);text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600}}
-h2{{font-family:var(--hf);font-size:clamp(30px,4vw,44px);line-height:1.1;margin:6px 0 26px}}
+:root{{--bg:{bg};--sf:{sf};--ac:{ac};--ac2:{ac2};--tx:{tx};--mu:{mu};--ln:{ln};--hf:{hf};--r:18px}}
+*{{box-sizing:border-box;margin:0;padding:0}}html{{scroll-behavior:smooth;scroll-padding-top:110px}}
+body{{background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}}
+a{{color:var(--ac)}}img{{display:block;max-width:100%}}svg{{width:18px;height:18px;fill:currentColor;flex:none}}
+.demo{{background:#111;color:#eee;font-size:12.5px;text-align:center;padding:7px 14px}}.demo b{{color:#ffd166}}
+.wrap{{max-width:1120px;margin:0 auto;padding:0 22px}}.narrow{{max-width:820px}}.center{{text-align:center}}
+nav.top{{position:sticky;top:0;z-index:20;transition:background .35s,box-shadow .35s,backdrop-filter .35s}}
+nav.top .wrap{{display:flex;align-items:center;gap:22px;height:68px}}
+nav.top .logo{{font-family:var(--hf);font-weight:800;font-size:21px;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+nav.top .links a{{color:#fff;text-decoration:none;font-weight:500;font-size:15px;margin-left:22px;opacity:.9}}
+nav.top .links a:hover{{opacity:1;color:var(--ac2)}}
+nav.top .navcall{{background:var(--ac);color:#fff;padding:9px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}}
+nav.top.solid{{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--ln)}}
+nav.top.solid .logo,nav.top.solid .links a{{color:var(--tx)}}
+.burger{{display:none;background:none;border:0;color:inherit;cursor:pointer}}.burger span{{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s}}
+nav.top.solid .burger span{{background:var(--tx)}}
+header.hero{{position:relative;min-height:calc(100vh - 30px);margin-top:-68px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#111}}
+.hero .bgimg{{position:absolute;inset:-4%;background:center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate}}
+@keyframes kb{{from{{transform:scale(1)}}to{{transform:scale(1.12) translate(-1.5%,-1.5%)}}}}
+header.hero:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.82) 100%)}}
+header.hero.noimg{{background:radial-gradient(1200px 600px at 10% 10%,var(--ac2),transparent 60%),radial-gradient(900px 700px at 90% 80%,var(--ac),transparent 60%),#15151a}}
+header.hero.noimg .blob{{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.55;background:var(--ac);animation:float 14s ease-in-out infinite}}
+header.hero.noimg .blob.b2{{background:var(--ac2);right:-120px;top:10%;animation-delay:-6s}}
+@keyframes float{{0%,100%{{transform:translate(0,0)}}50%{{transform:translate(80px,-60px) scale(1.15)}}}}
+.hero .wrap{{position:relative;z-index:2;padding-bottom:80px;width:100%}}
+.hero .eyebrow{{text-transform:uppercase;letter-spacing:.2em;font-size:13px;opacity:.9}}
+.hero h1{{font-family:var(--hf);font-size:clamp(44px,8vw,96px);line-height:1;margin:12px 0 16px;letter-spacing:-.01em}}
+.hero p.tag{{font-size:clamp(18px,2.4vw,23px);max-width:680px;opacity:.94}}
+.in{{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}}
+@keyframes up{{to{{opacity:1;transform:none}}}}
+.chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}}.chips span{{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:99px;font-size:14px}}
+.ctas{{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}}.ctas.center{{justify-content:center}}
+.btn{{display:inline-flex;align-items:center;gap:9px;background:var(--ac);color:#fff;text-decoration:none;padding:15px 24px;border-radius:14px;font-weight:600;transition:transform .25s,box-shadow .25s}}
+.btn:hover{{transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--ac)}}
+.btn.ghost{{background:rgba(255,255,255,.08);border:1.5px solid currentColor;color:inherit}}
+.scroll{{position:absolute;left:50%;bottom:22px;z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:20px}}
+.scroll:after{{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:sc 1.8s infinite}}
+@keyframes sc{{0%{{opacity:0;transform:translateY(0)}}40%{{opacity:1}}100%{{opacity:0;transform:translateY(14px)}}}}
+section{{padding:96px 0}}section.alt{{background:var(--sf)}}
+.kicker{{color:var(--ac);text-transform:uppercase;letter-spacing:.18em;font-size:13px;font-weight:700}}
+h2{{font-family:var(--hf);font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:8px 0 28px}}
 .lead{{font-size:19px;color:var(--mu)}}
-.two{{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}}.aboutimg{{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}}
-.grid{{display:grid;gap:16px}}.items{{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
-.item{{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid var(--ln);border-radius:14px;background:var(--bg)}}
-.item h3{{font-size:17px}}.item p{{color:var(--mu);font-size:14.5px}}.price{{font-weight:700;color:var(--ac);white-space:nowrap}}
-.note{{margin-top:16px;color:var(--mu);font-size:14px}}
-.gallery{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}}.gallery img{{aspect-ratio:1;object-fit:cover;border-radius:14px;width:100%}}
-.reviews{{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
-blockquote{{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:22px;font-size:17px}}blockquote cite{{display:block;margin-top:10px;font-size:13px;color:var(--mu);font-style:normal}}
-.info{{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}.info>div{{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:24px}}.info h3{{margin-bottom:8px}}.info p{{color:var(--mu)}}
-footer{{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--mu);border-top:1px solid var(--ln)}}
-footer .pitch{{max-width:620px;margin:0 auto 14px;font-size:16px;color:var(--tx)}}
-@media(max-width:760px){{.two{{grid-template-columns:1fr}}section{{padding:60px 0}}}}
+.rv{{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}}
+.rv.seen{{opacity:1;transform:none}}
+.stats{{padding:0;background:var(--ac);color:#fff}}.statgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));text-align:center}}
+.stat{{padding:34px 10px}}.stat b{{display:block;font-family:var(--hf);font-size:42px;line-height:1}}.stat span{{font-size:14px;opacity:.9}}
+.two{{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}}
+.why{{list-style:none;margin-top:24px;display:grid;gap:12px}}.why li{{display:flex;gap:12px;align-items:flex-start}}.why svg{{color:var(--ac);margin-top:4px}}
+.aboutpic{{position:relative}}.aboutpic img{{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}}
+.aboutpic .badge{{position:absolute;left:-18px;bottom:28px;background:var(--ac);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}}
+.aboutpic.mono{{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));animation:float 12s ease-in-out infinite}}
+.aboutpic.mono span{{font-family:var(--hf);font-size:120px;color:#fff;opacity:.9}}
+.grp+.grp{{margin-top:70px}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}
+.card{{padding:22px 22px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg);transition:transform .3s,box-shadow .3s,border-color .3s,opacity .8s}}
+.card:hover{{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(0,0,0,.45);border-color:var(--ac)}}
+.ct{{display:flex;justify-content:space-between;gap:14px;align-items:baseline}}.card h3{{font-size:17.5px}}.card p{{color:var(--mu);font-size:14.5px;margin-top:4px}}
+.price{{font-weight:700;color:var(--ac);white-space:nowrap}}.note{{margin-top:18px;color:var(--mu);font-size:14px}}
+.gallery{{columns:3 260px;column-gap:14px}}.gi{{display:block;width:100%;margin:0 0 14px;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;break-inside:avoid;background:none}}
+.gi img{{width:100%;transition:transform .6s}}.gi:hover img{{transform:scale(1.06)}}
+.lb{{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:30px}}.lb.on{{display:flex}}
+.lb img{{max-height:90vh;border-radius:12px;animation:up .4s forwards}}.lb button{{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}}
+.rating{{display:flex;justify-content:center;align-items:center;gap:12px;margin:-8px 0 26px;color:var(--mu)}}.rating .big{{font-family:var(--hf);font-size:44px;color:var(--tx)}}
+.stars{{display:inline-flex;gap:2px;color:#f5b301}}.stars svg{{width:20px;height:20px}}
+.slider{{position:relative;min-height:230px}}
+.rev{{position:absolute;inset:0;opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s;pointer-events:none}}.rev.on{{opacity:1;transform:none;pointer-events:auto}}
+.rev blockquote{{font-family:var(--hf);font-size:clamp(22px,3vw,30px);line-height:1.35;margin:14px 0}}.rev figcaption{{color:var(--mu);font-size:14px}}
+.dots{{display:flex;justify-content:center;gap:8px;margin-top:10px}}.dot{{width:10px;height:10px;border-radius:50%;border:0;background:var(--ln);cursor:pointer;transition:.3s}}.dot.on{{background:var(--ac);width:28px;border-radius:6px}}
+.faq details{{border-bottom:1px solid var(--ln);padding:18px 0}}.faq summary{{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}}
+.faq summary:after{{content:"+";color:var(--ac);font-size:24px;transition:transform .3s}}.faq details[open] summary:after{{transform:rotate(45deg)}}.faq p{{color:var(--mu);margin-top:10px}}
+.band{{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff;background-size:200% 200%;animation:grad 10s ease infinite}}
+@keyframes grad{{0%,100%{{background-position:0% 50%}}50%{{background-position:100% 50%}}}}
+.band p{{font-size:19px;opacity:.95;margin-top:-12px}}.band .btn{{background:#fff;color:#111}}.band .btn.ghost{{background:transparent;color:#fff}}
+.info{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}}
+.box{{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:26px}}.box h3{{display:flex;gap:10px;align-items:center;margin-bottom:10px}}.box h3 svg{{color:var(--ac)}}.box p{{color:var(--mu)}}
+.hr{{display:flex;justify-content:space-between;gap:12px;padding:3px 0}}.hr b{{color:var(--tx);font-weight:600}}
+.map{{margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid var(--ln);height:340px}}.map iframe{{width:100%;height:100%;border:0;filter:{'invert(.9) hue-rotate(180deg)' if dark else 'none'}}}
+footer{{padding:46px 0 80px;text-align:center;font-size:14px;color:var(--mu);border-top:1px solid var(--ln)}}
+footer .pitch{{max-width:640px;margin:0 auto 14px;font-size:16px;color:var(--tx)}}
+.fab{{display:none;position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--ac);color:#fff;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);animation:pulse 2.4s infinite}}
+.fab svg{{width:26px;height:26px}}@keyframes pulse{{0%{{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}}70%{{box-shadow:0 0 0 18px transparent}}100%{{box-shadow:0 0 0 0 transparent}}}}
+@media(max-width:860px){{.two{{grid-template-columns:1fr}}section{{padding:68px 0}}
+ nav.top .links{{position:fixed;top:68px;left:0;right:0;background:var(--bg);display:flex;flex-direction:column;padding:10px 22px 22px;transform:translateY(-130%);transition:transform .35s;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}}
+ nav.top .links a{{color:var(--tx);margin:0;padding:12px 0;border-bottom:1px solid var(--ln)}}nav.top.open .links{{transform:none}}
+ .burger{{display:block}}.navcall{{display:none}}.fab{{display:grid}}.aboutpic .badge{{left:12px}}}}
+@media(prefers-reduced-motion:reduce){{*,*:before,*:after{{animation:none!important;transition:none!important}}.rv,.in{{opacity:1;transform:none}}}}
 </style></head><body>
 <div class="demo"><b>Demo preview</b> made by Rayyan (Farq LLC) for {e(name)}. Not the official site. Info and photos are from {e(name)}'s public pages.</div>
-<header class="hero{'' if hero else ' noimg'}" {f'style="background-image:url({e(hero)})"' if hero else ''}><div class="wrap">
-<p class="eyebrow">{e(d.get("eyebrow",""))}</p><h1>{e(name)}</h1><p class="tag">{e(d.get("tagline",""))}</p>
-<div class="chips">{chips}</div><div class="ctas">{"".join(ctas)}</div></div></header>
+<nav class="top" id="nav"><div class="wrap"><a class="logo" href="#top">{e(name)}</a><div class="links">{navl}</div>
+{f'<a class="navcall" href="tel:{tel(phone)}">Call now</a>' if phone else ''}<button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<header class="hero{'' if hero else ' noimg'}" id="top">{f'<div class="bgimg" style="background-image:url({e(hero)})"></div>' if hero else '<div class="blob"></div><div class="blob b2"></div>'}<div class="wrap">
+<p class="eyebrow in" style="--d:.1s">{e(d.get("eyebrow",""))}</p><h1 class="in" style="--d:.25s">{e(name)}</h1><p class="tag in" style="--d:.45s">{e(d.get("tagline",""))}</p>
+<div class="chips in" style="--d:.6s">{chips}</div><div class="ctas in" style="--d:.75s">{"".join(ctas)}</div></div><a class="scroll" href="#about" aria-label="Scroll down"></a></header>
 {"".join(secs)}
 <footer><div class="wrap"><p class="pitch">This is a free demo built from {e(name)}'s public info. Like it? Reply to Rayyan's email and it can go live on your own domain, with your Google profile set up too.</p>
-<p>Demo by Rayyan · Farq LLC · Kennesaw, GA</p></div></footer></body></html>'''
+<p>Demo by Rayyan · Farq LLC · Kennesaw, GA</p></div></footer>{call}
+<div class="lb" id="lb"><button aria-label="Close">×</button><img alt=""></div>
+<script>
+const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{{passive:true}});onS();
+nav.querySelector('.burger').onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('.links a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{{if(x.isIntersecting){{x.target.classList.add('seen');io.unobserve(x.target);
+ const c=x.target.querySelector('[data-count]');if(c){{const t=c.dataset.count,m=t.match(/^([\\d.,]+)(.*)$/);if(m){{const n=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,s=performance.now();
+ const f=k=>{{const p=Math.min((k-s)/1400,1),v=n*(1-Math.pow(1-p,3));c.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+m[2];if(p<1)requestAnimationFrame(f)}};requestAnimationFrame(f)}}}}}}}}),{{threshold:.15}});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb');document.querySelectorAll('.gi').forEach(b=>b.onclick=()=>{{lb.querySelector('img').src=b.dataset.src;lb.classList.add('on')}});lb.onclick=()=>lb.classList.remove('on');
+const rs=[...document.querySelectorAll('.rev')],ds=[...document.querySelectorAll('.dot')];let ri=0;const show=i=>{{rs.forEach((r,k)=>r.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i));ri=i}};
+ds.forEach((d,k)=>d.onclick=()=>show(k));if(rs.length>1)setInterval(()=>show((ri+1)%rs.length),6000);
+</script></body></html>'''
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
     open(os.path.join(ROOT, slug, "index.html"), "w").write(page)
     return slug
