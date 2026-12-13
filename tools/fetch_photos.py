@@ -7,6 +7,13 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
     d = json.load(open(f)); slug = d["slug"]
     os.makedirs(os.path.join(ROOT, slug, "img"), exist_ok=True)
+    lg = os.path.join(ROOT, slug, "img", "logo.png")
+    if d.get("logo") and not os.path.exists(lg):
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(d["logo"], headers=UA), timeout=30).read()
+            im = Image.open(io.BytesIO(raw)).convert("RGBA"); im.thumbnail((600, 600)); im.save(lg, "PNG", optimize=True); print("ok", slug, "logo")
+        except Exception as ex:
+            print("FAILED", slug, "logo", ex)
     for i, url in enumerate(d.get("photos", []), 1):
         out = os.path.join(ROOT, slug, "img", f"{i}.jpg")
         if os.path.exists(out): continue

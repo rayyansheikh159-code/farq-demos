@@ -1,0 +1,774 @@
+{
+ "slug": "night-life-pizza-kennesaw",
+ "name": "Night Life Pizza",
+ "theme": "food",
+ "colors": {
+  "ac": "#e0313c",
+  "ac2": "#f4b43a"
+ },
+ "logo": "https://chowly-coo-configuration-assets.nyc3.digitaloceanspaces.com/chowly-coo-prod-configuration-assets/public/assets/Logo-1264-8306a4df-85e4-416a-9fbd-e3f6a331e81a.png",
+ "eyebrow": "Late-night pizza · Kennesaw, GA",
+ "tagline": "Hand-tossed pizza, crispy wings and calzones, made fresh with halal meats. Open every night until 3 AM, and 4 AM on weekends.",
+ "highlights": [
+  "Open till 3-4 AM",
+  "100% halal, no pork",
+  "Dine-in · Pickup · Delivery"
+ ],
+ "ctas": [
+  {
+   "label": "Order pickup",
+   "url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=PICKUP"
+  },
+  {
+   "label": "Order delivery",
+   "url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=delivery"
+  }
+ ],
+ "stats": [
+  {
+   "n": "4.5★",
+   "label": "Google rating"
+  },
+  {
+   "n": "542",
+   "label": "Google reviews"
+  },
+  {
+   "n": "12+",
+   "label": "Years serving Kennesaw"
+  },
+  {
+   "n": "4AM",
+   "label": "Open late Fri & Sat"
+  }
+ ],
+ "about_title": "Kennesaw's late-night pizza spot",
+ "about": "Over 12 years ago, our founder left a career in pharmacy to make the best late-night pizza in Kennesaw. Everything starts from scratch: the dough rises fresh every day, the sauces are made in-house, the vegetables are cut fresh and the meats are halal. Pork never enters our kitchen. Find us on George Busbee Parkway near Town Center, open every night until the early hours.",
+ "badge": "Halal · No pork",
+ "why": [
+  "Fresh dough made every day",
+  "House-made sauces and fresh-cut veggies",
+  "Halal meats, never any pork",
+  "Open every night until 3 AM, 4 AM on Fri & Sat"
+ ],
+ "menu_title": "Our menu",
+ "menu": [
+  {
+   "title": "Specials",
+   "tab": "🔥 Specials",
+   "note": "Prices from our online ordering menu. Some specials are only 5 PM to 10 PM.",
+   "items": [
+    {
+     "name": "Large 2-Topping + 10 Wings",
+     "price": "$27.99"
+    },
+    {
+     "name": "Medium 2-Topping + 10 Wings",
+     "price": "$25.99"
+    },
+    {
+     "name": "2 Medium 2-Topping Pizzas",
+     "price": "$21.99"
+    },
+    {
+     "name": "Any Large Pizza, up to 5 toppings",
+     "price": "$20.99"
+    },
+    {
+     "name": "XL 1-Topping Pizza",
+     "price": "$17.99"
+    },
+    {
+     "name": "XL 2-Topping Pizza",
+     "price": "$18.99"
+    },
+    {
+     "name": "3-Topping Pizza",
+     "desc": "5 PM to 10 PM",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$17.99"
+      }
+     ]
+    },
+    {
+     "name": "Any Specialty Calzone",
+     "desc": "Except Meat Lover's and Supreme. 5 PM to 10 PM",
+     "price": "$17.00"
+    },
+    {
+     "name": "Any 2 Pastas",
+     "desc": "5 PM to 10 PM",
+     "price": "$22.99"
+    },
+    {
+     "name": "Any 2 Subs",
+     "price": "$22.99"
+    }
+   ]
+  },
+  {
+   "title": "Specialty pizzas",
+   "tab": "🍕 Pizza",
+   "note": "Sizes: M = Medium, L = Large, XL = Extra Large. Prices from our online ordering menu.",
+   "items": [
+    {
+     "name": "Night Life Pizza",
+     "desc": "Our house pie: special tomato sauce, pepperoni, ground beef, jalapeños, onion and mushrooms",
+     "price": "$16.99"
+    },
+    {
+     "name": "The Supreme",
+     "desc": "Pepperoni, ground beef, sausage, mushrooms, ham, green peppers, onions, black olives, tomatoes and banana peppers",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$22.99"
+      },
+      {
+       "s": "L",
+       "p": "$24.99"
+      },
+      {
+       "s": "XL",
+       "p": "$26.99"
+      }
+     ]
+    },
+    {
+     "name": "Meat Lover's",
+     "desc": "Pepperoni, ground beef, sausage, bacon and ham",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$20.99"
+      },
+      {
+       "s": "L",
+       "p": "$22.99"
+      },
+      {
+       "s": "XL",
+       "p": "$24.99"
+      }
+     ]
+    },
+    {
+     "name": "The Deluxe",
+     "desc": "Pepperoni, sausage, green bell peppers and onions",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Vegetarian",
+     "desc": "Mushrooms, onions, black olives, green peppers, banana peppers and tomatoes",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Hawaiian",
+     "desc": "Ham and pineapple",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "BBQ Chicken",
+     "desc": "Grilled chicken, onions, tomatoes and BBQ sauce",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Chicken BBQ Ranch",
+     "desc": "Ranch base, grilled chicken and bacon with a hint of BBQ sauce",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Buffalo Chicken",
+     "desc": "Grilled chicken and onions",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Chicken Alfradian",
+     "desc": "Pesto and alfredo sauce, spinach, grilled chicken and tomato",
+     "sizes": [
+      {
+       "s": "M",
+       "p": "$16.99"
+      },
+      {
+       "s": "L",
+       "p": "$19.99"
+      },
+      {
+       "s": "XL",
+       "p": "$21.99"
+      }
+     ]
+    },
+    {
+     "name": "Philly Steak Pizza",
+     "desc": "Ricotta base, Philly steak, green pepper, onion and mushrooms",
+     "price": "$16.99"
+    },
+    {
+     "name": "Chicken Florentine",
+     "desc": "Spinach, grilled chicken, green peppers, onions and mushrooms",
+     "price": "$16.99"
+    },
+    {
+     "name": "Shrimp Scampi Pizza",
+     "desc": "Sun-dried tomatoes, green pepper, black olives, onion and shrimp",
+     "price": "$19.99"
+    },
+    {
+     "name": "Margherita",
+     "desc": "Our special tomato sauce, Parmesan, fresh basil and olive oil",
+     "price": "$15.99"
+    }
+   ]
+  },
+  {
+   "title": "Build your own pizza",
+   "tab": "Build your own",
+   "note": "Hand-tossed and made to order. Add the toppings you like when you order.",
+   "items": [
+    {
+     "name": "Create Your Own, Medium",
+     "desc": "Anything you want",
+     "price": "$11.99"
+    },
+    {
+     "name": "Create Your Own, Large",
+     "desc": "Anything you want",
+     "price": "$13.99"
+    },
+    {
+     "name": "Create Your Own, Extra Large",
+     "desc": "Anything you want",
+     "price": "$14.99"
+    },
+    {
+     "name": "Large 2-Topping Pizza",
+     "desc": "Up to 2 toppings",
+     "price": "$15.99"
+    }
+   ]
+  },
+  {
+   "title": "Wings & appetizers",
+   "tab": "🍗 Wings & apps",
+   "items": [
+    {
+     "name": "Chicken Wings (10)",
+     "desc": "Your choice of flavor and dipping sauce. Try the lemon pepper!",
+     "price": "$15.99"
+    },
+    {
+     "name": "8 Wings & Fries",
+     "price": "$14.99"
+    },
+    {
+     "name": "Chicken Fingers",
+     "desc": "Served with fries and your choice of sauce",
+     "price": "$13.99"
+    },
+    {
+     "name": "Garlic Knots",
+     "desc": "Pizza dough knots with butter, garlic and Parmesan. Served with marinara",
+     "price": "$8.00"
+    },
+    {
+     "name": "Mozzarella Sticks (8)",
+     "desc": "With a cup of marinara",
+     "price": "$12.99"
+    },
+    {
+     "name": "Cheese-X",
+     "desc": "Dough sticks with mozzarella, Parmesan and garlic butter",
+     "price": "$14.00"
+    },
+    {
+     "name": "Garlic Bread",
+     "desc": "11-inch baguette with garlic butter, mozzarella and Parmesan",
+     "price": "$9.99"
+    },
+    {
+     "name": "Cheesy Bread",
+     "price": "$11.99"
+    },
+    {
+     "name": "Cheesy Fries & Bacon",
+     "price": "$10.00"
+    },
+    {
+     "name": "Fries",
+     "price": "$5.99"
+    }
+   ]
+  },
+  {
+   "title": "Calzones & strombolis",
+   "tab": "Calzones",
+   "items": [
+    {
+     "name": "Cheese Calzone",
+     "desc": "Mozzarella, Parmesan and ricotta baked in pizza crust",
+     "price": "$11.99"
+    },
+    {
+     "name": "Buenas Calzone",
+     "desc": "Pepperoni, beef, mushrooms, jalapeños, onion and mozzarella",
+     "price": "$16.99"
+    },
+    {
+     "name": "Philly Steak Calzone",
+     "desc": "Sliced steak, mushrooms, onions and green peppers",
+     "price": "$16.99"
+    },
+    {
+     "name": "Stromboli",
+     "desc": "Pepperoni, sausage, onions, green peppers and mozzarella, rolled and baked",
+     "price": "$16.99"
+    },
+    {
+     "name": "Meat Lover's Calzone",
+     "desc": "Pepperoni, beef, sausage, ham and bacon",
+     "price": "$19.99"
+    },
+    {
+     "name": "Supreme Calzone",
+     "desc": "Pepperoni, sausage, beef, mushrooms, peppers, onions, olives, tomatoes and banana peppers",
+     "price": "$20.99"
+    }
+   ]
+  },
+  {
+   "title": "Pasta",
+   "tab": "🍝 Pasta",
+   "items": [
+    {
+     "name": "Chicken Parmesan",
+     "desc": "Ziti, marinara, breaded chicken, Parmesan and mozzarella",
+     "price": "$14.99"
+    },
+    {
+     "name": "Baked Ziti",
+     "desc": "Marinara, ricotta, mozzarella and Parmesan",
+     "price": "$12.99"
+    },
+    {
+     "name": "Meat Lasagna",
+     "desc": "Sausage, beef, pepperoni, ricotta, Parmesan and mozzarella",
+     "price": "$14.99"
+    },
+    {
+     "name": "Veggie Lasagna",
+     "desc": "Spinach, mushrooms, peppers, onions, ricotta and mozzarella",
+     "price": "$11.00"
+    },
+    {
+     "name": "Chicken Alfredo",
+     "desc": "Ziti in white sauce with garlic, mozzarella and Parmesan",
+     "price": "$15.99"
+    },
+    {
+     "name": "Shrimp Alfredo",
+     "desc": "Ziti in white sauce with garlic, mozzarella and Parmesan",
+     "price": "$17.00"
+    },
+    {
+     "name": "Chicken Pesto",
+     "desc": "Ziti, pesto, garlic, mozzarella and Parmesan",
+     "price": "$15.99"
+    },
+    {
+     "name": "Meatball Supreme",
+     "desc": "Meatball, peppers, onions, ricotta, Parmesan and mozzarella",
+     "price": "$14.99"
+    },
+    {
+     "name": "Meatball Pasta",
+     "desc": "Ziti, marinara, mozzarella and Parmesan",
+     "price": "$14.99"
+    }
+   ]
+  },
+  {
+   "title": "Subs & burgers",
+   "tab": "🍔 Subs & burgers",
+   "items": [
+    {
+     "name": "Philly Cheesesteak Sub",
+     "desc": "Steak with mushrooms, onions, peppers and mozzarella",
+     "price": "$14.99"
+    },
+    {
+     "name": "Chicken Bacon Ranch Sub",
+     "desc": "Grilled chicken, bacon, ranch and mozzarella",
+     "price": "$15.99"
+    },
+    {
+     "name": "Chicken Parmesan Sub",
+     "desc": "Breaded chicken, mozzarella and marinara",
+     "price": "$14.99"
+    },
+    {
+     "name": "Meatball Sub",
+     "desc": "Meatballs baked with mozzarella and marinara",
+     "price": "$14.99"
+    },
+    {
+     "name": "Italian Sub",
+     "desc": "Ham and pepperoni, mozzarella, lettuce, tomato, onion, oil and vinegar",
+     "price": "$14.99"
+    },
+    {
+     "name": "Nightlife Cheeseburger",
+     "desc": "8 oz angus patty, special sauce, served with fries",
+     "price": "$14.99"
+    },
+    {
+     "name": "Smash Burger",
+     "desc": "Lettuce, tomato, onion, white American cheese and special sauce",
+     "price": "$13.99"
+    }
+   ]
+  },
+  {
+   "title": "Salads",
+   "tab": "🥗 Salads",
+   "items": [
+    {
+     "name": "Garden Ranch Salad",
+     "desc": "Grilled chicken, bacon, onions, peppers, tomatoes, mushrooms and mozzarella",
+     "price": "$8.99"
+    },
+    {
+     "name": "Greek Salad",
+     "desc": "Tomatoes, onions, pepperoncini, olives and feta",
+     "price": "$6.99"
+    },
+    {
+     "name": "House Salad",
+     "desc": "Tomatoes, onions, mushrooms, green peppers and mozzarella",
+     "price": "$6.99"
+    },
+    {
+     "name": "Caesar Salad",
+     "desc": "Shaved Parmesan and croutons",
+     "price": "$5.00"
+    }
+   ]
+  },
+  {
+   "title": "Desserts & drinks",
+   "tab": "🍰 Desserts & drinks",
+   "items": [
+    {
+     "name": "Cinnamon Knots",
+     "desc": "Cinnamon sugar knots with cream cheese icing",
+     "price": "$8.00"
+    },
+    {
+     "name": "Fresh-Baked Cookies",
+     "desc": "Chocolate chip, peanut butter or white chocolate macadamia",
+     "price": "$8.00"
+    },
+    {
+     "name": "New York Cheesecake",
+     "price": "$6.00"
+    },
+    {
+     "name": "Chocolate Cake",
+     "price": "$6.00"
+    },
+    {
+     "name": "Cannoli",
+     "price": "$5.00"
+    },
+    {
+     "name": "Baklava",
+     "price": "$5.00"
+    },
+    {
+     "name": "Fountain-style sodas",
+     "desc": "Coke, Diet Coke, Sprite, Dr Pepper, Mountain Dew, Fanta, Ginger Ale, Lemonade",
+     "price": "$2.00"
+    },
+    {
+     "name": "Bottled Water",
+     "price": "$1.00"
+    }
+   ]
+  }
+ ],
+ "gallery_title": "Fresh out of the oven",
+ "rating": "4.5",
+ "review_count": "542 Google reviews",
+ "reviews": [
+  {
+   "text": "Legitimately Good Pizza from Legitimately Good People.",
+   "src": "Matthew H., Google review"
+  },
+  {
+   "text": "These guys definitely have the best pizza for the best price. Always my go to on a budget! Plus they're always open late!",
+   "src": "Jovanni A., Google review"
+  },
+  {
+   "text": "I love getting pizza from here, it's Halal and very convenient to Acworth. The owner is amazing.",
+   "src": "Saherish N., Google review"
+  },
+  {
+   "text": "Very fast, friendly service! Really appreciate having something open so late!",
+   "src": "Jennifer B., Google review"
+  },
+  {
+   "text": "Very good pizza... probably the best pizza we had in a long time. I definitely recommend it.",
+   "src": "Daniel O., Google review"
+  },
+  {
+   "text": "Was looking for a late night bite... that wasn't from a chain. Discovered this little gem.",
+   "src": "Jesse G., Google review"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How late are you open?",
+   "a": "Every night from 4 PM. Sunday to Thursday until 3 AM, Friday and Saturday until 4 AM."
+  },
+  {
+   "q": "Is your meat halal?",
+   "a": "Yes. All our meats are halal and we never serve pork."
+  },
+  {
+   "q": "Can I order online?",
+   "a": "Yes. Order pickup or delivery online, or call (470) 355-8377."
+  },
+  {
+   "q": "Do you cater?",
+   "a": "Yes. Office lunches, birthday parties, game nights and corporate events. Email contact.nightlifepizza@gmail.com to plan yours."
+  },
+  {
+   "q": "Can I dine in?",
+   "a": "Yes. Come hang out at our spot on George Busbee Parkway near Town Center."
+  },
+  {
+   "q": "Where are you?",
+   "a": "3930 George Busbee Pkwy NW #102, Kennesaw, GA 30144, easy to reach from Barrett Parkway."
+  }
+ ],
+ "band_title": "Late-night craving?",
+ "band_text": "We're open till 3 AM, 4 AM on weekends. Order now or call ahead.",
+ "hours": [
+  [
+   "Sunday",
+   "4 PM – 3 AM"
+  ],
+  [
+   "Monday",
+   "4 PM – 3 AM"
+  ],
+  [
+   "Tuesday",
+   "4 PM – 3 AM"
+  ],
+  [
+   "Wednesday",
+   "4 PM – 3 AM"
+  ],
+  [
+   "Thursday",
+   "4 PM – 3 AM"
+  ],
+  [
+   "Friday",
+   "4 PM – 4 AM"
+  ],
+  [
+   "Saturday",
+   "4 PM – 4 AM"
+  ]
+ ],
+ "phone": "(470) 355-8377",
+ "email": "contact.nightlifepizza@gmail.com",
+ "address": "3930 George Busbee Pkwy NW #102, Kennesaw, GA 30144",
+ "map_query": "Night Life Pizza, 3930 George Busbee Pkwy NW #102, Kennesaw, GA 30144",
+ "visit_title": "Come by or order online",
+ "social": [
+  {
+   "label": "Instagram: @nlp_kennesaw",
+   "url": "https://www.instagram.com/nlp_kennesaw/"
+  },
+  {
+   "label": "Facebook: Night Life Pizza Kennesaw",
+   "url": "https://www.facebook.com/Night.life.pizza.kennesaw"
+  }
+ ],
+ "photos": [
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S_VvzvrP9MSnjmxNDPY7p7O_uDgiPvcPNrFNB1p6Rbwg5nZWTDL_EgCdvxHZic1nDdIoSTLhEpewwFyxEBP9OOyhAT5NL8yLafuzS1dkraoFZH30i4Ulf7kjaaQkkiVRPcKjkitLok_15Z=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTySvJoj2JPVGoyqzpEhrc3XVg93V5fSRntEGDA3MXzQrGdsKhZirc_AmICwb4MG40ykQkTHArGygQ4hh5zpuSqGYB9-nquqStyByS7a-Lp7okJUKK5L47KR5gmxSi9vEjOT4BCYtel18u=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RVT7oMnr569avhAukU2CYYWXJcAwdvmcFLZG9wYSAGS1IJp6MdQzxkFs58h73SRXeikDvwgn3Vo71t-H7Z9F9_Hht0GvwKIaldF7rsRzy9gi-a7gjyQ0DvMh8dmu2LusJc783Drdfm-_WD=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjJiILyeZ4k1qGxR4_aO9iCQweoj6UvmrWW1GoZ7MgI2IJQ7M_8OlCiG46iF5HBfir4PQYZTgvkFWn72ZaJ9SP-uvJV7Bb5bCZpwZZiI2SPYI6ihoAFDo6zUYM1C4eXq8qDNQcEJ0aPhYg=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TZVQDFx25lUgQZA0gsxSNdygKI8w6aag8M6-4mE88hIdOa7WEnF5Hg5e7_kL7wMmvKrzMr0dz-08n5EShUc_oyPh4zMXzdx_l2qB5jar3yCov68BpcwXTZClvZ8-zzJBd17s1pntN4494=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SYDBDGOw_LQUGuYXPvr5F2VRm4mXZJ0m6_F0eDyfMI2oUpWgj_wczMjh2mZIul_1yrJRBB1sInR0cShd8awQqh6S95__-3tyzGfw1_su90N5Hh9ZCsRhYT-am3XzezCD1LKgLUF7Txn7Hs=w1600-h1600-k-no",
+  "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SiKZmu4kEr5g_Zg7GaV6U6UW-k4fSnkjMBTa-Kpt-Iui3kMyes2SDgIST1-3-LYZcSQqbK3IoRLmC2zUTjYTBMDXVw3jdM2Ce8pSRYRtXq2DvCisi-n6j02rs6gAz-MI9bAj6-mYpf8Y6j=w1600-h1600-k-no",
+  "https://image-cdn.chowlyinc.com/1600%2Cfit%2Cpng/https%3A%2F%2Fwww.nightlifepizzakennesaw.com%2Fmaglev%2Fassets%2F18b8ccfb-d5d5-4cb4-95b6-233292de9a8e-night-20life-20pizza-20storefront.avif",
+  "https://image-cdn.chowlyinc.com/1600%2Cfit%2Cpng/https%3A%2F%2Fwww.nightlifepizzakennesaw.com%2Fmaglev%2Fassets%2F3ce0f7c7-18c6-48cf-949f-75d688a45544-jkty35uu9l48mqpwu6y157hxao66.jpeg",
+  "https://image-cdn.chowlyinc.com/1600%2Cfit%2Cpng/https%3A%2F%2Fwww.nightlifepizzakennesaw.com%2Fmaglev%2Fassets%2Fe5e03878-212c-4047-b230-57604f702be4-2-20topping-20pizza.avif"
+ ],
+ "use": [
+  1,
+  2,
+  10,
+  5,
+  3,
+  4,
+  9,
+  6,
+  7,
+  8
+ ],
+ "style": "neon",
+ "ticker": [
+  "Open till 4 AM",
+  "100% halal",
+  "Fresh dough daily",
+  "Wings · Calzones · Subs",
+  "Dine-in · Pickup · Delivery",
+  "Kennesaw's late-night pizza"
+ ],
+ "open_hours": [
+  [
+   16,
+   27
+  ],
+  [
+   16,
+   27
+  ],
+  [
+   16,
+   27
+  ],
+  [
+   16,
+   27
+  ],
+  [
+   16,
+   27
+  ],
+  [
+   16,
+   28
+  ],
+  [
+   16,
+   28
+  ]
+ ],
+ "order_title": "Pickup, delivery or call",
+ "order": [
+  {
+   "icon": "🛍️",
+   "title": "Pickup",
+   "text": "Order online and grab it hot. Ready in about 20 to 30 minutes.",
+   "label": "Order pickup",
+   "url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=PICKUP"
+  },
+  {
+   "icon": "🛵",
+   "title": "Delivery",
+   "text": "Late-night delivery straight to your door around Kennesaw.",
+   "label": "Order delivery",
+   "url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=delivery"
+  },
+  {
+   "icon": "📞",
+   "title": "Call us",
+   "text": "(470) 355-8377. Call in your order or ask about catering.",
+   "label": "Call now",
+   "url": "tel:4703558377"
+  }
+ ],
+ "order_url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=PICKUP"
+}

@@ -4,7 +4,9 @@
 Data fields (all optional except slug/name): theme, eyebrow, tagline, highlights[], ctas[{label,url}],
 stats[{n,label}], about_title, about, why[], menu[{title,kicker,note,items[{name,desc,price}]}],
 gallery_title, reviews[{text,src}], rating, review_count, faq[{q,a}], hours[[day,time]],
-phone, email, address | area, map_query, visit_title, social[{label,url}], photos[], use[].
+phone, email, address | area, map_query, visit_title, social[{label,url}], photos[], use[],
+colors{ac,ac2}, logo (url -> img/logo.png), style ("neon"), ticker[], open_hours[[open,close]x7 Sun..Sat, close>24 = next day],
+order[{icon,title,text,label,url}], order_title, order_url, menu_title, menu items can have sizes[{s,p}], menu[].tab (4+ groups show as tabs).
 """
 import json, os, sys, html, glob, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +41,24 @@ def photos(d, slug):
         out = [out[i-1] for i in d["use"] if 0 < i <= len(out)]
     return out
 
+NEON_CSS = """
+.hero h1{font-family:'Bungee',sans-serif;font-weight:400;line-height:1.05;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--ac),0 0 42px var(--ac),0 0 80px var(--ac);animation:flick 6s infinite}
+@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.55}}
+.hero .eyebrow{color:var(--ac2);text-shadow:0 0 12px var(--ac2)}
+header.hero:after{background:radial-gradient(900px 500px at 80% 10%,color-mix(in srgb,var(--ac) 35%,transparent),transparent 70%),linear-gradient(180deg,rgba(8,4,20,.55) 0%,rgba(8,4,20,.25) 35%,rgba(8,4,20,.92) 100%)}
+header.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 76% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff,transparent),radial-gradient(1px 1px at 45% 35%,#fff,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+h2{text-shadow:0 0 24px color-mix(in srgb,var(--ac) 40%,transparent)}
+.kicker{color:var(--ac2);text-shadow:0 0 10px color-mix(in srgb,var(--ac2) 60%,transparent)}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 7%,var(--bg)),var(--bg))}
+.card:hover{box-shadow:0 0 0 1px var(--ac),0 0 28px -4px var(--ac);transform:translateY(-5px) rotate(-.4deg)}
+.btn{box-shadow:0 0 22px -6px var(--ac)}.btn:hover{box-shadow:0 0 34px -2px var(--ac)}
+.mtab.on,.ocard:hover{box-shadow:0 0 22px -2px var(--ac)}
+.gi{position:relative}.gi:after{content:"";position:absolute;inset:0;border-radius:16px;transition:box-shadow .4s}.gi:hover:after{box-shadow:inset 0 0 0 2px var(--ac2),0 0 30px var(--ac)}
+.band{background:linear-gradient(120deg,var(--ac),#7a1fa2,var(--ac2));background-size:300% 300%}
+.band h2{font-family:'Bungee',sans-serif;font-weight:400}
+"""
+
 def initials(name):
     w = [x for x in re.split(r"[\s&.'-]+", name) if x and x[0].isalnum()]
     return "".join(x[0] for x in w[:2]).upper()
@@ -46,6 +66,11 @@ def initials(name):
 def build(path):
     d = json.load(open(path)); slug = d["slug"]
     bg, sf, ac, ac2, tx, hf = THEMES.get(d.get("theme", "service"), THEMES["service"])
+    if d.get("colors"):  # optional brand colors: {"ac": "#hex", "ac2": "#hex"}
+        ac = d["colors"].get("ac", ac); ac2 = d["colors"].get("ac2", ac2)
+    neon = d.get("style") == "neon"
+    if neon: hf = "'Bungee',sans-serif"
+    logo = "img/logo.png" if os.path.exists(os.path.join(ROOT, slug, "img", "logo.png")) else d.get("logo", "")
     dark = bg[1] in "01"
     mu = "rgba(255,255,255,.7)" if dark else "rgba(0,0,0,.62)"
     ln = "rgba(255,255,255,.1)" if dark else "rgba(0,0,0,.08)"
@@ -65,6 +90,11 @@ def build(path):
     if d.get("stats"):
         st = "".join(f'<div class="stat rv"><b data-count="{e(s["n"])}">{e(s["n"])}</b><span>{e(s["label"])}</span></div>' for s in d["stats"])
         secs.append(f'<section class="stats"><div class="wrap statgrid">{st}</div></section>')
+    # order options (pickup / delivery / call)
+    if d.get("order"):
+        oc = "".join(f'<a class="ocard rv" style="--d:{i*90}ms" href="{e(o["url"])}"{"" if o["url"].startswith("tel:") else " target=\"_blank\" rel=\"noopener\""}><span class="oico">{e(o.get("icon",""))}</span><h3>{e(o["title"])}</h3><p>{e(o.get("text",""))}</p><span class="ogo">{e(o.get("label","Go"))} →</span></a>' for i, o in enumerate(d["order"]))
+        nav.insert(0, ("order", "Order"))
+        secs.append(f'<section id="order"><div class="wrap"><p class="kicker rv">Order</p><h2 class="rv">{e(d.get("order_title","How do you want it?"))}</h2><div class="ogrid">{oc}</div></div></section>')
     # about
     why = "".join(f'<li class="rv">{ICONS["check"]}<span>{e(w)}</span></li>' for w in d.get("why", []))
     aimg = ph[1] if len(ph) > 1 else hero
@@ -75,11 +105,14 @@ def build(path):
     # menu / services
     if d.get("menu"):
         nav.append(("menu", menu_label))
-        groups = []
+        groups = []; tabbed = len(d["menu"]) >= 4
         for gi, grp in enumerate(d["menu"]):
-            items = "".join(f'<div class="card rv" style="--d:{i%6*70}ms"><div class="ct"><h3>{e(it["name"])}</h3>' + (f'<span class="price">{e(it["price"])}</span>' if it.get("price") else "") + '</div>' + (f'<p>{e(it["desc"])}</p>' if it.get("desc") else "") + '</div>' for i, it in enumerate(grp["items"]))
-            groups.append(f'<div class="grp"><p class="kicker rv">{e(grp.get("kicker", menu_label))}</p><h2 class="rv">{e(grp["title"])}</h2><div class="cards">{items}</div>' + (f'<p class="note rv">{e(grp["note"])}</p>' if grp.get("note") else "") + '</div>')
-        secs.append(f'<section id="menu" class="alt"><div class="wrap">{"".join(groups)}</div></section>')
+            items = "".join(f'<div class="card rv" style="--d:{i%6*70}ms"><div class="ct"><h3>{e(it["name"])}</h3>' + (f'<span class="price">{e(it["price"])}</span>' if it.get("price") else "") + '</div>' + (f'<p>{e(it["desc"])}</p>' if it.get("desc") else "") + ('<div class="sizes">' + "".join(f'<span><small>{e(z["s"])}</small>{e(z["p"])}</span>' for z in it["sizes"]) + '</div>' if it.get("sizes") else "") + '</div>' for i, it in enumerate(grp["items"]))
+            groups.append(f'<div class="grp{" on" if gi==0 else ""}" data-g="{gi}"><p class="kicker rv">{e(grp.get("kicker", menu_label))}</p><h2 class="rv">{e(grp["title"])}</h2><div class="cards">{items}</div>' + (f'<p class="note rv">{e(grp["note"])}</p>' if grp.get("note") else "") + '</div>')
+        tabs = ""
+        if tabbed:
+            tabs = '<div class="mtabs" role="tablist">' + "".join(f'<button class="mtab{" on" if gi==0 else ""}" data-g="{gi}" role="tab">{e(grp.get("tab", grp["title"]))}</button>' for gi, grp in enumerate(d["menu"])) + '</div>'
+        secs.append(f'<section id="menu" class="alt{" tabbed" if tabbed else ""}"><div class="wrap">{f'<p class="kicker rv">{menu_label}</p><h2 class="rv">{e(d.get("menu_title","Our menu"))}</h2>' if tabbed else ''}{tabs}{"".join(groups)}{f'<div class="ctas center rv" style="margin-top:34px"><a class="btn" href="{e(d["order_url"])}" target="_blank" rel="noopener">Order online now</a>' + (f'<a class="btn ghost" href="tel:{tel(phone)}">{ICONS["phone"]}Call {e(phone)}</a>' if phone else '') + '</div>' if d.get("order_url") else ''}</div></section>')
     # gallery
     if len(ph) > 1:
         nav.append(("gallery", "Gallery"))
@@ -119,6 +152,8 @@ def build(path):
     mapf = f'<div class="map rv"><iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q={e(mq)}&z={14 if d.get("address") else 11}&output=embed"></iframe></div>' if mq else ""
     secs.append(f'<section id="visit"><div class="wrap"><p class="kicker rv">Visit</p><h2 class="rv">{e(d.get("visit_title","Get in touch"))}</h2><div class="info">{"".join(info)}</div>{mapf}</div></section>')
 
+    tk = "".join(f'<span>{e(t)}</span><span>✦</span>' for t in d.get("ticker", []))
+    ticker = f'<div class="ticker" aria-hidden="true"><div>{tk}{tk}{tk}{tk}</div></div>' if tk else ""
     navl = "".join(f'<a href="#{k}">{v}</a>' for k, v in nav)
     chips = "".join(f'<span>{e(c)}</span>' for c in d.get("highlights", []))
     call = f'<a class="fab" href="tel:{tel(phone)}" aria-label="Call {e(name)}">{ICONS["phone"]}</a>' if phone else ""
@@ -127,7 +162,7 @@ def build(path):
 <meta name="description" content="Demo website preview for {e(name)}, made by Farq LLC. Not the official site.">
 <meta property="og:title" content="{e(name)}: demo website preview"><meta property="og:description" content="{e(d.get('tagline',''))}">
 {f'<meta property="og:image" content="{e(hero)}">' if hero else ''}
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet">{'<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">' if neon else ''}
 <style>
 :root{{--bg:{bg};--sf:{sf};--ac:{ac};--ac2:{ac2};--tx:{tx};--mu:{mu};--ln:{ln};--hf:{hf};--r:18px}}
 *{{box-sizing:border-box;margin:0;padding:0}}html{{scroll-behavior:smooth;scroll-padding-top:110px}}
@@ -182,6 +217,19 @@ h2{{font-family:var(--hf);font-size:clamp(32px,4.4vw,50px);line-height:1.08;marg
 .aboutpic.mono{{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));animation:float 12s ease-in-out infinite}}
 .aboutpic.mono span{{font-family:var(--hf);font-size:120px;color:#fff;opacity:.9}}
 .grp+.grp{{margin-top:70px}}
+.mtabs{{position:sticky;top:64px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:-6px 0 26px;background:var(--sf);scrollbar-width:none}}.mtabs::-webkit-scrollbar{{display:none}}
+.mtab{{flex:none;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:10px 18px;border-radius:99px;font:600 14.5px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s}}
+.mtab:hover{{transform:translateY(-2px);border-color:var(--ac)}}.mtab.on{{background:var(--ac);border-color:var(--ac);color:#fff}}
+.tabbed .grp{{display:none;margin:0}}.tabbed .grp.on{{display:block;animation:up .5s cubic-bezier(.2,.7,.2,1)}}.tabbed .grp .kicker{{display:none}}.tabbed .grp h2{{font-size:clamp(24px,3vw,32px)}}
+.sizes{{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}}.sizes span{{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--tx);font-weight:700;font-size:14.5px}}.sizes small{{color:var(--ac2);font-size:12px;font-weight:800;letter-spacing:.05em}}
+@media(min-width:861px){{.mtabs{{flex-wrap:wrap}}}}
+.tabbed .grp .card,.tabbed .grp .rv{{opacity:1;transform:none}}
+nav.top .logo img{{height:42px;width:auto;display:block}}
+.ogrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}}
+.ocard{{display:block;text-decoration:none;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:30px 26px;transition:transform .3s,box-shadow .3s,border-color .3s}}
+.ocard:hover{{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 44px -24px var(--ac)}}.ocard h3{{font-size:24px;margin:12px 0 6px}}.ocard p{{color:var(--mu)}}
+.oico{{font-size:40px;display:inline-block;animation:bob 3s ease-in-out infinite}}.ocard:nth-child(2) .oico{{animation-delay:-1s}}.ocard:nth-child(3) .oico{{animation-delay:-2s}}
+@keyframes bob{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-6px)}}}}.ogo{{display:inline-block;margin-top:16px;font-weight:700;color:var(--ac)}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}
 .card{{padding:22px 22px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg);transition:transform .3s,box-shadow .3s,border-color .3s,opacity .8s}}
 .card:hover{{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(0,0,0,.45);border-color:var(--ac)}}
@@ -215,14 +263,16 @@ footer .pitch{{max-width:640px;margin:0 auto 14px;font-size:16px;color:var(--tx)
  nav.top .links a{{color:var(--tx);margin:0;padding:12px 0;border-bottom:1px solid var(--ln)}}nav.top.open .links{{transform:none}}
  .burger{{display:block}}.navcall{{display:none}}.fab{{display:grid}}.aboutpic .badge{{left:12px}}}}
 @media(prefers-reduced-motion:reduce){{*,*:before,*:after{{animation:none!important;transition:none!important}}.rv,.in{{opacity:1;transform:none}}}}
+{NEON_CSS if neon else ""}{".open{{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}}.open i{{width:10px;height:10px;border-radius:50%;background:#2ecc71;animation:blink 1.6s infinite}}.open.shut i{{background:#e74c3c;animation:none}}@keyframes blink{{0%{{box-shadow:0 0 0 0 rgba(46,204,113,.7)}}70%{{box-shadow:0 0 0 12px rgba(46,204,113,0)}}100%{{box-shadow:0 0 0 0 rgba(46,204,113,0)}}}}" if d.get("open_hours") else ""}
+{".ticker{{background:var(--ac);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--hf);font-size:18px;letter-spacing:.06em;position:relative;z-index:2}}.ticker div{{display:inline-block;animation:tick 40s linear infinite}}.ticker span{{margin:0 22px}}.ticker span:nth-child(even){{color:var(--ac2)}}@keyframes tick{{to{{transform:translateX(-50%)}}}}" if d.get("ticker") else ""}
 </style></head><body>
 <div class="demo"><b>Demo preview</b> made by Rayyan (Farq LLC) for {e(name)}. Not the official site. Info and photos are from {e(name)}'s public pages.</div>
-<nav class="top" id="nav"><div class="wrap"><a class="logo" href="#top">{e(name)}</a><div class="links">{navl}</div>
-{f'<a class="navcall" href="tel:{tel(phone)}">Call now</a>' if phone else ''}<button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<nav class="top" id="nav"><div class="wrap"><a class="logo" href="#top">{f'<img src="{e(logo)}" alt="{e(name)}">' if logo else e(name)}</a><div class="links">{navl}</div>
+{f'<a class="navcall" href="{e(d["order_url"])}" target="_blank" rel="noopener">Order now</a>' if d.get("order_url") else (f'<a class="navcall" href="tel:{tel(phone)}">Call now</a>' if phone else '')}<button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
 <header class="hero{'' if hero else ' noimg'}" id="top">{f'<div class="bgimg" style="background-image:url({e(hero)})"></div>' if hero else '<div class="blob"></div><div class="blob b2"></div>'}<div class="wrap">
-<p class="eyebrow in" style="--d:.1s">{e(d.get("eyebrow",""))}</p><h1 class="in" style="--d:.25s">{e(name)}</h1><p class="tag in" style="--d:.45s">{e(d.get("tagline",""))}</p>
+{'<p class="open in" id="open" style="--d:.05s"><i></i><span>Open</span></p>' if d.get("open_hours") else ''}<p class="eyebrow in" style="--d:.1s">{e(d.get("eyebrow",""))}</p><h1 class="in" style="--d:.25s">{e(name)}</h1><p class="tag in" style="--d:.45s">{e(d.get("tagline",""))}</p>
 <div class="chips in" style="--d:.6s">{chips}</div><div class="ctas in" style="--d:.75s">{"".join(ctas)}</div></div><a class="scroll" href="#about" aria-label="Scroll down"></a></header>
-{"".join(secs)}
+{ticker}{"".join(secs)}
 <footer><div class="wrap"><p class="pitch">This is a free demo built from {e(name)}'s public info. Like it? Reply to Rayyan's email and it can go live on your own domain, with your Google profile set up too.</p>
 <p>Demo by Rayyan · Farq LLC · Kennesaw, GA</p></div></footer>{call}
 <div class="lb" id="lb"><button aria-label="Close">×</button><img alt=""></div>
@@ -235,7 +285,11 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{{if(x.isIntersecting){{x.ta
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const lb=document.getElementById('lb');document.querySelectorAll('.gi').forEach(b=>b.onclick=()=>{{lb.querySelector('img').src=b.dataset.src;lb.classList.add('on')}});lb.onclick=()=>lb.classList.remove('on');
 const rs=[...document.querySelectorAll('.rev')],ds=[...document.querySelectorAll('.dot')];let ri=0;const show=i=>{{rs.forEach((r,k)=>r.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i));ri=i}};
-ds.forEach((d,k)=>d.onclick=()=>show(k));if(rs.length>1)setInterval(()=>show((ri+1)%rs.length),6000);
+ds.forEach((d,k)=>d.onclick=()=>show(k));
+document.querySelectorAll('.mtab').forEach(t=>t.onclick=()=>{{const g=t.dataset.g;document.querySelectorAll('.mtab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('#menu .grp').forEach(x=>x.classList.toggle('on',x.dataset.g===g));t.scrollIntoView({{block:'nearest',inline:'center',behavior:'smooth'}})}});
+{f"""const OH={json.dumps(d["open_hours"])},op=document.getElementById('open');if(op){{const n=new Date(new Date().toLocaleString('en-US',{{timeZone:'America/New_York'}})),h=n.getHours()+n.getMinutes()/60,w=n.getDay();
+const pw=(w+6)%7,late=OH[pw][1]>24&&h<OH[pw][1]-24,isO=late||(h>=OH[w][0]&&h<OH[w][1]);const fmt=x=>{{x=x%24;return (x%12||12)+(x<12?' AM':' PM')}};
+op.querySelector('span').textContent=isO?'Open now · until '+fmt(late?OH[pw][1]:OH[w][1]):'Closed now · opens '+fmt(OH[w][0]);op.classList.toggle('shut',!isO)}}""" if d.get("open_hours") else ""}if(rs.length>1)setInterval(()=>show((ri+1)%rs.length),6000);
 </script></body></html>'''
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
     open(os.path.join(ROOT, slug, "index.html"), "w").write(page)
