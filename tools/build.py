@@ -6,7 +6,7 @@ stats[{n,label}], about_title, about, why[], menu[{title,kicker,note,items[{name
 gallery_title, reviews[{text,src}], rating, review_count, faq[{q,a}], hours[[day,time]],
 phone, email, address | area, map_query, visit_title, social[{label,url}], photos[], use[],
 colors{ac,ac2}, logo (url -> img/logo.png), style ("neon"), ticker[], open_hours[[open,close]x7 Sun..Sat, close>24 = next day],
-order[{icon,title,text,label,url}], order_title, order_url, menu_title, menu items can have sizes[{s,p}], menu[].tab (4+ groups show as tabs).
+order[{icon,title,text,label,url}], order_title, order_url, menu_title, menu items can have sizes[{s,p}], layers[{name,text}] (pizza layers, top to bottom) + layers_title, drop_title, drop_text, menu[].tab (4+ groups show as tabs).
 """
 import json, os, sys, html, glob, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +102,17 @@ def build(path):
 <div><p class="kicker rv">About</p><h2 class="rv">{e(d.get("about_title","Who we are"))}</h2><p class="lead rv">{e(d.get("about",""))}</p>{f'<ul class="why">{why}</ul>' if why else ''}</div>
 {f'<div class="aboutpic rv"><img src="{e(aimg)}" alt="{e(name)}" loading="lazy"><div class="badge">{e(d.get("badge", d.get("eyebrow","").split("·")[0].strip()))}</div></div>' if aimg else f'<div class="aboutpic mono rv"><span>{e(initials(name))}</span></div>'}
 </div></section>''')
+    # pizza layers (exploded view) + toppings-drop animation. layers[{name,text}] top to bottom (max 4): toppings, cheese, sauce, dough
+    if d.get("layers"):
+        L = d["layers"][:4]
+        kinds = ["top", "cheese", "sauce", "dough"][-len(L):]
+        disks = "".join(f'<div class="lz lz-{k}" style="--i:{i}"><div class="disk"></div></div>' for i, k in enumerate(kinds))
+        labs = "".join(f'<div class="ll" style="--i:{i}"><b>{e(x["name"])}</b><span>{e(x.get("text",""))}</span></div>' for i, x in enumerate(L))
+        pcs = [("pep",30,32),("pep",62,26),("pep",48,52),("pep",26,62),("pep",68,64),("pep",44,78),("grn",40,20),("grn",76,44),("grn",20,44),("grn",58,72),("oli",52,36),("oli",34,46),("oli",64,52),("oli",40,64),("mush",72,30),("mush",28,30),("mush",54,86)]
+        drop = "".join(f'<i class="pc {k}" style="left:{x}%;top:{y}%;--i:{i}"></i>' for i, (k, x, y) in enumerate(pcs))
+        secs.append(f'''<section id="layers" class="alt"><div class="wrap"><p class="kicker rv">Made from scratch</p><h2 class="rv">{e(d.get("layers_title","What goes into every pie"))}</h2>
+<div class="layers rv" style="--n:{len(L)}"><div class="stack">{disks}</div><div class="labels">{labs}</div></div>
+<div class="dropwrap"><div class="dropp rv"><div class="dp">{drop}</div></div><div><p class="kicker rv">Built to order</p><h2 class="rv">{e(d.get("drop_title","Topped fresh, one piece at a time"))}</h2><p class="lead rv">{e(d.get("drop_text",""))}</p></div></div></div></section>''')
     # menu / services
     if d.get("menu"):
         nav.append(("menu", menu_label))
@@ -154,12 +165,22 @@ def build(path):
 
     tk = "".join(f'<span>{e(t)}</span><span>✦</span>' for t in d.get("ticker", []))
     ticker = f'<div class="ticker" aria-hidden="true"><div>{tk}{tk}{tk}{tk}</div></div>' if tk else ""
+    schema = ""
+    if d.get("address") and d.get("theme") == "food":  # local SEO: Restaurant schema (demo itself stays noindex)
+        dn = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+        sj = {"@context":"https://schema.org","@type":"Restaurant","name":name,"telephone":phone,"address":d["address"],
+              "servesCuisine":d.get("cuisine","Pizza"),"priceRange":d.get("price_range","$$"),"url":d.get("website","")}
+        if d.get("open_hours"):
+            sj["openingHoursSpecification"]=[{"@type":"OpeningHoursSpecification","dayOfWeek":dn[i],"opens":f"{o%24:02d}:00","closes":f"{c%24:02d}:00"} for i,(o,c) in enumerate(d["open_hours"])]
+        if d.get("rating"): sj["aggregateRating"]={"@type":"AggregateRating","ratingValue":d["rating"],"reviewCount":re.sub(r"\D","",str(d.get("review_count","")) or "0")}
+        sj = {k:v for k,v in sj.items() if v}
+        schema = '<script type="application/ld+json">' + json.dumps(sj).replace("</","<\\/") + '</script>\n'
     navl = "".join(f'<a href="#{k}">{v}</a>' for k, v in nav)
     chips = "".join(f'<span>{e(c)}</span>' for c in d.get("highlights", []))
     call = f'<a class="fab" href="tel:{tel(phone)}" aria-label="Call {e(name)}">{ICONS["phone"]}</a>' if phone else ""
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(name)} | Demo website preview</title><meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Demo website preview for {e(name)}, made by Farq LLC. Not the official site.">
+{schema}<meta name="description" content="Demo website preview for {e(name)}, made by Farq LLC. Not the official site.">
 <meta property="og:title" content="{e(name)}: demo website preview"><meta property="og:description" content="{e(d.get('tagline',''))}">
 {f'<meta property="og:image" content="{e(hero)}">' if hero else ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet">{'<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">' if neon else ''}
@@ -217,6 +238,27 @@ h2{{font-family:var(--hf);font-size:clamp(32px,4.4vw,50px);line-height:1.08;marg
 .aboutpic.mono{{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));animation:float 12s ease-in-out infinite}}
 .aboutpic.mono span{{font-family:var(--hf);font-size:120px;color:#fff;opacity:.9}}
 .grp+.grp{{margin-top:70px}}
+.layers{{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:10px}}
+.stack{{position:relative;height:calc(var(--n)*105px + 200px);perspective:1000px}}
+.lz{{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:rotateX(64deg) translateZ(0);transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.2,.8,.2,1.15);transition-delay:calc((3 - var(--i))*.18s)}}
+.layers.seen .lz{{transform:rotateX(64deg) translateZ(calc(((var(--n) - 1)/2 - var(--i))*-1*-110px))}}
+.disk{{width:100%;height:100%;border-radius:50%;animation:rot 30s linear infinite}}@keyframes rot{{to{{transform:rotate(360deg)}}}}
+.lz-dough .disk{{background:radial-gradient(circle,#f3d19c 0 62%,#d9a35a 67%,#b9782f 73%,#8f5520 74%,transparent 75%);box-shadow:0 40px 60px -20px rgba(0,0,0,.7)}}
+.lz-sauce .disk{{background:radial-gradient(circle,#c8321f 0 56%,#a3241a 64%,transparent 66%);filter:drop-shadow(0 0 22px rgba(220,50,31,.55))}}
+.lz-cheese .disk{{background:radial-gradient(circle at 35% 40%,#fff6cf 0 9%,transparent 10%),radial-gradient(circle at 62% 62%,#fff6cf 0 8%,transparent 9%),radial-gradient(circle at 60% 30%,#ffeaa6 0 7%,transparent 8%),radial-gradient(circle,#ffd65c 0 58%,#f2b93b 62%,transparent 64%)}}
+.lz-top .disk{{background:radial-gradient(circle at 30% 35%,#b3261e 0 7%,transparent 7.5%),radial-gradient(circle at 65% 30%,#b3261e 0 7%,transparent 7.5%),radial-gradient(circle at 50% 55%,#b3261e 0 7%,transparent 7.5%),radial-gradient(circle at 28% 66%,#b3261e 0 7%,transparent 7.5%),radial-gradient(circle at 70% 66%,#b3261e 0 7%,transparent 7.5%),radial-gradient(circle at 45% 20%,#3f9b3a 0 3.5%,transparent 4%),radial-gradient(circle at 78% 48%,#3f9b3a 0 3.5%,transparent 4%),radial-gradient(circle at 22% 48%,#3f9b3a 0 3.5%,transparent 4%),radial-gradient(circle at 55% 80%,#222 0 3%,transparent 3.5%),radial-gradient(circle at 40% 45%,#222 0 3%,transparent 3.5%)}}
+.labels{{display:grid;gap:18px}}.ll{{border-left:3px solid var(--ac);padding:6px 0 6px 18px;opacity:0;transform:translateX(30px);transition:opacity .8s,transform .8s;transition-delay:calc(.5s + var(--i)*.2s)}}
+.layers.seen .ll{{opacity:1;transform:none}}.ll b{{display:block;font-family:var(--hf);font-size:21px;margin-bottom:4px}}.ll span{{color:var(--mu)}}
+.dropwrap{{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;margin-top:60px}}
+.dropp{{display:grid;place-items:center;padding:30px 0}}
+.dp{{position:relative;width:min(340px,78vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 42%,#fff6cf 0 6%,transparent 7%),radial-gradient(circle at 64% 60%,#fff6cf 0 6%,transparent 7%),radial-gradient(circle,#ffd65c 0 56%,#e9a83a 60%,#c8321f 63%,#d9a35a 66%,#b9782f 72%,#8f5520 73%,transparent 74%);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 60px -10px var(--ac)}}
+.pc{{position:absolute;display:block;transform:translate(-50%,-50%);opacity:0;animation:drop 10s cubic-bezier(.3,.6,.4,1) infinite;animation-delay:calc(var(--i)*.28s)}}
+.pc.pep{{width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8423a,#9e1f18 70%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}}
+.pc.grn{{width:11%;height:3.2%;border-radius:40%;background:#3f9b3a;border:2px solid #2d7a2a}}
+.pc.oli{{width:6.5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,#1d1d1d 33%)}}
+.pc.mush{{width:10%;height:7%;border-radius:50% 50% 20% 20%;background:#c9b39a;box-shadow:inset 0 -3px 0 #a08a70}}
+@keyframes drop{{0%{{opacity:0;transform:translate(-50%,-420%) scale(1.6) rotate(-40deg)}}6%{{opacity:1}}10%{{transform:translate(-50%,-50%) scale(1) rotate(0)}}12%{{transform:translate(-50%,-62%) scale(1.04)}}14%,86%{{opacity:1;transform:translate(-50%,-50%) scale(1)}}94%,100%{{opacity:0;transform:translate(-50%,-50%) scale(.6)}}}}
+@media(max-width:860px){{.layers,.dropwrap{{grid-template-columns:1fr}}.lz{{width:240px;height:240px;margin:-120px 0 0 -120px}}.stack{{height:calc(var(--n)*80px + 180px)}}.layers.seen .lz{{transform:rotateX(64deg) translateZ(calc(((var(--n) - 1)/2 - var(--i))*85px))}}}}
 .mtabs{{position:sticky;top:64px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:-6px 0 26px;background:var(--sf);scrollbar-width:none}}.mtabs::-webkit-scrollbar{{display:none}}
 .mtab{{flex:none;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:10px 18px;border-radius:99px;font:600 14.5px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s}}
 .mtab:hover{{transform:translateY(-2px);border-color:var(--ac)}}.mtab.on{{background:var(--ac);border-color:var(--ac);color:#fff}}
@@ -224,7 +266,7 @@ h2{{font-family:var(--hf);font-size:clamp(32px,4.4vw,50px);line-height:1.08;marg
 .sizes{{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}}.sizes span{{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--tx);font-weight:700;font-size:14.5px}}.sizes small{{color:var(--ac2);font-size:12px;font-weight:800;letter-spacing:.05em}}
 @media(min-width:861px){{.mtabs{{flex-wrap:wrap}}}}
 .tabbed .grp .card,.tabbed .grp .rv{{opacity:1;transform:none}}
-nav.top .logo img{{height:42px;width:auto;display:block}}
+nav.top .logo img{{height:50px;width:auto;display:block}}
 .ogrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}}
 .ocard{{display:block;text-decoration:none;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:30px 26px;transition:transform .3s,box-shadow .3s,border-color .3s}}
 .ocard:hover{{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 44px -24px var(--ac)}}.ocard h3{{font-size:24px;margin:12px 0 6px}}.ocard p{{color:var(--mu)}}

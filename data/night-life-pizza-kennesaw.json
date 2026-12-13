@@ -770,5 +770,25 @@
    "url": "tel:4703558377"
   }
  ],
- "order_url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=PICKUP"
+ "order_url": "https://www.nightlifepizzakennesaw.com/store/22350?service_type=PICKUP",
+ "layers": [
+  {
+   "name": "Toppings",
+   "text": "Fresh-cut veggies and halal meats. Pork never enters our kitchen."
+  },
+  {
+   "name": "Cheese",
+   "text": "A generous layer of mozzarella, baked till it stretches."
+  },
+  {
+   "name": "Sauce",
+   "text": "Our special tomato sauce, made from scratch in-house."
+  },
+  {
+   "name": "Dough",
+   "text": "Fresh dough made every day, hand-tossed for every order."
+  }
+ ],
+ "drop_title": "Topped fresh, one piece at a time",
+ "drop_text": "Every pie is built to order. Pick a house favorite like the Night Life Pizza, or create your own with as many toppings as you want."
 }
