@@ -40,7 +40,7 @@ def wedges():
         a0, a1 = math.radians(i * 45 - 90), math.radians(i * 45 - 45)
         am = (a0 + a1) / 2
         pts = ["50% 50%"] + [f"{50 + 75 * math.cos(a):.2f}% {50 + 75 * math.sin(a):.2f}%" for a in (a0, am, a1)]
-        out.append(f'<div class="w" style="--dx:{math.cos(am):.3f};--dy:{math.sin(am):.3f};--cp:polygon({",".join(pts)})">' + "<i></i>" * 5 + "</div>")
+        out.append(f'<div class="w" style="--dx:{math.cos(am):.3f};--dy:{math.sin(am):.3f};--cp:polygon({",".join(pts)})">' + "<i></i>" * 10 + "</div>")
     return "".join(out)
 
 
