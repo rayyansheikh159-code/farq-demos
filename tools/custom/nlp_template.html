@@ -241,7 +241,7 @@ header.top.stuck{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(27,1
 .gal:hover .grow{animation-play-state:paused}
 .gi{height:clamp(190px,24vw,300px);border-radius:22px;overflow:hidden;flex:none;cursor:zoom-in;position:relative}
 .gi img{height:100%;width:auto;transition:transform .7s var(--ease)}.gi:hover img{transform:scale(1.08)}
-.lb{position:fixed;inset:0;z-index:300;background:rgba(13,9,8,.94);display:none;place-items:center;padding:24px;cursor:zoom-out}.lb.on{display:grid}.lb img{max-height:90vh;border-radius:16px;animation:catin .4s var(--ease)}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(13,9,8,.94);display:none;place-items:center;padding:24px;cursor:zoom-out}.lb.on{display:grid}.lbx{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center}.lb img{max-width:100%}.lb img{max-height:90vh;border-radius:16px;animation:catin .4s var(--ease)}
 
 /* GOOGLE / REVIEWS */
 .goog{background:var(--paper);overflow:hidden}
@@ -337,7 +337,7 @@ footer.ft{background:#0D0908;color:rgba(255,244,226,.75);padding:60px 0 120px;fo
  .build .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding-top:78px;align-items:start}.bstage{order:-1;height:42vh}.bstage .ph,.bstage .pie3d{--size:min(40vh,76vw);width:min(40vh,76vw)}.build .pin{padding-bottom:84px}
  .steps{padding-left:30px;padding-right:22px}.stp{padding:7px 0;display:none}.stp.on{display:block}.stp.on p{max-height:none!important}.stp h3{font-size:clamp(24px,7vw,34px)}.stp p{font-size:15px}.stp.on p{max-height:110px}.hint{display:none}
  .play .wrap,.story .wrap,.cater .wrap,.visit .wrap,.extras{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
- .ghead{grid-template-columns:1fr}.hrs{grid-template-columns:repeat(4,1fr)}.late{background-attachment:scroll;background-position:60% 0}
+ .ghead{grid-template-columns:1fr}.hrs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hrs div{padding-left:4px;padding-right:4px;min-width:0}.late{background-attachment:scroll;background-position:60% 0}
  .fg{grid-template-columns:1fr 1fr}form.card{grid-template-columns:1fr}.map{min-height:340px}
  .mbar{display:flex}.traybtn{bottom:82px;right:12px;height:54px}.traybtn i{width:40px;height:40px}.eat{display:none}
  .it .im{width:84px;height:84px}.late h2{font-size:clamp(48px,14vw,90px)}
@@ -436,7 +436,7 @@ footer.ft{background:#0D0908;color:rgba(255,244,226,.75);padding:60px 0 120px;fo
  <div class="wrap">
   <div class="mhead">
    <div><p class="kick rv">The full menu</p><h2 class="rv">Pick your <em>craving.</em></h2></div>
-   <label class="search rv"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg><input id="q" type="search" placeholder="Search the menu: wings, philly, alfredo…" aria-label="Search the menu"></label>
+   <label class="search rv"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg><input id="q" type="search" placeholder="Search: wings, philly, knots" aria-label="Search the menu"></label>
   </div>
   <div class="tabs" id="tabs" role="tablist">@@TABS@@</div>
   @@CATS@@
@@ -619,7 +619,7 @@ footer.ft{background:#0D0908;color:rgba(255,244,226,.75);padding:60px 0 120px;fo
 <nav class="mbar" aria-label="Quick actions">
  <a href="tel:+14703558377">@@PHONEICO@@Call</a><a href="#menu">Menu</a><a class="o" href="@@ORDER@@" target="_blank" rel="noopener"><i></i>Order now</a>
 </nav>
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><button class="lbx" aria-label="Close photo">×</button><img alt=""></div>
 
 <script>
 const MENU=@@MENUJSON@@;
@@ -646,9 +646,9 @@ function tick(){
  $('#latetext').textContent=open?'Cravings don\'t keep office hours and neither do we. Kitchen closes in '+dur(closeIn)+'.':'We open at 4 PM every day. Back in '+dur(openIn)+'. Order ahead online any time.';
  const today=late?pw:w;$$('#hrs div,#htab div').forEach(d=>d.classList.toggle('now',+d.dataset.d===today));
  // 5 to 10 PM deals
- const on=h>=17&&h<22,txt=on?'ends in '+dur(22-h):(h<17&&h>=3?'start in '+dur(17-h):'back at 5 PM');
+ const on=h>=17&&h<22,txt=on?'ends in '+dur(22-h):(h<17&&h>=11?'start in '+dur(17-h):'back at 5 PM');
  const dc=$('#dealclock');dc.innerHTML='5 to 10 PM deals: <b>'+(on?'LIVE · ':'')+txt+'</b>';
- $$('.tag.t b').forEach(b=>b.textContent=on?'Live · ends in '+dur(22-h):(h<17&&h>=3?'Starts in '+dur(17-h):'Back at 5 PM'));
+ $$('.tag.t b').forEach(b=>b.textContent=on?'Live · ends in '+dur(22-h):(h<17&&h>=11?'Starts in '+dur(17-h):'Back at 5 PM'));
 }
 tick();setInterval(tick,1000);
 
