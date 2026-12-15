@@ -96,7 +96,7 @@ def main():
         for x in c["items"]: x["_ico"] = CATICO.get(c["id"], "plate")
     listed = [c for c in menu if c["id"] != "deals"]
     tabs = "".join(f'<button class="tab{" on" if i == 0 else ""}" role="tab" data-c="{c["id"]}">{e(c["tab"])} <small>{len(c["items"])}</small></button>' for i, c in enumerate(listed))
-    cats = "".join(f'<div class="cat{" on" if i == 0 else ""}" id="c-{c["id"]}"><div class="cath"><h3>{e(c["title"])}</h3><p>{e(c["sub"])}</p></div><div class="grid">' + "".join(item(x) for x in c["items"]) + "</div></div>" for i, c in enumerate(listed))
+    cats = "".join(f'<div class="cat{" on" if i == 0 else ""}" id="c-{c["id"]}"><div class="cath"><h3>{e(c["title"])}</h3><p>{e(c["sub"])}</p></div><div class="grid">' + "".join(item(x) for x in c["items"]) + "</div>" + (f'<button class="more" type="button">Show all {len(c["items"])} items</button>' if len(c["items"]) > 6 else "") + "</div>" for i, c in enumerate(listed))
     mq = ["Open till 4 AM", "100% halal", "Fresh dough daily", "Ready in 20 to 30 min", "Wings · Calzones · Subs", "Dine-in · Pickup · Delivery", "Kennesaw's late-night slice"]
     mq2 = ["No pork. Ever", "Sauce made in-house", "Hand-tossed to order", "12+ years in Kennesaw", "4.5 stars on Google", "Catering for any crowd"]
     mqh = lambda xs: "".join(f"<span>{e(x)}</span>" for x in xs) * 4

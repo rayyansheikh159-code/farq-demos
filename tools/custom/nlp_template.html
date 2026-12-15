@@ -143,7 +143,7 @@ header.top.stuck{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(27,1
 /* HOW WE BUILD IT: sticky scroll scene */
 .build{padding:0;background:var(--ink) url(a/s-flour.webp) center/cover;color:#FFF4E2}
 .build:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,19,16,.96) 0,rgba(27,19,16,.82) 55%,rgba(27,19,16,.6))}
-.build .track{height:440vh;position:relative}
+.build .track{height:320vh;position:relative}
 .build .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;overflow:hidden}
 .steps{display:grid;gap:8px;position:relative;padding-left:34px}
 .steps:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:rgba(255,255,255,.14);border-radius:3px}
@@ -172,7 +172,7 @@ header.top.stuck{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(27,1
 .cat{display:none}.cat.on{display:block;animation:catin .5s var(--ease)}@keyframes catin{from{opacity:0;transform:translateY(16px)}}
 .menu.searching .cat{display:block}.menu.searching .cat.empty{display:none}
 .cath{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 20px}.cath h3{font-size:clamp(30px,4vw,48px)}.cath p{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.cat:not(.all) .grid>.it:nth-child(n+7){display:none}.menu.searching .cat .grid>.it{display:grid}.menu.searching .cat .grid>.it.hide{display:none}.more{display:block;margin:18px auto 0;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15.5px;box-shadow:inset 0 0 0 2px var(--ink);background:transparent;color:var(--ink)}.more:hover{background:var(--ink);color:#fff}.cat.all .more,.menu.searching .more{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
 .it{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;position:relative}
 .it:hover{transform:translateY(-4px);box-shadow:0 22px 36px -26px rgba(27,19,16,.6);border-color:rgba(27,19,16,.3)}
 .it.hide{display:none}
@@ -335,7 +335,8 @@ footer.ft{background:#0D0908;color:rgba(255,244,226,.75);padding:60px 0 120px;fo
  .note.n1{left:6%;bottom:auto;top:0}.note.n2{display:none}.ring,.ringc{right:5%;top:0}
  .build .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding-top:78px;align-items:start}.bstage{order:-1;height:42vh}.bstage .ph,.bstage .pie3d{--size:min(40vh,76vw);width:min(40vh,76vw)}.build .pin{padding-bottom:84px}
  .steps{padding-left:30px;padding-right:22px}.stp{padding:7px 0;display:none}.stp.on{display:block}.stp.on p{max-height:none!important}.stp h3{font-size:clamp(24px,7vw,34px)}.stp p{font-size:15px}.stp.on p{max-height:110px}.hint{display:none}
- .story .wrap,.cater .wrap,.visit .wrap,.extras{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+ .pros{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none}.pros::-webkit-scrollbar{display:none}.pros .pro{flex:0 0 78%;scroll-snap-align:start}
+ .story .wrap,.cater .wrap,.visit .wrap,.extras{grid-template-columns:1fr}.stats{display:none}
  .ghead{grid-template-columns:1fr}.hrs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hrs div{padding-left:4px;padding-right:4px;min-width:0}.late{background-attachment:scroll;background-position:60% 0}
  .fg{grid-template-columns:1fr 1fr}form.card{grid-template-columns:1fr}.map{min-height:340px}
  .mbar{display:flex}.traybtn{bottom:82px;right:12px;height:54px}.traybtn i{width:40px;height:40px}.eat{display:none}
@@ -453,7 +454,7 @@ footer.ft{background:#0D0908;color:rgba(255,244,226,.75);padding:60px 0 120px;fo
   <p class="kick rv">While everyone else is closed</p>
   <h2 class="rv">It's <span class="bigclock" id="bigclock" style="font-size:inherit">late</span>.<br>We're <em id="latestate">still open.</em></h2>
   <p class="lead rv" style="margin-top:18px" id="latetext">Cravings don't keep office hours and neither do we.</p>
-  <div class="hrs rv" id="hrs">@@HRS@@</div>
+<!--@@HRS@@-->
   <div class="cta rv"><a class="btn" href="@@ORDER@@" target="_blank" rel="noopener"><span class="mini"></span>Order now</a><a class="btn ghost" href="tel:+14703558377">@@PHONEICO@@Call (470) 355-8377</a></div>
  </div>
 </section>
@@ -682,6 +683,7 @@ addEventListener('pointerup',()=>down=false);rail.addEventListener('click',e=>{i
 
 /* menu tabs, sizes, search */
 const menu=$('#menu'),tabs=$$('.tab'),cats=$$('.cat');
+document.addEventListener('click',e=>{const m=e.target.closest('.more');if(m)m.parentElement.classList.add('all')});
 function showCat(id){tabs.forEach(t=>t.classList.toggle('on',t.dataset.c===id));cats.forEach(c=>c.classList.toggle('on',c.id==='c-'+id))}
 tabs.forEach(t=>t.onclick=()=>{$('#q').value='';search('');showCat(t.dataset.c);t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
  const y=$('#tabs').getBoundingClientRect().top;if(y<60||y>innerHeight*.6)scrollTo({top:scrollY+$('.mhead').getBoundingClientRect().top-90,behavior:'smooth'})});
