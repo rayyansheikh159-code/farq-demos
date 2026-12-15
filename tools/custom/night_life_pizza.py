@@ -34,14 +34,16 @@ CATICO = {"deals": "slice", "pizza": "slice", "byo": "slice", "calzones": "slice
 
 
 def wedges():
-    """Eight pie slices. Each is five stacked layers (crust sides + photo top) clipped to a wedge."""
-    out = []
+    """Eight pie slices, drawn flat (no 3D sorting): first every slice's crust side, then every photo top."""
+    crust, top = [], []
     for i in range(8):
         a0, a1 = math.radians(i * 45 - 90), math.radians(i * 45 - 45)
         am = (a0 + a1) / 2
         pts = ["50% 50%"] + [f"{50 + 75 * math.cos(a):.2f}% {50 + 75 * math.sin(a):.2f}%" for a in (a0, am, a1)]
-        out.append(f'<div class="w" style="--dx:{math.cos(am):.3f};--dy:{math.sin(am):.3f};--cp:polygon({",".join(pts)})">' + "<i></i>" * 10 + "</div>")
-    return "".join(out)
+        st = f'style="--dx:{math.cos(am):.3f};--dy:{math.sin(am):.3f};--cp:polygon({",".join(pts)})"'
+        crust.append(f'<div class="w wc" data-w="{i}" {st}>' + "<i></i>" * 6 + "</div>")
+        top.append(f'<div class="w wt" data-w="{i}" {st}></div>')
+    return "".join(crust) + "".join(top)
 
 
 def tops():
