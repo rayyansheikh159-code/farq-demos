@@ -65,6 +65,7 @@ def initials(name):
 
 def build(path):
     d = json.load(open(path)); slug = d["slug"]
+    if d.get("custom"): return slug + " (custom page, kept as is)"  # hand-built index.html lives in <slug>/
     bg, sf, ac, ac2, tx, hf = THEMES.get(d.get("theme", "service"), THEMES["service"])
     if d.get("colors"):  # optional brand colors: {"ac": "#hex", "ac2": "#hex"}
         ac = d["colors"].get("ac", ac); ac2 = d["colors"].get("ac2", ac2)
