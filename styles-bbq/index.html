@@ -101,11 +101,36 @@ h2 i{font-style:italic;font-weight:400;color:var(--gold)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:70px;align-items:start}
 .cat{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--gold);margin:46px 0 4px}
 .cat:first-child{margin-top:0}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
 .item h3{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.4vw,32px);line-height:1.1;letter-spacing:-.01em;transition:color .3s}
 .item small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
 .item .pr{font-family:var(--serif);font-weight:300;font-size:30px;color:var(--gold2)}
 .item .th{display:none}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.08);color:var(--gold2);font-size:24px;font-weight:400;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.qty button:hover{background:rgba(217,164,65,.2)}.qty button:active{transform:scale(.92)}
+.qty b{min-width:22px;text-align:center;font-weight:700}
+.qty .minus,.qty b{display:none}
+.qty.has .minus{display:grid}.qty.has b{display:block}
+.qty.has .plus{background:var(--gold);color:#1a1209;border-color:var(--gold)}
+.cartbar{position:fixed;right:24px;bottom:24px;z-index:66;display:none;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(26,20,17,.96);border:1px solid rgba(217,164,65,.5);box-shadow:0 20px 50px -10px #000;font-weight:700}
+body.hascart .cartbar{display:flex;animation:fadeup .4s var(--ease)}
+.cartbar span{display:flex;align-items:center;gap:10px}.cartbar .ic{color:var(--gold2)}
+.cartbar .btn{min-height:46px;padding:10px 22px}
+dialog.sheet{border:1px solid var(--line);border-radius:28px;background:var(--bg3);color:var(--bone);padding:34px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+dialog.sheet::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.sheet h3{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .qty button{width:38px;height:38px;font-size:20px}
+.line .lt{font-family:var(--serif);font-size:20px;color:var(--gold2);min-width:48px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700}.tot b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--gold2)}
+.sheet .hint{font-size:14px;color:var(--bone2);margin:6px 0 16px}
+.sheet .send{display:grid;gap:10px;margin-top:20px}
+.sheet .empty{color:var(--bone2);padding:20px 0}
+.sheet .fine2{font-size:13.5px;color:var(--mute);text-align:center;margin-top:12px}
+.sheet .fine2 a{color:var(--gold);display:inline-block;padding:12px 2px;margin:-12px 0}
 .item:hover,.item.on{padding-left:14px}
 .item:hover h3,.item.on h3{color:var(--gold2)}
 .preview{position:sticky;top:110px}
@@ -196,14 +221,14 @@ footer .cols p a,footer .cols p span{display:inline-flex;align-items:center;gap:
 .mgrid,.cater .wrap,.find .wrap{grid-template-columns:minmax(0,1fr);gap:50px}
 .steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:22px;align-items:center;padding:30px 26px}.step .ring{margin:0;grid-row:1/3}.step p{margin-top:6px}
 .preview{display:none}
-.item{grid-template-columns:72px minmax(0,1fr) auto;align-items:center}
+.item{grid-template-columns:72px minmax(0,1fr) auto auto;align-items:center}
 .item .th{display:block;width:72px;height:72px;border-radius:16px;overflow:hidden;background:var(--bg3)}
 .item .th img{width:100%;height:100%;object-fit:cover}
 .item .th span{display:grid;place-items:center;height:100%;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--gold)}
 .item:hover,.item.on{padding-left:0}
 footer .cols{grid-template-columns:1fr 1fr}
 }
-@media (max-width:359px){.nav nav a:last-child{display:none}.wiz h3{font-size:28px}}
+@media (max-width:359px){body .item small{display:none}body .item h3{font-size:19px}body .item{gap:9px;grid-template-columns:48px minmax(0,1fr) auto auto}body .item .th{width:48px;height:48px}body .item .pr{font-size:21px}body .item .qty button{width:40px;height:40px}.nav nav a:last-child{display:none}.wiz h3{font-size:28px}}
 @media (max-width:640px){
 body{font-size:16px}
 .wrap{width:calc(100% - 36px)}
@@ -220,8 +245,12 @@ body{font-size:16px}
 .hero .bottom{padding-bottom:34px}
 .hero .side{display:none}
 .menu,.cater,.find{padding:96px 0}.quote{padding:100px 0}
-.item{grid-template-columns:60px minmax(0,1fr) auto;gap:14px}
-.item .th{width:60px;height:60px}
+.item{grid-template-columns:56px minmax(0,1fr) auto auto;gap:11px}
+.item h3{font-size:21px}
+.cartbar{left:12px;right:12px;bottom:12px;justify-content:space-between}
+body.hascart .mbar{display:none}
+dialog.sheet{padding:26px 20px 22px}
+.item .th{width:56px;height:56px}
 .item .pr{font-size:24px}
 .fg,.tiles{grid-template-columns:minmax(0,1fr)}
 .wiz{padding:26px 20px}
@@ -257,7 +286,7 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
       <div class="copy">
         <h1>Smoked low and slow <i>in Kennesaw.</i></h1>
         <p>Pitmaster Greco Styles' BBQ truck. Brisket, ribs, pulled pork and wings, with two sides on every plate.</p>
-        <div class="acts"><a class="btn gold" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>See the menu</a><a class="btn ghost" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order online</a></div>
+        <div class="acts"><a class="btn gold" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>See the menu</a><a class="btn ghost" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order now</a></div>
         <a class="today" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><i></i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Where's the truck today? See this week's stops</a>
       </div>
       <div class="side"><div class="price">$19<small>Brisket plate, two sides included</small></div><div class="badges"><span><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Smoked low and slow</span><span><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Food truck and catering</span></div></div>
@@ -293,8 +322,8 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
         <div class="cap"><span id="pname"></span><b id="pprice"></b></div>
       </aside>
     </div>
-    <div class="order"><div><h3>Hungry now?</h3><p>Order ahead online and pick it up at the truck.</p></div><a class="btn gold" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order online</a></div>
-    <p class="mnote">Prices and online ordering are from the Styles BBQ page on <a href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener">Goodfynd</a>.</p>
+    <div class="order"><div><h3>Hungry now?</h3><p>Tap + on anything above, then send your order to the truck. Pay at pickup.</p></div><button type="button" class="btn gold" id="openCart2"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Review my order</button></div>
+    <p class="mnote">Prices from the Styles BBQ menu on <a href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener">Goodfynd</a>.</p>
   </div>
 </section>
 
@@ -364,7 +393,23 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn ghost" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order</a><a class="btn gold" href="#catering"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book</a></div>
+<div class="cartbar" id="cartbar"><span><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span id="cbtxt"></span></span><button type="button" class="btn gold" id="openCart">Review order</button></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sh">
+  <div class="top"><h3 id="sh">Your order</h3><button type="button" class="x" id="closeCart" aria-label="Close">&times;</button></div>
+  <div id="lines"></div>
+  <div id="cform">
+    <div class="tot"><span>Total</span><b id="ctot"></b></div>
+    <p class="hint" id="chint"></p>
+    <div class="fg">
+      <div class="f"><label for="on">Your name</label><input id="on" autocomplete="name"></div>
+      <div class="f"><label for="ot">Pickup time</label><input id="ot" placeholder="Today, 12:30"></div>
+      <div class="f full"><label for="oo">Sides and notes</label><textarea id="oo" rows="2" placeholder="Which sides, sauce, anything else"></textarea></div>
+    </div>
+    <div class="send"><a class="btn gold" id="osms" href="#"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Text my order</a><a class="btn ghost" id="omail" href="#"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email it instead</a></div>
+    <p class="fine2">Opens your messages with the order filled in. Pay at the truck. Or call <a href="tel:+17703240919">(770) 324-0919</a>.</p>
+  </div>
+</dialog>
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn ghost" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order</a><a class="btn gold" href="#catering"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book</a></div>
 
 <script>
 {
@@ -381,13 +426,34 @@ $("#track").innerHTML=one+one+one+one;
 /* menu */
 const MENU=[["Plates",[["Brisket Plate","Choice of two sides",19,"img/brisket.jpg"],["Rib Plate","Choice of two sides",15,"img/ribs.jpg"],["Pulled Pork Plate","Choice of two sides",14,"img/pork.jpg"],["Wings Plate","Comes with two sides",14,"img/1.jpg"],["Hot Dog Plate","Choice of two sides",9]]],["Sandwiches and more",[["Brisket Sandwich","",14,"img/brisket-sand.jpg"],["Pulled Pork Sandwich","",14,"img/pork-sand.jpg"],["Ribs Only","3 bones",10,"img/ribs.jpg"]]],["Sides",[["Mac N Cheese","",4,"img/mac.jpg"],["Baked Beans","",3],["Cole Slaw","",3],["Potato Salad","",3]]]];
 const ALL=[],CI={"Plates":"fork","Sandwiches and more":"bun","Sides":"bowl"};
-$("#mlist").innerHTML=MENU.map(([cat,items])=>`<p class="cat"><svg class="ic" aria-hidden="true"><use href="#i-${CI[cat]}"/></svg>${cat}</p>`+items.map(it=>{const k=ALL.push(it)-1;return `<div class="item" data-k="${k}" tabindex="0"><div class="th">${it[3]?`<img src="${it[3]}" alt="" loading="lazy">`:`<span>${it[0][0]}</span>`}</div><div><h3>${it[0]}</h3>${it[1]?`<small>${it[1]}</small>`:""}</div><span class="pr">$${it[2]}</span></div>`}).join("")).join("");
+$("#mlist").innerHTML=MENU.map(([cat,items])=>`<p class="cat"><svg class="ic" aria-hidden="true"><use href="#i-${CI[cat]}"/></svg>${cat}</p>`+items.map(it=>{const k=ALL.push(it)-1;return `<div class="item" data-k="${k}" tabindex="0"><div class="th">${it[3]?`<img src="${it[3]}" alt="" loading="lazy">`:`<span>${it[0][0]}</span>`}</div><div><h3>${it[0]}</h3>${it[1]?`<small>${it[1]}</small>`:""}</div><span class="pr">$${it[2]}</span><div class="qty" data-q="${k}"><button type="button" class="minus" aria-label="Take off one ${it[0]}">&minus;</button><b>0</b><button type="button" class="plus" aria-label="Add ${it[0]}">+</button></div></div>`}).join("")).join("");
 const srcs=[...new Set(ALL.map(a=>a[3]).filter(Boolean))];
 $("#pph").innerHTML=srcs.map(s=>`<img src="${s}" alt="" data-src="${s}">`).join("")+`<div class="none" id="pnone"></div>`;
 function show(k){const it=ALL[k];$$(".item").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));$$("#pph img").forEach(im=>im.classList.toggle("on",im.dataset.src===it[3]));const n=$("#pnone");if(!it[3])n.textContent=it[0];n.classList.toggle("on",!it[3]);$("#pname").textContent=it[0];$("#pprice").textContent="$"+it[2]}
 $("#mlist").addEventListener("mouseover",e=>{const it=e.target.closest(".item");if(it)show(+it.dataset.k)});
 $("#mlist").addEventListener("focusin",e=>{const it=e.target.closest(".item");if(it)show(+it.dataset.k)});
 show(0);
+
+/* order cart */
+const cart={},sheet=$("#sheet");
+function sync(){let n=0,t=0;ALL.forEach((it,k)=>{const q=cart[k]||0;n+=q;t+=q*it[2];const el=$(`.qty[data-q="${k}"]`);el.classList.toggle("has",q>0);el.querySelector("b").textContent=q});
+  document.body.classList.toggle("hascart",n>0);$("#cbtxt").textContent=`${n} item${n===1?"":"s"} · $${t}`;
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);
+  $("#lines").innerHTML=ks.length?ks.map(k=>`<div class="line"><span>${ALL[k][0]}</span><div class="qty has" data-l="${k}"><button type="button" class="minus" aria-label="Take off one ${ALL[k][0]}">&minus;</button><b>${cart[k]}</b><button type="button" class="plus" aria-label="Add one ${ALL[k][0]}">+</button></div><span class="lt">$${cart[k]*ALL[k][2]}</span></div>`).join(""):`<p class="empty">Nothing here yet. Close this and tap + on the menu.</p>`;
+  $("#cform").hidden=!ks.length;$("#ctot").textContent="$"+t;
+  $("#chint").textContent=ks.some(k=>/Plate/.test(ALL[k][0]))?"Plates come with two sides: mac n cheese, baked beans, cole slaw or potato salad. Tell us which below.":"";
+  return{ks,t}}
+function bump(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);sync()}
+$("#mlist").addEventListener("click",e=>{const b=e.target.closest(".qty button");if(b)bump(+b.parentNode.dataset.q,b.classList.contains("plus")?1:-1)});
+$("#lines").addEventListener("click",e=>{const b=e.target.closest(".qty button");if(b)bump(+b.parentNode.dataset.l,b.classList.contains("plus")?1:-1)});
+const openCart=()=>{sync();sheet.showModal()};
+$("#openCart").onclick=openCart;$("#openCart2").onclick=openCart;$("#closeCart").onclick=()=>sheet.close();
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close()});
+function orderText(){const{ks,t}=sync();return "Order for Styles BBQ\n\n"+ks.map(k=>`${cart[k]} x ${ALL[k][0]} ($${cart[k]*ALL[k][2]})`).join("\n")+`\n\nTotal: $${t}\nName: ${$("#on").value.trim()}`+($("#ot").value.trim()?`\nPickup: ${$("#ot").value.trim()}`:"")+($("#oo").value.trim()?`\nNotes: ${$("#oo").value.trim()}`:"")}
+function sendOrder(e,kind){const n=$("#on");if(!n.value.trim()){e.preventDefault();n.classList.toggle("bad",false);void n.offsetWidth;n.classList.add("bad");n.focus();return}
+  n.classList.toggle("bad",false);const body=encodeURIComponent(orderText());e.currentTarget.href=kind==="sms"?`sms:+17703240919?&body=${body}`:`mailto:tastebudzbygstyles@gmail.com?subject=${encodeURIComponent("Pickup order from "+n.value.trim())}&body=${body}`}
+$("#osms").addEventListener("click",e=>sendOrder(e,"sms"));$("#omail").addEventListener("click",e=>sendOrder(e,"mail"));
+sync();
 
 /* hero scroll + nav + bar */
 const nav=$("#nav"),shot=$("#shot"),bgp=$("#bgp"),how=$("#how"),word=$("#word"),mb=$("#mbar"),hero=$(".hero");
