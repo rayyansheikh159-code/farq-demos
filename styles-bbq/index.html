@@ -126,6 +126,13 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .line .qty button{width:38px;height:38px;font-size:20px}
 .line .lt{font-family:var(--serif);font-size:20px;color:var(--gold2);min-width:48px;text-align:right}
 .tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700}.tot b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--gold2)}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;margin:16px 0 4px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--bg2)}
+.pick>.ic{font-size:22px;color:var(--mute);margin-top:2px}
+.pick small{display:block;font-size:13px;font-weight:800;color:var(--mute)}
+.pick b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.pick span{display:block;font-size:14.5px;color:var(--bone2)}
+.pick a{grid-column:1/-1;margin-top:10px;min-height:46px}
+.pick.on{border-color:rgba(110,200,120,.45)}.pick.on>.ic,.pick.on small{color:#8fdb97}
 .sheet .hint{font-size:14px;color:var(--bone2);margin:6px 0 16px}
 .sheet .send{display:grid;gap:10px;margin-top:20px}
 .sheet .empty{color:var(--bone2);padding:20px 0}
@@ -424,6 +431,7 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
   <div id="lines"></div>
   <div id="cform">
     <div class="tot"><span>Total</span><b id="ctot"></b></div>
+    <div class="pick" id="pick"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><small id="pks">Pickup location</small><b id="pkp"></b><span id="pkm"></span></div><a class="btn ghost" id="pkd" href="#" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg>Get directions</a></div>
     <p class="hint" id="chint"></p>
     <div class="fg">
       <div class="f"><label for="on">Your name</label><input id="on" autocomplete="name"></div>
@@ -465,7 +473,12 @@ function truckNow(){try{const t=JSON.parse(localStorage.getItem(TKEY)||"null");i
 const ago=ms=>{const m=Math.round(ms/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" hr ago"};
 const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 let lastSig="";
-function paintTruck(){const t=truckNow(),L=$("#live"),has=t&&t.lat!=null;
+function paintPick(t){const has=t&&t.lat!=null;$("#pick").classList.toggle("on",!!t);$("#pkd").hidden=!t;
+  if(!t){$("#pks").textContent="Pickup location";$("#pkp").textContent="The truck is not out right now";$("#pkm").textContent="You can still send your order and ask where to pick it up.";return}
+  const place=t.place||"The truck's live spot";$("#pks").textContent="Pick up at the truck";$("#pkp").textContent=place;
+  $("#pkm").textContent=(t.until?"Serving here until "+clock(t.until)+". ":"")+"Updated "+ago(Date.now()-t.at)+".";
+  $("#pkd").href="https://www.google.com/maps/dir/?api=1&destination="+(has?t.lat+","+t.lng:encodeURIComponent(place))}
+function paintTruck(){const t=truckNow(),L=$("#live"),has=t&&t.lat!=null;paintPick(t);
   L.classList.toggle("on",!!t);L.classList.toggle("geo",!!has);$("#lac").hidden=!t;
   if(!t){$("#lst").textContent="Not serving right now";$("#lpl").textContent="The truck is parked for now";$("#lme").textContent="When it rolls out, the spot shows up here. Upcoming stops are posted on Facebook and Instagram.";$("#lup").textContent="";$("#todayt").textContent="Where's the truck right now?";$("#lmap").innerHTML="";lastSig="";return}
   const place=t.place||"Live location";
@@ -493,7 +506,7 @@ $("#lines").addEventListener("click",e=>{const b=e.target.closest(".qty button")
 const openCart=()=>{sync();sheet.showModal()};
 $("#openCart").onclick=openCart;$("#openCart2").onclick=openCart;$("#closeCart").onclick=()=>sheet.close();
 sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close()});
-function orderText(){const{ks,t}=sync();return "Order for Styles BBQ\n\n"+ks.map(k=>`${cart[k]} x ${ALL[k][0]} ($${cart[k]*ALL[k][2]})`).join("\n")+`\n\nTotal: $${t}\nName: ${$("#on").value.trim()}`+($("#ot").value.trim()?`\nPickup: ${$("#ot").value.trim()}`:"")+($("#oo").value.trim()?`\nNotes: ${$("#oo").value.trim()}`:"")}
+function orderText(){const{ks,t}=sync();return "Order for Styles BBQ\n\n"+ks.map(k=>`${cart[k]} x ${ALL[k][0]} ($${cart[k]*ALL[k][2]})`).join("\n")+`\n\nTotal: $${t}\nName: ${$("#on").value.trim()}`+(truckNow()?`\nPickup at: ${truckNow().place||"the truck's live spot"}`:"\nPickup at: please tell me where")+($("#ot").value.trim()?`\nPickup: ${$("#ot").value.trim()}`:"")+($("#oo").value.trim()?`\nNotes: ${$("#oo").value.trim()}`:"")}
 function sendOrder(e,kind){const n=$("#on");if(!n.value.trim()){e.preventDefault();n.classList.toggle("bad",false);void n.offsetWidth;n.classList.add("bad");n.focus();return}
   n.classList.toggle("bad",false);const body=encodeURIComponent(orderText());e.currentTarget.href=kind==="sms"?`sms:+17703240919?&body=${body}`:`mailto:tastebudzbygstyles@gmail.com?subject=${encodeURIComponent("Pickup order from "+n.value.trim())}&body=${body}`}
 $("#osms").addEventListener("click",e=>sendOrder(e,"sms"));$("#omail").addEventListener("click",e=>sendOrder(e,"mail"));
