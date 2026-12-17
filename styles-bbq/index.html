@@ -9,382 +9,491 @@
 <meta property="og:title" content="Styles BBQ: smoked low and slow in Kennesaw">
 <meta property="og:description" content="Brisket, ribs, pulled pork and wings from the truck. Book Styles BBQ for your next event.">
 <meta property="og:image" content="img/1.jpg">
-<meta name="theme-color" content="#141110">
+<meta name="theme-color" content="#120f0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Styles BBQ","servesCuisine":"Barbecue","telephone":"+17703240919","email":"tastebudzbygstyles@gmail.com","areaServed":"Kennesaw, GA and metro Atlanta","priceRange":"$","sameAs":["https://www.facebook.com/stylesbbq","https://www.instagram.com/gstylesbbq"]}</script>
 <style>
-:root{--coal:#141110;--coal2:#1c1715;--coal3:#2a221e;--ember:#e8562a;--flame:#f5a33b;--bone:#f6eee2;--bone2:#ebe0cf;--smoke:#a99d92;--ink:#1a1412;--r:18px;--disp:"Big Shoulders Display",Impact,sans-serif;--hand:"Caveat",cursive;--body:"DM Sans",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--coal:#120f0e;--coal2:#1b1614;--coal3:#2a211d;--ember:#e8562a;--ember2:#c93d14;--flame:#f5a33b;--bone:#f6eee2;--bone2:#e9dece;--smoke:#a99d92;--ink:#1a1412;--line:#e3d6c3;--disp:"Big Shoulders Display",Impact,sans-serif;--hand:"Caveat",cursive;--body:"DM Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 html,body{overflow-x:clip}
-body{font-family:var(--body);background:var(--coal);color:var(--bone);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--body);font-size:17px;background:var(--coal);color:var(--bone);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.demo{background:#000;color:#ddd;font-size:12.5px;text-align:center;padding:7px 14px;line-height:1.35}.demo b{color:var(--flame)}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.demo{background:#000;color:#ddd;font-size:13px;text-align:center;padding:7px 14px;line-height:1.35;position:relative;z-index:60}.demo b{color:var(--flame)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* scroll thermometer */
+.thermo{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .4s}
+.thermo.on{opacity:1}
+.thermo .tube{width:10px;height:180px;border-radius:10px;background:rgba(120,110,100,.35);border:1px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
+.thermo .tube i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,var(--ember),var(--flame));border-radius:10px}
+.thermo .bulb{width:22px;height:22px;border-radius:50%;background:var(--ember);margin-top:-12px;box-shadow:0 0 16px var(--ember)}
+.thermo b{font-family:var(--disp);font-size:20px;color:var(--bone);background:var(--coal);padding:2px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.12);min-width:64px;text-align:center}
+.thermo small{font-size:11px;color:var(--bone2);background:var(--coal);padding:3px 7px;border-radius:6px;text-align:center;max-width:90px;line-height:1.2}
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(20,17,16,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav .wrap{display:flex;align-items:center;gap:22px;height:66px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
-.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 70%,var(--flame),var(--ember) 55%,#7a1f0b);display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:0 0 18px rgba(232,86,42,.55)}
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(18,15,14,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:900;font-size:27px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.logo i{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 70%,var(--flame),var(--ember) 55%,#7a1f0b);display:grid;place-items:center;box-shadow:0 0 18px rgba(232,86,42,.55)}
+.logo i svg{width:18px;height:18px;fill:#fff}
 .logo span{color:var(--ember)}
-.nav nav{display:flex;gap:24px;margin-left:auto}
-.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--bone2);opacity:.85}
-.nav nav a:hover{opacity:1;color:var(--flame)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--bone2);position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav nav a:hover::after,.nav nav a.cur::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-2px)}
-.btn.fire{background:linear-gradient(135deg,var(--ember),#d23f17);color:#fff;box-shadow:0 10px 30px -8px rgba(232,86,42,.7)}
-.btn.fire:hover{box-shadow:0 16px 36px -8px rgba(232,86,42,.85)}
-.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:var(--bone)}
+.btn.fire{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;box-shadow:0 10px 30px -8px rgba(232,86,42,.7)}
+.btn.fire::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.fire:hover::before{transform:translateX(120%)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:var(--bone)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
-.btn.sm{padding:10px 18px;font-size:14px}
-.btn svg{width:18px;height:18px}
+.btn.sm{min-height:42px;padding:10px 18px;font-size:14.5px}
 /* hero */
-.hero{position:relative;padding:70px 0 90px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 78% 60%,rgba(232,86,42,.28),transparent 60%),radial-gradient(600px 400px at 10% 0%,rgba(245,163,59,.10),transparent 60%);z-index:-2}
-#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flame)}
+.hero{position:relative;min-height:calc(100svh - 30px);display:grid;align-items:center;padding:108px 0 120px;overflow:hidden;isolation:isolate;margin-top:-68px}
+.hero .bg{position:absolute;inset:-40px;z-index:-3;background:url(img/1.jpg) center/cover;filter:brightness(.3) saturate(1.2) blur(3px);transform:scale(1.08)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(1000px 600px at 75% 70%,rgba(232,86,42,.3),transparent 60%),linear-gradient(180deg,rgba(18,15,14,.55),rgba(18,15,14,.1) 40%,var(--coal) 98%)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--flame)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(58px,9vw,124px);line-height:.86;letter-spacing:-.01em;margin:18px 0 22px}
+h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(64px,10vw,140px);line-height:.84;letter-spacing:-.01em;margin:18px 0 20px}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards;animation-delay:calc(var(--i)*120ms + 150ms)}
 h1 em{font-style:normal;background:linear-gradient(180deg,var(--flame),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hand{font-family:var(--hand);font-weight:700;color:var(--flame);font-size:30px;line-height:1;display:block;transform:rotate(-2deg)}
-.lede{font-size:18.5px;color:var(--bone2);max-width:520px;opacity:.9}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 30px}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;animation:fin .9s var(--ease) forwards;animation-delay:var(--dl,700ms)}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hand{font-family:var(--hand);font-weight:700;color:var(--flame);font-size:32px;line-height:1;display:inline-block;transform:rotate(-2deg)}
+.lede{font-size:19px;color:var(--bone2);max-width:520px;margin-top:16px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.stack{position:relative;height:540px}
-.stack figure{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border:4px solid var(--coal3)}
+.chips span{font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.stack{position:relative;height:540px;perspective:1000px}
+.stack .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s var(--ease)}
+.stack figure{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.85);border:4px solid var(--coal3);opacity:0;animation:drop 1s var(--ease) forwards}
 .stack figure img{width:100%;height:100%;object-fit:cover}
-.stack .f1{inset:0 0 90px 40px;transform:rotate(1.5deg)}
-.stack .f2{width:210px;height:210px;left:-10px;bottom:0;transform:rotate(-6deg)}
-.stack .f3{width:190px;height:190px;right:-14px;bottom:20px;transform:rotate(5deg)}
-.stack figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--hand);font-size:24px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.badge{position:absolute;top:-16px;right:6px;width:122px;height:122px;border-radius:50%;background:var(--flame);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:19px;line-height:.95;transform:rotate(10deg);box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:3;animation:spin 18s linear infinite}
-.badge small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.14em;font-weight:700;margin-top:4px}
-@keyframes spin{50%{transform:rotate(-6deg) scale(1.04)}}
+.stack .f1{inset:10px 0 100px 30px;--r:2deg;animation-delay:.35s}
+.stack .f2{width:220px;height:220px;left:-14px;bottom:0;--r:-7deg;animation-delay:.6s}
+.stack .f3{width:200px;height:200px;right:-10px;bottom:24px;--r:6deg;animation-delay:.8s}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.92)}to{opacity:1;transform:rotate(var(--r))}}
+.stack figcaption{position:absolute;left:14px;bottom:10px;font-family:var(--hand);font-size:26px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.badge{position:absolute;top:-14px;right:0;width:128px;height:128px;z-index:3;opacity:0;animation:fin .8s var(--ease) 1.1s forwards}
+.badge svg{width:100%;height:100%;animation:rot 22s linear infinite}
+.badge .core{position:absolute;inset:24px;border-radius:50%;background:var(--flame);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--disp);font-weight:900;font-size:20px;line-height:.9;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.scrollcue{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--smoke);text-decoration:none}
+.scrollcue i{width:24px;height:38px;border:2px solid rgba(255,255,255,.3);border-radius:14px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--flame);animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
 /* ticker */
-.tw{overflow:hidden;margin-top:-56px;padding:30px 0;position:relative;z-index:2}
-.ticker{background:var(--ember);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.ticker div{display:flex;gap:28px;padding:15px 0;width:max-content;animation:tick 28s linear infinite;font-family:var(--disp);font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.tw{overflow:hidden;margin-top:-50px;padding:30px 0;position:relative;z-index:2}
+.ticker{background:var(--ember);color:#fff;overflow:hidden;transform:rotate(-1.5deg);margin:0 -20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ticker div{display:flex;gap:28px;padding:15px 0;width:max-content;animation:tick 30s linear infinite;font-family:var(--disp);font-weight:800;font-size:27px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .ticker span:nth-child(even){color:var(--ink)}
+.ticker:hover div{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
+/* quick info */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.qi{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--coal2);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:transform .3s var(--ease),border-color .3s}
+.qi:hover{transform:translateY(-4px);border-color:rgba(232,86,42,.6)}
+.qi .ic,.perk .ic{width:46px;height:46px;flex:none;border-radius:14px;background:rgba(232,86,42,.14);display:grid;place-items:center}
+.qi .ic svg,.perk .ic svg{width:22px;height:22px;stroke:var(--flame);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qi small{display:block;color:var(--smoke);font-size:13.5px}
+.qi strong{font-size:16.5px}
 /* sections */
-section{padding:110px 0}
-.sh{max-width:680px;margin-bottom:46px}
-.sh h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(44px,6vw,76px);line-height:.9;margin:12px 0 14px}
-.sh p{color:var(--bone2);opacity:.85;font-size:17.5px}
+section{padding:110px 0;position:relative}
+.sh{max-width:700px;margin-bottom:44px}
+.sh h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(46px,6.4vw,84px);line-height:.88;margin:12px 0 14px}
+.sh p{color:var(--bone2);font-size:18px}
 .light{background:var(--bone);color:var(--ink)}
-.light .sh p,.light .muted{color:#5b4e45;opacity:1}
-.light .eyebrow{color:var(--ember)}
-/* plate builder */
-.builder{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
-.step{margin-bottom:26px}
-.step h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:24px;letter-spacing:.02em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.step h3 b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-items:center;font-size:16px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.opt{position:relative;text-align:left;background:#fff;border:2px solid #e3d6c3;border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
-.opt:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
-.opt strong{display:block;font-size:16px}
-.opt span{display:block;font-size:13.5px;color:#7a6a5d;padding-right:22px}
-.opt em{position:absolute;top:12px;right:14px;font-style:normal;font-weight:800;color:var(--ember)}
-.opt.on{border-color:var(--ember);background:#fff5ef;box-shadow:0 0 0 3px rgba(232,86,42,.15)}
-.opt.on::after{content:"✓";position:absolute;bottom:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--ember);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:800}
-.opt[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-.tray{position:sticky;top:92px;background:var(--coal);color:var(--bone);border-radius:24px;padding:28px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);overflow:hidden}
-.tray::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:220px;background:radial-gradient(closest-side,rgba(232,86,42,.45),transparent);pointer-events:none}
-.tray h4{font-family:var(--hand);font-size:30px;color:var(--flame);font-weight:700}
-.tray .plate{margin:16px 0;display:grid;gap:8px;min-height:120px}
-.tray .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-weight:600;animation:pop .35s ease}
-.tray .row small{color:var(--smoke);font-weight:500}
-.tray .empty{color:var(--smoke);font-size:15px}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-.tray .total{display:flex;align-items:end;justify-content:space-between;margin-top:6px;position:relative}
-.tray .total span{color:var(--smoke);font-size:14px}
-.tray .total b{font-family:var(--disp);font-size:64px;line-height:.9;font-weight:900;color:#fff}
-.tray .note{font-size:13px;color:var(--smoke);margin-top:14px;position:relative}
-.tray .btn{width:100%;margin-top:18px;position:relative}
-.menu-full{margin-top:60px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-.mlist h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:28px;margin-bottom:8px}
-.mi{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid #e3d6c3}
-.mi strong{font-size:16.5px}
-.mi small{display:block;color:#7a6a5d;font-size:13.5px}
-.mi i{flex:1;border-bottom:2px dotted #cdbda7;transform:translateY(-4px)}
-.mi b{font-family:var(--disp);font-size:24px;font-weight:800;color:var(--ember)}
-.fine-note{font-size:13.5px;color:#7a6a5d;margin-top:14px}
-/* pit */
-.pit{position:relative;overflow:hidden}
-.pit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.pit-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pit-photos figure{border-radius:20px;overflow:hidden;aspect-ratio:1;border:3px solid var(--coal3)}
-.pit-photos figure:first-child{grid-column:span 2;aspect-ratio:16/10}
-.pit-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.pit-photos figure:hover img{transform:scale(1.06)}
-.pit p{color:var(--bone2);font-size:17.5px;margin-bottom:16px;opacity:.9}
-.why{list-style:none;display:grid;gap:12px;margin-top:26px}
-.why li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
-.why li::before{content:"🔥";font-size:18px;line-height:1.3}
-.sig{font-family:var(--hand);font-size:40px;color:var(--flame);margin-top:24px;transform:rotate(-3deg);display:inline-block}
+.light .sh p{color:#5b4e45}
+.light .eyebrow{color:var(--ember2)}
+.torn{position:absolute;left:0;right:0;height:28px;background:var(--bone);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28V14l6-5 7 6 8-9 7 7 9-8 6 6 8-7 7 8 9-9 8 7 7-5 8 8 9-8 7 6 8-7 6 9V28z'/%3E%3C/svg%3E") 0 0/240px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28V14l6-5 7 6 8-9 7 7 9-8 6 6 8-7 7 8 9-9 8 7 7-5 8 8 9-8 7 6 8-7 6 9V28z'/%3E%3C/svg%3E") 0 0/240px 100% repeat-x}
+.torn.top{top:-27px}
+.torn.bot{bottom:-27px;transform:scaleY(-1)}
+/* menu */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:28px;position:relative;flex-wrap:wrap}
+.tab{border:0;background:none;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;position:relative;z-index:1;transition:color .3s;min-height:44px}
+.tab.on{color:#fff}
+.tabs .pill{position:absolute;top:6px;height:44px;border-radius:999px;background:var(--ink);transition:left .4s var(--ease),width .4s var(--ease),top .4s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s;animation:fin .5s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(0,0,0,.45)}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--coal3)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .ph img{transform:scale(1.08)}
+.card .ph.none{display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,rgba(232,86,42,.5),transparent 60%),#1d1715}
+.card .ph.none span{font-family:var(--disp);font-weight:900;font-size:36px;text-transform:uppercase;color:var(--flame);text-align:center;line-height:.9;padding:10px}
+.card .b{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{font-size:18px;line-height:1.25}
+.card p{font-size:14px;color:#6f6054;margin-top:3px}
+.card .pr{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--ember2);line-height:1}
+.mnote{font-size:14px;color:#6f6054;margin-top:18px}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;margin-top:90px;padding:44px;border-radius:30px;background:var(--coal);color:var(--bone);position:relative;overflow:clip}
+.builder::before{content:"";position:absolute;width:600px;height:600px;right:-200px;bottom:-300px;background:radial-gradient(closest-side,rgba(232,86,42,.4),transparent);pointer-events:none}
+.builder h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,5vw,64px);line-height:.9;margin:10px 0 8px}
+.builder .eyebrow{color:var(--flame)}
+.builder>div>p{color:var(--bone2)}
+.step{margin-top:22px}
+.step h4{font-size:14px;font-weight:700;color:var(--smoke);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s;min-height:44px}
+.opt small{font-weight:500;color:var(--smoke);margin-left:6px}
+.opt:hover{border-color:rgba(232,86,42,.6)}
+.opt.on{background:var(--ember);border-color:var(--ember);color:#fff}
+.opt.on small{color:#ffe1d2}
+.opt[disabled]{opacity:.35;cursor:not-allowed}
+.plate-wrap{position:relative;display:grid;place-items:center}
+.plate{width:min(380px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fbf7f0 0 56%,#e9e0d2 57% 62%,#f8f3ea 63% 69%,#d8cbb8 70%);box-shadow:0 40px 60px -20px rgba(0,0,0,.8),inset 0 -8px 20px rgba(0,0,0,.08);position:relative}
+.plate .main{position:absolute;left:12%;top:15%;width:52%;height:52%;border-radius:46% 54% 50% 50%;overflow:hidden;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.plate .main.on{transform:scale(1) rotate(0)}
+.plate .main img{width:100%;height:100%;object-fit:cover}
+.plate .main .nm{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:28px;color:#fff;text-transform:uppercase;text-align:center;line-height:.9;background:linear-gradient(135deg,#8a3a17,#5a2410)}
+.scoop{position:absolute;width:30%;height:30%;border-radius:50%;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 6px 12px rgba(0,0,0,.2);display:grid;place-items:center;font-size:12px;font-weight:800;text-align:center;line-height:1.1;padding:6px}
+.scoop.s0{right:9%;top:20%}.scoop.s1{right:17%;bottom:10%}
+.scoop.on{transform:scale(1)}
+.price-tag{position:absolute;right:-6px;top:-10px;background:var(--flame);color:var(--ink);border-radius:18px;padding:10px 16px;font-family:var(--disp);font-weight:900;font-size:44px;line-height:.9;transform:rotate(8deg);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.price-tag small{display:block;font-family:var(--body);font-size:11px;font-weight:700}
+.plate-say{margin-top:20px;text-align:center;font-family:var(--hand);font-size:28px;color:var(--flame);min-height:34px}
+/* pitmaster */
+.pit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.pit-photos{position:relative;height:560px}
+.pit-photos figure{position:absolute;border-radius:22px;overflow:hidden;border:4px solid var(--coal3);box-shadow:0 30px 50px -20px rgba(0,0,0,.8)}
+.pit-photos img{width:100%;height:100%;object-fit:cover}
+.pit-photos .a{left:0;top:0;width:72%;height:62%}
+.pit-photos .b{right:0;top:30%;width:50%;height:44%}
+.pit-photos .c{left:10%;bottom:0;width:46%;height:38%}
+.pit p{color:var(--bone2);font-size:18px;margin-bottom:16px}
+.why{list-style:none;display:grid;gap:14px;margin-top:26px}
+.why li{display:flex;gap:14px;align-items:flex-start;font-weight:600}
+.why li i{width:28px;height:28px;flex:none;border-radius:50%;background:rgba(232,86,42,.16);display:grid;place-items:center}
+.why li i svg{width:14px;height:14px;stroke:var(--flame);stroke-width:3;fill:none}
+.sig{font-family:var(--hand);font-size:44px;color:var(--flame);margin-top:22px;display:inline-block;transform:rotate(-3deg)}
 /* stops */
-.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.stop{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(0,0,0,.35);transition:transform .25s}
-.stop:hover{transform:translateY(-6px) rotate(-.5deg)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.stop{scroll-snap-align:start;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .35s var(--ease)}
+.stop:hover{transform:translateY(-6px) rotate(-.6deg)}
 .stop .ph{aspect-ratio:1;overflow:hidden;background:var(--coal3)}
 .stop .ph img{width:100%;height:100%;object-fit:cover}
-.stop .ph.txt{display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,var(--ember),#9c2a0c);color:#fff;font-family:var(--disp);font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase}
-.stop div.b{padding:16px 18px 20px}
-.stop small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ember)}
+.stop .ph.txt{display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--ember),#9c2a0c);color:#fff;font-family:var(--disp);font-weight:900;font-size:48px;line-height:.88;text-transform:uppercase}
+.stop .b{padding:16px 18px 20px}
+.stop small{font-size:13px;font-weight:700;color:var(--ember2)}
 .stop h3{font-size:18px;margin-top:4px;line-height:1.25}
-.follow{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--coal);color:var(--bone);border-radius:22px;padding:24px 28px}
-.follow p{font-size:17px;font-weight:600}
-.follow p span{color:var(--flame)}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin:-20px 0 18px}
+.railnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px;transition:background .2s}
+.railnav button:hover{background:var(--ink);color:#fff}
+.follow{margin-top:30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--coal);color:var(--bone);border-radius:24px;padding:26px 30px}
+.follow .live{display:flex;align-items:center;gap:14px}
+.follow .dot{width:12px;height:12px;flex:none;border-radius:50%;background:var(--flame);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(245,163,59,.6)}70%,100%{box-shadow:0 0 0 14px rgba(245,163,59,0)}}
+.follow p{font-size:18px;font-weight:700}
+.follow p span{display:block;font-weight:500;font-size:15px;color:var(--smoke)}
 .follow .acts{display:flex;gap:10px;flex-wrap:wrap}
 /* book */
-.book .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-.perks{display:grid;gap:14px;margin-top:26px}
-.perk{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-.perk i{font-style:normal;font-size:26px}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.perks{display:grid;gap:12px;margin-top:26px}
+.perk{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .perk strong{display:block}
-.perk span{color:var(--smoke);font-size:14.5px}
-.direct{margin-top:26px;display:grid;gap:8px;font-size:16px}
-.direct a{text-decoration:none;font-weight:700;color:var(--flame)}
-form{background:var(--bone);color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
-form h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:34px;line-height:1}
-form>p{color:#6c5d51;font-size:14.5px;margin:6px 0 20px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.perk span{color:var(--smoke);font-size:15px}
+.direct{margin-top:26px;display:grid;gap:6px;font-size:16px;color:var(--smoke)}
+.direct a{text-decoration:none;font-weight:700;color:var(--flame);font-size:18px}
+.wiz{background:var(--bone);color:var(--ink);border-radius:28px;padding:34px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);position:relative;overflow:clip}
+.wiz .prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.wiz .prog i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--ember),var(--flame));transition:width .5s var(--ease)}
+.wiz .count{font-size:13px;font-weight:700;color:#6f6054}
+.wiz h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:38px;line-height:1;margin:6px 0 20px}
+.pane{display:none}
+.pane.on{display:block;animation:slide .45s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;cursor:pointer}
+.tile input,.chk input{position:absolute;opacity:0;pointer-events:none}
+.tile span{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:700;transition:all .2s;min-height:88px}
+.tile span svg{width:24px;height:24px;stroke:var(--ember2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile input:checked+span{border-color:var(--ember);background:#fff4ee;box-shadow:0 0 0 3px rgba(232,86,42,.15)}
+.tile input:focus-visible+span,.chk input:focus-visible+span{outline:3px solid var(--ember);outline-offset:2px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .f{display:grid;gap:6px}
-.f.full{grid-column:span 2}
-.f label,.f legend{font-size:13px;font-weight:700;letter-spacing:.03em}
-.f input,.f select,.f textarea{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #e0d2bd;background:#fff;outline:none;transition:border-color .15s}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ember)}
-fieldset.f{border:0}
-.picks{display:flex;flex-wrap:wrap;gap:8px}
-.picks label{cursor:pointer}
-.picks input{position:absolute;opacity:0;pointer-events:none}
-.picks span{display:inline-block;padding:9px 14px;border-radius:999px;border:2px solid #e0d2bd;background:#fff;font-size:14px;font-weight:600;transition:all .15s}
-.picks input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
-.picks input:focus-visible+span{outline:2px solid var(--ember);outline-offset:2px}
-form .btn{width:100%;margin-top:20px}
-.formnote{font-size:12.5px;color:#7a6a5d;margin-top:10px;text-align:center}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:700}
+.f input,.f textarea{width:100%;padding:13px 14px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:#fff;outline:none;transition:border-color .15s}
+.f input:focus,.f textarea:focus{border-color:var(--ember)}
+.f input.bad{border-color:var(--ember);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{cursor:pointer;position:relative}
+.chk span{display:inline-block;padding:10px 15px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:600;transition:all .15s}
+.chk input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.wnav{display:flex;gap:10px;margin-top:24px}
+.wnav .btn{flex:1}
+.wnav .back{flex:0 0 auto;background:none;border:2px solid var(--line);color:var(--ink)}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:56px;line-height:1}
+.done p{color:#5b4e45;margin:10px 0 16px}
+.done code{display:block;text-align:left;white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;max-height:180px;overflow:auto}
+.formnote{font-size:13.5px;color:#6f6054;margin-top:12px;text-align:center}
 /* faq */
-.faq{max-width:820px}
-details{border-bottom:1px solid #e3d6c3;padding:20px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:18px}
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:19px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--disp);font-size:30px;line-height:.8;color:var(--ember);transition:transform .2s}
+summary::after{content:"+";font-family:var(--disp);font-size:32px;line-height:.7;color:var(--ember);transition:transform .3s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:#5b4e45;margin-top:10px;font-size:16px}
+details p{color:#5b4e45;margin-top:10px;font-size:16.5px;animation:fin .4s var(--ease)}
 /* band + footer */
-.band{position:relative;text-align:center;padding:120px 0;overflow:hidden;background:radial-gradient(700px 300px at 50% 100%,rgba(232,86,42,.45),transparent 70%),var(--coal)}
-.band h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(56px,10vw,140px);line-height:.85}
-.band p{color:var(--bone2);font-size:19px;margin:18px auto 30px;max-width:540px}
+.band{text-align:center;padding:150px 0;overflow:hidden;isolation:isolate}
+#fx2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.band::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(800px 340px at 50% 100%,rgba(232,86,42,.5),transparent 70%)}
+.band h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(64px,13vw,190px);line-height:.82}
+.band h2 span{display:inline-block;transition:transform .3s var(--ease),color .3s}
+.band h2 span:hover{transform:translateY(-10px) rotate(-4deg);color:var(--flame)}
+.band.in2 h2 span{animation:bounce .7s var(--ease) both;animation-delay:calc(var(--i)*50ms)}
+@keyframes bounce{from{opacity:0;transform:translateY(60px) rotate(8deg)}}
+.band p{color:var(--bone2);font-size:20px;margin:20px auto 30px;max-width:540px}
 .band .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer{background:#0c0a09;padding:56px 0 110px;font-size:14.5px;color:var(--smoke)}
+footer{background:#0b0908;padding:60px 0 110px;font-size:15px;color:var(--smoke)}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
-footer h4{color:var(--bone);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+footer h4{color:var(--bone);font-size:14px;margin-bottom:12px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--flame)}
 footer p{margin-bottom:6px}
 .fine{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
-/* mobile bar */
 .mbar{display:none}
 /* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker div,.badge{animation:none}html{scroll-behavior:auto}}
-@media (max-width:980px){
-.hero .wrap,.builder,.menu-full,.pit .wrap,.book .wrap{grid-template-columns:1fr}
-.stack{height:430px;max-width:560px;width:100%;margin:0 auto}
-.stops{grid-template-columns:1fr 1fr}
-.tray{position:relative;top:0}
+.rv.zoom{transform:scale(.94)}.rv.zoom.in{transform:none}
+.rv.left{transform:translateX(-40px)}.rv.left.in{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade,.stack figure,.badge{opacity:1!important;transform:none!important}h1 .ln>span{transform:none}html{scroll-behavior:auto}}
+@media (max-width:1340px){.thermo{display:none}}
+@media (max-width:1000px){
+.hero .wrap,.pit .wrap,.book .wrap,.builder,.faqw{grid-template-columns:minmax(0,1fr)}
+.stack{height:440px;max-width:560px;width:100%;margin:0 auto}
+.pit-photos{height:440px}
 footer .cols{grid-template-columns:1fr 1fr}
 .nav nav{display:none}
 .nav .btn{margin-left:auto}
+.builder{padding:30px}
 }
-@media (max-width:600px){
-section{padding:80px 0}
-.hero{padding:44px 0 70px}
-.stack{height:340px}
-.stack .f1{inset:0 0 70px 20px}
+@media (max-width:640px){
+body{font-size:16px}
+section{padding:84px 0}
+.hero{min-height:0;padding-bottom:100px}
+.stack{height:330px}
+.stack .f1{inset:0 0 70px 16px}
 .stack .f2{width:140px;height:140px}
 .stack .f3{width:130px;height:130px}
-.badge{width:96px;height:96px;font-size:15px}
-.fg{grid-template-columns:1fr}.f.full{grid-column:auto}
-form{padding:24px 20px}
-.stops{grid-template-columns:1fr 1fr;gap:12px}
-.stop h3{font-size:15.5px}.stop div.b{padding:12px 14px 16px}
-footer .cols{grid-template-columns:1fr}
-.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;padding:8px;border-radius:999px;background:rgba(20,17,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
-.mbar .btn{padding:12px 10px;font-size:15px}
+.badge{width:100px;height:100px}.badge .core{inset:19px;font-size:15px}
+.scrollcue{display:none}
+.quick{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card .b{flex-direction:column;gap:6px;padding:12px 12px 14px}
+.card h3{font-size:15.5px}.card p{font-size:13px}.card .pr{font-size:26px}
+.card .ph.none span{font-size:26px}
+.tab{padding:10px 14px}
+.fg{grid-template-columns:minmax(0,1fr)}
+.wiz{padding:24px 20px}
+.tile span{padding:12px;min-height:80px;font-size:15px}
+.pit-photos{height:360px}
+footer .cols{grid-template-columns:minmax(0,1fr)}
 .ticker div{font-size:21px}
+.builder{padding:22px;margin-top:70px}
+.price-tag{font-size:34px;right:0}
+.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;padding:8px;border-radius:999px;background:rgba(18,15,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);transform:translateY(130%);transition:transform .4s var(--ease)}
+.mbar.on{transform:none}
+.mbar .btn{padding:10px;font-size:15px}
 }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <div class="demo"><b>Demo preview</b> made by Rayyan (Farq LLC) for Styles BBQ. Not the official site. Menu, prices and event info are from Styles BBQ's public pages.</div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><i>🔥</i>Styles <span>BBQ</span></a>
-    <nav><a href="#menu">Menu</a><a href="#pit">The pitmaster</a><a href="#truck">Find the truck</a><a href="#book">Catering</a></nav>
+    <a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-4 0-7 1-9z"/></svg></i>Styles <span>BBQ</span></a>
+    <nav><a href="#menu">Menu</a><a href="#pit">Pitmaster</a><a href="#truck">Find the truck</a><a href="#book">Catering</a></nav>
     <a class="btn fire sm" href="#book">Book the truck</a>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="bg" id="herobg"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="eyebrow">BBQ food truck · Kennesaw, GA</span>
-      <h1>Smoked<br>low &amp; <em>slow.</em></h1>
-      <span class="hand">Good food. Good vibes.</span>
-      <p class="lede" style="margin-top:18px">Brisket, ribs, pulled pork and wings from pitmaster Greco Styles, served hot off the truck with two sides on every plate.</p>
-      <div class="acts">
+      <span class="eyebrow fade" style="--dl:100ms">BBQ food truck in Kennesaw, GA</span>
+      <h1><span class="ln"><span style="--i:0">Smoked</span></span><span class="ln"><span style="--i:1">low &amp;</span></span><span class="ln"><span style="--i:2"><em>slow.</em></span></span></h1>
+      <span class="hand fade" style="--dl:650ms">Good food. Good vibes.</span>
+      <p class="lede fade" style="--dl:800ms">Brisket, ribs, pulled pork and wings from pitmaster Greco Styles, served hot off the truck with two sides on every plate.</p>
+      <div class="acts fade" style="--dl:950ms">
         <a class="btn fire" href="#menu">See the menu</a>
         <a class="btn ghost" href="#book">Book for your event</a>
       </div>
-      <div class="chips"><span>Black-owned</span><span>Food truck + catering</span><span>Brisket · Ribs · Wings</span></div>
+      <div class="chips fade" style="--dl:1100ms"><span>Black-owned</span><span>Food truck + catering</span><span>Plates from $9</span></div>
     </div>
-    <div class="stack">
-      <div class="badge"><div>Two sides<small>with every plate</small></div></div>
-      <figure class="f1"><img src="img/1.jpg" alt="Wings on the Styles BBQ grill" fetchpriority="high"><figcaption>wings on the pit</figcaption></figure>
-      <figure class="f2"><img src="img/6.jpg" alt="Smoked brisket with dark bark"><figcaption>brisket</figcaption></figure>
-      <figure class="f3"><img src="img/7.jpg" alt="Racks of ribs on the smoker"><figcaption>ribs</figcaption></figure>
+    <div class="stack" id="stack">
+      <div class="inner" id="stackin">
+        <div class="badge"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text font-family="DM Sans" font-weight="700" font-size="9.5" letter-spacing="2.6" fill="#f6eee2"><textPath href="#cp">SMOKED LOW AND SLOW · KENNESAW GA · </textPath></text></svg><div class="core">2 sides<br>every<br>plate</div></div>
+        <figure class="f1"><img src="img/1.jpg" alt="Wings on the Styles BBQ grill" fetchpriority="high"><figcaption>wings on the pit</figcaption></figure>
+        <figure class="f2"><img src="img/6.jpg" alt="Smoked brisket with dark bark"><figcaption>brisket</figcaption></figure>
+        <figure class="f3"><img src="img/7.jpg" alt="Racks of ribs on the smoker"><figcaption>ribs</figcaption></figure>
+      </div>
     </div>
   </div>
+  <a class="scrollcue" href="#menu" aria-label="Scroll to menu"><i></i>scroll</a>
 </section>
 
 <div class="tw"><div class="ticker" aria-hidden="true"><div id="tk"></div></div></div>
 
-<section class="light" id="menu">
+<div class="wrap">
+  <div class="quick">
+    <a class="qi rv" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><small>Where's the truck today?</small><strong>See stops on Facebook</strong></div></a>
+    <a class="qi rv" style="--d:90ms" href="tel:+17703240919"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Call</small><strong>(770) 324-0919</strong></div></a>
+    <a class="qi rv" style="--d:180ms" href="#book"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><div><small>Parties, offices, events</small><strong>Book the truck</strong></div></a>
+  </div>
+</div>
+
+<section class="light" id="menu" style="margin-top:110px">
+  <div class="torn top"></div>
   <div class="wrap">
     <div class="sh rv">
-      <span class="eyebrow">Build your plate</span>
-      <h2>Pick your meat.<br>Pick two sides.</h2>
-      <p>Every plate comes with two sides. Tap to build yours and see the price before you get to the window.</p>
+      <span class="eyebrow">The menu</span>
+      <h2>Fresh off<br>the smoker</h2>
+      <p>Every plate comes with two sides. The menu can change by event, so check the truck's posts for today's lineup.</p>
     </div>
-    <div class="builder">
-      <div>
-        <div class="step rv"><h3><b>1</b>Choose your plate</h3><div class="opts" id="plates"></div></div>
-        <div class="step rv"><h3><b>2</b>Choose two sides</h3><div class="opts" id="sides"></div></div>
-      </div>
-      <aside class="tray rv" aria-live="polite">
-        <h4>Your plate</h4>
-        <div class="plate" id="plate"><p class="empty">Pick a plate to get started.</p></div>
-        <div class="total"><span>Plate price<br>(two sides included)</span><b id="total">$0</b></div>
-        <p class="note">Menu can change by event. Check the truck's posts for today's lineup.</p>
-        <a class="btn fire" href="#truck">Find the truck today</a>
-      </aside>
-    </div>
+    <div class="tabs rv" role="tablist" id="tabs"><span class="pill" id="pill"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="mnote">Prices from the Styles BBQ menu on Goodfynd.</p>
 
-    <div class="menu-full">
-      <div class="mlist rv"><h3>Plates &amp; sandwiches</h3><div id="mainlist"></div></div>
-      <div class="mlist rv"><h3>Sides</h3><div id="sidelist"></div><p class="fine-note">Prices from the Styles BBQ menu on Goodfynd. Menu can change by event.</p></div>
+    <div class="builder rv zoom" id="build">
+      <div>
+        <span class="eyebrow">Build your plate</span>
+        <h2>Pick a meat.<br>Pick two sides.</h2>
+        <p>Tap to build it and see your price before you hit the window.</p>
+        <div class="step"><h4>1. Your plate</h4><div class="opts" id="bp"></div></div>
+        <div class="step"><h4>2. Two sides, included</h4><div class="opts" id="bs"></div></div>
+      </div>
+      <div class="plate-wrap" aria-live="polite">
+        <div class="plate" id="plate">
+          <div class="main" id="pmain"></div>
+          <div class="scoop s0" id="sc0"></div><div class="scoop s1" id="sc1"></div>
+          <div class="price-tag"><small>your plate</small><span id="ptotal">$0</span></div>
+        </div>
+        <div class="plate-say" id="psay">Pick your meat to start</div>
+      </div>
     </div>
   </div>
+  <div class="torn bot"></div>
 </section>
 
 <section class="pit" id="pit">
   <div class="wrap">
-    <div class="pit-photos rv">
-      <figure><img src="img/6.jpg" alt="Brisket on the smoker"></figure>
-      <figure><img src="img/7.jpg" alt="Ribs on the smoker"></figure>
-      <figure><img src="img/5.jpg" alt="Trays of mac n cheese and baked beans"></figure>
+    <div class="pit-photos">
+      <figure class="a rv left" data-par=".06"><img src="img/6.jpg" alt="Brisket on the smoker" loading="lazy"></figure>
+      <figure class="b rv" style="--d:150ms" data-par="-.05"><img src="img/7.jpg" alt="Ribs on the smoker" loading="lazy"></figure>
+      <figure class="c rv" style="--d:300ms" data-par=".1"><img src="img/5.jpg" alt="Trays of mac n cheese and baked beans" loading="lazy"></figure>
     </div>
     <div class="rv">
       <span class="eyebrow">Meet the pitmaster</span>
       <div class="sh" style="margin-bottom:20px"><h2>BBQ for the tastebudz</h2></div>
       <p>Styles BBQ is pitmaster Greco Styles' food truck, rolling out of Cobb Pkwy in Kennesaw.</p>
       <p>You'll find the truck at lunch spots, campus food truck days and festivals, serving plates with two sides, sandwiches and wings. Planning an event? Book the truck or ask about catering.</p>
-      <ul class="why">
-        <li>Smoked low and slow, made to order</li>
-        <li>Plates come with two sides</li>
-        <li>Find us at lunch spots, campus food truck days and festivals</li>
-        <li>Book the truck for your party, office or event</li>
-      </ul>
+      <ul class="why" id="why"></ul>
       <span class="sig">Greco Styles</span>
     </div>
   </div>
 </section>
 
 <section class="light" id="truck">
+  <div class="torn top"></div>
   <div class="wrap">
     <div class="sh rv">
       <span class="eyebrow">Where we've been</span>
       <h2>Catch the truck</h2>
       <p>From campus lunch lines to Fourth of July fireworks, Styles BBQ shows up where the people are.</p>
     </div>
-    <div class="stops">
-      <article class="stop rv" style="--d:0ms"><div class="ph"><img src="img/2.jpg" alt="Food Truck Thursday banner at GSU" loading="lazy"></div><div class="b"><small>Campus</small><h3>Food Truck Thursdays at GSU</h3></div></article>
+    <div class="railnav"><button type="button" id="rp" aria-label="Previous">←</button><button type="button" id="rn" aria-label="Next">→</button></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Past event stops">
+      <article class="stop rv"><div class="ph"><img src="img/2.jpg" alt="Food Truck Thursday banner at GSU" loading="lazy"></div><div class="b"><small>Campus</small><h3>Food Truck Thursdays at GSU</h3></div></article>
       <article class="stop rv" style="--d:90ms"><div class="ph"><img src="img/3.jpg" alt="Pigs and Peaches BBQ Festival sign" loading="lazy"></div><div class="b"><small>Festival</small><h3>Pigs &amp; Peaches BBQ Festival</h3></div></article>
       <article class="stop rv" style="--d:180ms"><div class="ph"><img src="img/4.jpg" alt="Salute to America, July 3rd in downtown Kennesaw" loading="lazy"></div><div class="b"><small>Downtown Kennesaw</small><h3>4th of July fireworks</h3></div></article>
       <article class="stop rv" style="--d:270ms"><div class="ph txt">BBQ<br>&amp; Brews</div><div class="b"><small>Ball Ground</small><h3>BBQ and Brews festival</h3></div></article>
     </div>
     <div class="follow rv">
-      <p>Where's the truck today? <span>We post every stop.</span></p>
+      <div class="live"><span class="dot"></span><p>Where's the truck today?<span>Every stop gets posted on Facebook and Instagram.</span></p></div>
       <div class="acts">
         <a class="btn fire sm" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener">Facebook</a>
         <a class="btn ghost sm" href="https://www.instagram.com/gstylesbbq" target="_blank" rel="noopener">Instagram @gstylesbbq</a>
       </div>
     </div>
   </div>
+  <div class="torn bot"></div>
 </section>
 
 <section class="book" id="book">
   <div class="wrap">
     <div class="rv">
       <span class="eyebrow">Catering &amp; truck bookings</span>
-      <div class="sh" style="margin-bottom:0"><h2>Bring the smoke to your event</h2><p>Birthday, office lunch, church event or block party. Tell us the date and headcount and we'll get back to you.</p></div>
+      <div class="sh" style="margin-bottom:0"><h2>Bring the smoke to your event</h2><p>Birthday, office lunch, church event or block party. Four quick steps and your request is ready to send.</p></div>
       <div class="perks">
-        <div class="perk"><i>🚚</i><div><strong>Book the truck</strong><span>We pull up and serve your guests hot off the pit.</span></div></div>
-        <div class="perk"><i>🍖</i><div><strong>Catering trays</strong><span>Trays for parties, offices and family events.</span></div></div>
-        <div class="perk"><i>🎉</i><div><strong>Festivals &amp; community events</strong><span>Campus days, city events and BBQ festivals.</span></div></div>
+        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><strong>Book the truck</strong><span>We pull up and serve your guests hot off the pit.</span></div></div>
+        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6h10v2"/></svg></span><div><strong>Catering trays</strong><span>Trays for parties, offices and family events.</span></div></div>
+        <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 21l4-12 8 8zM14 4l1 3M19 9l-3 1M18 3l-2 3"/></svg></span><div><strong>Festivals &amp; community events</strong><span>Campus days, city events and BBQ festivals.</span></div></div>
       </div>
-      <div class="direct">
-        <span>Rather talk now?</span>
-        <a href="tel:+17703240919">📞 (770) 324-0919</a>
-        <a href="mailto:tastebudzbygstyles@gmail.com">✉️ tastebudzbygstyles@gmail.com</a>
-      </div>
+      <div class="direct"><span>Rather talk now?</span><a href="tel:+17703240919">(770) 324-0919</a><a href="mailto:tastebudzbygstyles@gmail.com">tastebudzbygstyles@gmail.com</a></div>
     </div>
-    <form id="bookf" class="rv" novalidate>
-      <h3>Request a date</h3>
-      <p>Takes 30 seconds. This opens an email to Styles BBQ with your details filled in.</p>
-      <div class="fg">
-        <div class="f"><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"></div>
-        <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="f"><label for="dt">Event date</label><input id="dt" name="date" type="date"></div>
-        <div class="f"><label for="hc">Headcount</label><input id="hc" name="headcount" type="number" min="1" placeholder="e.g. 50"></div>
-        <div class="f"><label for="ty">Type of event</label><select id="ty" name="type"><option>Truck at my event</option><option>Catering trays</option><option>Office lunch</option><option>Birthday or party</option><option>Church or community event</option><option>Other</option></select></div>
-        <div class="f"><label for="lo">Location</label><input id="lo" name="location" placeholder="City or venue"></div>
-        <fieldset class="f full"><legend>What sounds good?</legend><div class="picks" id="picks"></div></fieldset>
-        <div class="f full"><label for="nt">Anything else?</label><textarea id="nt" name="notes" rows="3" placeholder="Times, budget, dietary needs..."></textarea></div>
+    <form class="wiz rv zoom" id="wiz" novalidate>
+      <div class="prog"><i id="wbar"></i></div>
+      <span class="count" id="wcount">Step 1 of 4</span>
+      <div class="pane on" data-s="0"><h3>What's the occasion?</h3><div class="tiles" id="types"></div></div>
+      <div class="pane" data-s="1">
+        <h3>When and how many?</h3>
+        <div class="fg">
+          <div class="f"><label for="dt">Event date</label><input id="dt" name="date" type="date"></div>
+          <div class="f"><label for="hc">Headcount</label><input id="hc" name="headcount" type="number" min="1" inputmode="numeric" placeholder="About how many?"></div>
+          <div class="f full"><label for="lo">Location</label><input id="lo" name="location" placeholder="City or venue"></div>
+        </div>
       </div>
-      <button class="btn fire" type="submit">Send request</button>
+      <div class="pane" data-s="2"><h3>What sounds good?</h3><div class="chks" id="foods"></div></div>
+      <div class="pane" data-s="3">
+        <h3>Where do we reach you?</h3>
+        <div class="fg">
+          <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name"></div>
+          <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="f full"><label for="nt">Anything else?</label><textarea id="nt" name="notes" rows="3" placeholder="Times, budget, dietary needs..."></textarea></div>
+        </div>
+      </div>
+      <div class="pane" data-s="4"><div class="done"><div class="big">🔥</div><h3 style="margin-bottom:0">Request ready</h3><p>Your email app should open with everything filled in. If it didn't, copy this and send it to <b>tastebudzbygstyles@gmail.com</b>.</p><code id="wsum"></code></div></div>
+      <div class="wnav"><button type="button" class="btn back" id="wb" hidden>Back</button><button type="button" class="btn fire" id="wn">Next</button></div>
       <p class="formnote">Or call <a href="tel:+17703240919">(770) 324-0919</a></p>
     </form>
   </div>
 </section>
 
 <section class="light">
-  <div class="wrap">
-    <div class="sh rv"><span class="eyebrow">Good to know</span><h2>Questions</h2></div>
-    <div class="faq rv">
-      <details><summary>Where is the truck today?</summary><p>We post our stops on Facebook and Instagram. Follow @gstylesbbq so you never miss us.</p></details>
-      <details><summary>Can I book the truck for an event?</summary><p>Yes. Call (770) 324-0919 or email tastebudzbygstyles@gmail.com with your date, location and headcount, or use the request form above.</p></details>
-      <details><summary>Do you cater?</summary><p>Yes. Ask about catering trays for parties, offices and family events.</p></details>
-      <details><summary>What comes with a plate?</summary><p>Plates come with two sides. Pick from mac n cheese, baked beans, cole slaw and potato salad.</p></details>
-    </div>
+  <div class="torn top"></div>
+  <div class="wrap faqw">
+    <div class="sh rv"><span class="eyebrow">Good to know</span><h2>Questions</h2><p>Still wondering? Call (770) 324-0919.</p></div>
+    <div class="rv" id="faq"></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap rv">
-    <span class="hand" style="font-size:36px;margin-bottom:10px">so...</span>
-    <h2>Hungry yet?</h2>
+<section class="band" id="band">
+  <canvas id="fx2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="hand" style="font-size:38px;margin-bottom:10px">so...</span>
+    <h2 id="hungry">Hungry yet?</h2>
     <p>Catch the truck around Kennesaw or bring Styles BBQ to your next event.</p>
     <div class="acts"><a class="btn fire" href="#book">Book the truck</a><a class="btn ghost" href="tel:+17703240919">Call (770) 324-0919</a></div>
   </div>
@@ -394,7 +503,7 @@ footer .cols{grid-template-columns:1fr}
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:var(--bone);margin-bottom:14px"><i>🔥</i>Styles <span>BBQ</span></a><p style="margin-top:14px">Pitmaster Greco Styles' BBQ food truck. Brisket, ribs, pulled pork and wings, smoked low and slow.</p></div>
+      <div><a class="logo" href="#top" style="color:var(--bone)"><i><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-4 0-7 1-9z"/></svg></i>Styles <span>BBQ</span></a><p style="margin-top:14px">Pitmaster Greco Styles' BBQ food truck. Brisket, ribs, pulled pork and wings, smoked low and slow.</p></div>
       <div><h4>Contact</h4><p><a href="tel:+17703240919">(770) 324-0919</a></p><p><a href="mailto:tastebudzbygstyles@gmail.com">tastebudzbygstyles@gmail.com</a></p><p>Cobb Pkwy, Kennesaw, GA and events around metro Atlanta</p></div>
       <div><h4>Follow the truck</h4><p><a href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener">Facebook: Styles BBQ</a></p><p><a href="https://www.instagram.com/gstylesbbq" target="_blank" rel="noopener">Instagram: @gstylesbbq</a></p></div>
     </div>
@@ -402,47 +511,129 @@ footer .cols{grid-template-columns:1fr}
   </div>
 </footer>
 
-<div class="mbar"><a class="btn ghost" href="tel:+17703240919">Call</a><a class="btn fire" href="#book">Book the truck</a></div>
+<div class="thermo" id="thermo" aria-hidden="true"><b id="tdeg">70°F</b><div class="tube"><i id="tfill"></i></div><div class="bulb"></div><small id="tlab">scroll to cook</small></div>
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+17703240919">Call</a><a class="btn fire" href="#book">Book the truck</a></div>
 
 <script>
-const PLATES=[["Brisket Plate","Choice of two sides",19],["Rib Plate","Choice of two sides",15],["Pulled Pork Plate","Choice of two sides",14],["Wings Plate","Comes with two sides",14],["Hot Dog Plate","Choice of two sides",9]];
-const OTHER=[["Brisket Sandwich","",14],["Pulled Pork Sandwich","",14],["Ribs Only, 3 bones","",10]];
-const SIDES=[["Mac N Cheese",4],["Baked Beans",3],["Cole Slaw",3],["Potato Salad",3]];
-const $=s=>document.querySelector(s);
-let plate=null,sides=[];
-function render(){
-  $("#plates").innerHTML=PLATES.map((p,i)=>`<button type="button" class="opt${plate===i?" on":""}" data-p="${i}"><strong>${p[0].replace(" Plate","")}</strong><span>${p[1]}</span><em>$${p[2]}</em></button>`).join("");
-  $("#sides").innerHTML=SIDES.map((s,i)=>{const on=sides.includes(i);return `<button type="button" class="opt${on?" on":""}" data-s="${i}" ${!on&&sides.length>=2?"disabled":""}><strong>${s[0]}</strong><span>${on?"Added":"Included"}</span></button>`}).join("");
-  const rows=[];
-  if(plate!==null)rows.push(`<div class="row"><span>${PLATES[plate][0]}</span><small>$${PLATES[plate][2]}</small></div>`);
-  sides.forEach(i=>rows.push(`<div class="row"><span>+ ${SIDES[i][0]}</span><small>included</small></div>`));
-  if(plate!==null&&sides.length<2)rows.push(`<p class="empty">Pick ${2-sides.length} more side${sides.length===1?"":"s"}.</p>`);
-  $("#plate").innerHTML=rows.length?rows.join(""):'<p class="empty">Pick a plate to get started.</p>';
-  $("#total").textContent="$"+(plate===null?0:PLATES[plate][2]);
-}
-$("#plates").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;plate=+b.dataset.p;render()});
-$("#sides").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.disabled)return;const i=+b.dataset.s;sides=sides.includes(i)?sides.filter(x=>x!==i):[...sides,i];render()});
-render();
-const mi=(n,d,p)=>`<div class="mi"><div><strong>${n}</strong>${d?`<small>${d}</small>`:""}</div><i></i><b>$${p}</b></div>`;
-$("#mainlist").innerHTML=[...PLATES,...OTHER].sort((a,b)=>b[2]-a[2]).map(x=>mi(...x)).join("");
-$("#sidelist").innerHTML=SIDES.map(s=>mi(s[0],"",s[1])).join("");
-$("#picks").innerHTML=["Brisket","Ribs","Pulled pork","Wings","Hot dogs","Mac n cheese","Baked beans","Cole slaw","Potato salad"].map(x=>`<label><input type="checkbox" name="food" value="${x}"><span>${x}</span></label>`).join("");
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const MENU={
+ "Plates":[["Brisket Plate","Choice of two sides",19,"img/6.jpg"],["Rib Plate","Choice of two sides",15,"img/7.jpg"],["Pulled Pork Plate","Choice of two sides",14],["Wings Plate","Comes with two sides",14,"img/1.jpg"],["Hot Dog Plate","Choice of two sides",9]],
+ "Sandwiches":[["Brisket Sandwich","",14,"img/6.jpg"],["Pulled Pork Sandwich","",14],["Ribs Only","3 bones",10,"img/7.jpg"]],
+ "Sides":[["Mac N Cheese","",4,"img/5.jpg"],["Baked Beans","",3,"img/5.jpg"],["Cole Slaw","",3],["Potato Salad","",3]]
+};
+const SIDES=[["Mac N Cheese","#f2c230","#4a3500"],["Baked Beans","#9a4a1f","#fff"],["Cole Slaw","#eef0d8","#3d4320"],["Potato Salad","#f3e4b5","#4d3f12"]];
+const PLATES=MENU.Plates;
+
 const words=["Brisket","Ribs","Pulled pork","Wings","Mac n cheese","Baked beans","Book the truck","Catering"];
 $("#tk").innerHTML=Array(4).fill(words.map(w=>`<span>${w}</span><span>✦</span>`).join("")).join("");
-$("#bookf").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
-  if(!f.get("name")){$("#n").focus();$("#n").style.borderColor="var(--ember)";return}
-  const food=f.getAll("food").join(", ")||"Not sure yet";
-  const body=`Hi Styles BBQ,\n\nI'd like to request a date.\n\nName: ${f.get("name")}\nPhone: ${f.get("phone")||"-"}\nEvent date: ${f.get("date")||"-"}\nHeadcount: ${f.get("headcount")||"-"}\nType: ${f.get("type")}\nLocation: ${f.get("location")||"-"}\nFood: ${food}\n\n${f.get("notes")||""}`;
-  location.href="mailto:tastebudzbygstyles@gmail.com?subject="+encodeURIComponent("Booking request: "+f.get("type")+(f.get("date")?" on "+f.get("date"):""))+"&body="+encodeURIComponent(body)});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-(function(){const c=$("#embers"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  let w,h,P=[];const R=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};R();addEventListener("resize",R);
-  const mk=()=>({x:Math.random()*w,y:h+10,r:Math.random()*2+.6,v:Math.random()*.8+.35,d:Math.random()*.6-.3,l:1,f:Math.random()*.004+.002});
-  for(let i=0;i<45;i++){const p=mk();p.y=Math.random()*h;P.push(p)}
-  let run=true;new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)loop()}).observe(c);
-  function loop(){if(!run)return;x.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.x+=p.d+Math.sin(p.y/40)*.3;p.l-=p.f;if(p.l<=0||p.y<-10)Object.assign(p,mk());x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${245},${120+p.l*60|0},${40},${p.l*.85})`;x.shadowBlur=8;x.shadowColor="#e8562a";x.fill()}requestAnimationFrame(loop)}
-})();
+
+/* menu tabs */
+const tabs=$("#tabs"),pill=$("#pill");
+Object.keys(MENU).forEach((k,i)=>tabs.insertAdjacentHTML("beforeend",`<button type="button" class="tab${i?"":" on"}" role="tab" aria-selected="${!i}" data-k="${k}">${k}</button>`));
+function movePill(b){pill.style.left=b.offsetLeft+"px";pill.style.top=b.offsetTop+"px";pill.style.width=b.offsetWidth+"px"}
+function showMenu(k){
+  $("#grid").innerHTML=MENU[k].map((m,i)=>`<article class="card" style="--i:${i}"><div class="ph${m[3]?"":" none"}">${m[3]?`<img src="${m[3]}" alt="${m[0]}" loading="lazy">`:`<span>${m[0].replace(" Plate","").replace(" Sandwich","")}</span>`}</div><div class="b"><div><h3>${m[0]}</h3>${m[1]?`<p>${m[1]}</p>`:""}</div><span class="pr">$${m[2]}</span></div></article>`).join("");
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;$$(".tab").forEach(t=>{t.classList.toggle("on",t===b);t.setAttribute("aria-selected",t===b)});movePill(b);showMenu(b.dataset.k)});
+showMenu("Plates");
+const fixPill=()=>movePill($(".tab.on"));addEventListener("resize",fixPill);if(document.fonts)document.fonts.ready.then(fixPill);fixPill();
+
+/* plate builder */
+let plate=null,sides=[];
+function count(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(RM){el.textContent="$"+to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/500);el.textContent="$"+Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function renderB(newMain){
+  $("#bp").innerHTML=PLATES.map((p,i)=>`<button type="button" class="opt${plate===i?" on":""}" data-p="${i}" aria-pressed="${plate===i}">${p[0].replace(" Plate","")}<small>$${p[2]}</small></button>`).join("");
+  $("#bs").innerHTML=SIDES.map((s,i)=>{const on=sides.includes(i);return `<button type="button" class="opt${on?" on":""}" data-s="${i}" aria-pressed="${on}" ${!on&&sides.length>=2?"disabled":""}>${s[0]}</button>`}).join("");
+  const m=$("#pmain");
+  if(newMain&&plate!==null){const p=PLATES[plate];m.innerHTML=p[3]?`<img src="${p[3]}" alt="">`:`<div class="nm">${p[0].replace(" Plate","")}</div>`;m.classList.remove("on");void m.offsetWidth;m.classList.add("on")}
+  [0,1].forEach(j=>{const el=$("#sc"+j),s=sides[j];if(s===undefined){el.classList.remove("on");return}el.style.background=SIDES[s][1];el.style.color=SIDES[s][2];el.textContent=SIDES[s][0];el.classList.add("on")});
+  count($("#ptotal"),plate===null?0:PLATES[plate][2]);
+  $("#psay").textContent=plate===null?"Pick your meat to start":sides.length<2?`Now pick ${2-sides.length} side${sides.length?"":"s"}`:"That's a plate. See you at the truck!";
+}
+$("#bp").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;plate=+b.dataset.p;renderB(true)});
+$("#bs").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||b.disabled)return;const i=+b.dataset.s;sides=sides.includes(i)?sides.filter(x=>x!==i):[...sides,i];renderB()});
+renderB();
+
+$("#why").innerHTML=["Smoked low and slow, made to order","Plates come with two sides","Find us at lunch spots, campus food truck days and festivals","Book the truck for your party, office or event"].map((w,i)=>`<li class="rv" style="--d:${i*90}ms"><i>${CHECK}</i><span>${w}</span></li>`).join("");
+$("#faq").innerHTML=[["Where is the truck today?","We post our stops on Facebook and Instagram. Follow @gstylesbbq so you never miss us."],["Can I book the truck for an event?","Yes. Call (770) 324-0919, email tastebudzbygstyles@gmail.com, or use the booking request above with your date, location and headcount."],["Do you cater?","Yes. Ask about catering trays for parties, offices and family events."],["What comes with a plate?","Plates come with two sides. Pick from mac n cheese, baked beans, cole slaw and potato salad."]].map((q,i)=>`<details${i?"":" open"}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+
+const hg=$("#hungry");let li=0;hg.innerHTML=[...hg.textContent].map(c=>c===" "?" ":`<span style="--i:${li++}">${c}</span>`).join("");
+
+const rail=$("#rail");$("#rp").onclick=()=>rail.scrollBy({left:-300,behavior:"smooth"});$("#rn").onclick=()=>rail.scrollBy({left:300,behavior:"smooth"});
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight")rail.scrollBy({left:300,behavior:"smooth"});if(e.key==="ArrowLeft")rail.scrollBy({left:-300,behavior:"smooth"})});
+
+/* booking wizard */
+const TYPES=[["Truck at my event",'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'],["Catering trays",'<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6h10v2"/>'],["Office lunch",'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>'],["Birthday or party",'<path d="M4 21l4-12 8 8zM14 4l1 3M19 9l-3 1M18 3l-2 3"/>'],["Church or community",'<path d="M12 2v6M9 5h6M5 21V12l7-4 7 4v9zM10 21v-4h4v4"/>'],["Something else",'<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>']];
+$("#types").innerHTML=TYPES.map((t,i)=>`<label class="tile"><input type="radio" name="type" id="ty${i}" value="${t[0]}"${i?"":" checked"}><span><svg viewBox="0 0 24 24">${t[1]}</svg>${t[0]}</span></label>`).join("");
+$("#foods").innerHTML=["Brisket","Ribs","Pulled pork","Wings","Hot dogs","Mac n cheese","Baked beans","Cole slaw","Potato salad","Not sure yet"].map((x,i)=>`<label class="chk"><input type="checkbox" id="fd${i}" name="food" value="${x}"><span>${x}</span></label>`).join("");
+let step=0;const N=4,wiz=$("#wiz");
+function go(s){step=s;$$(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.s===s));$("#wbar").style.width=Math.min(100,(s+1)/N*100)+"%";$("#wcount").textContent=s<N?`Step ${s+1} of ${N}`:"All set";$("#wb").hidden=s===0||s===N;$("#wn").hidden=s===N;$("#wn").textContent=s===N-1?"Send request":"Next"}
+$("#wb").onclick=()=>go(step-1);
+$("#wn").onclick=()=>{
+  if(step<N-1){go(step+1);return}
+  const n=$("#n");if(!n.value.trim()){n.classList.remove("bad");void n.offsetWidth;n.classList.add("bad");n.focus();return}
+  const f=new FormData(wiz),food=f.getAll("food").join(", ")||"Not sure yet";
+  const body=`Hi Styles BBQ,\n\nI'd like to request a date.\n\nName: ${f.get("name")}\nPhone: ${f.get("phone")||"-"}\nEvent: ${f.get("type")}\nDate: ${f.get("date")||"-"}\nHeadcount: ${f.get("headcount")||"-"}\nLocation: ${f.get("location")||"-"}\nFood: ${food}\n\n${f.get("notes")||""}`;
+  $("#wsum").textContent=body;go(N);
+  location.href="mailto:tastebudzbygstyles@gmail.com?subject="+encodeURIComponent("Booking request: "+f.get("type")+(f.get("date")?" on "+f.get("date"):""))+"&body="+encodeURIComponent(body);
+};
+wiz.addEventListener("submit",e=>e.preventDefault());
+go(0);
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+$$(".rv").forEach(el=>io.observe(el));
+const bo=new IntersectionObserver(es=>{if(es[0].isIntersecting){$("#band").classList.add("in2");bo.disconnect()}},{threshold:.4});bo.observe($("#band"));
+
+/* nav, thermometer, parallax, mobile bar */
+const nav=$("#nav"),th=$("#thermo"),mb=$("#mbar"),bg=$("#herobg"),par=$$("[data-par]");
+const secs=$$("main section[id]"),links=$$(".nav nav a");
+const labs=[[0,"scroll to cook"],[.35,"getting there"],[.7,"almost done"],[.97,"done. slice it"]];
+let ticking=false;
+function onScroll(){
+  ticking=false;
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,k=max>0?Math.min(1,y/max):0;
+  nav.classList.toggle("solid",y>40);
+  th.classList.toggle("on",y>innerHeight*.6);
+  mb.classList.toggle("on",y>innerHeight*.5);
+  $("#tfill").style.height=(k*100)+"%";
+  $("#tdeg").textContent=Math.round(70+k*133)+"°F";
+  $("#tlab").textContent=labs.filter(l=>k>=l[0]).pop()[1];
+  if(!RM){bg.style.transform=`scale(1.08) translateY(${y*.25}px)`;
+    par.forEach(el=>{const r=el.getBoundingClientRect();el.style.translate=`0 ${Math.round((r.top+r.height/2-innerHeight/2)*+el.dataset.par)}px`})}
+  let cur="";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+cur));
+}
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* hero tilt */
+const st=$("#stack"),si=$("#stackin");
+if(!RM&&matchMedia("(hover:hover)").matches){st.addEventListener("mousemove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;si.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});st.addEventListener("mouseleave",()=>si.style.transform="")}
+
+/* smoke + embers */
+function fire(c,opt){
+  if(RM)return;const x=c.getContext("2d");let w,h;const dpr=Math.min(devicePixelRatio||1,1.5);
+  const puff=document.createElement("canvas");puff.width=puff.height=128;const pg=puff.getContext("2d"),gr=pg.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(220,210,200,.5)");gr.addColorStop(1,"rgba(220,210,200,0)");pg.fillStyle=gr;pg.fillRect(0,0,128,128);
+  const R=()=>{w=c.offsetWidth;h=c.offsetHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)};R();addEventListener("resize",R);
+  const E=[],S=[];
+  const mkE=()=>({x:Math.random()*w,y:h+10,r:Math.random()*2+.6,v:Math.random()*.9+.35,d:Math.random()*.6-.3,l:1,f:Math.random()*.004+.002});
+  const mkS=()=>({x:w*(opt.sx+Math.random()*opt.sw),y:h+60,s:60+Math.random()*80,v:.25+Math.random()*.35,g:.25+Math.random()*.3,dx:Math.random()*.4-.2});
+  for(let i=0;i<opt.e;i++){const p=mkE();p.y=Math.random()*h;E.push(p)}
+  for(let i=0;i<opt.s;i++){const p=mkS();p.y=h-Math.random()*h;p.s+=(h-p.y)*p.g/p.v;S.push(p)}
+  let run=false,raf=0;
+  const vis=new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v){run=false;cancelAnimationFrame(raf)}});vis.observe(c);
+  function loop(){if(!run)return;x.clearRect(0,0,w,h);
+    x.globalCompositeOperation="source-over";
+    for(const p of S){p.y-=p.v;p.x+=p.dx+Math.sin(p.y/90)*.25;p.s+=p.g;const life=1-(h-p.y)/(h*1.1);if(p.y<-p.s||life<=0){Object.assign(p,mkS());continue}x.globalAlpha=Math.min(.16,life*.2);x.drawImage(puff,p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+    x.globalAlpha=1;x.globalCompositeOperation="lighter";
+    for(const p of E){p.y-=p.v;p.x+=p.d+Math.sin(p.y/40)*.3;p.l-=p.f;if(p.l<=0||p.y<-10)Object.assign(p,mkE());x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(255,${110+p.l*80|0},40,${p.l*.9})`;x.fill();x.beginPath();x.arc(p.x,p.y,p.r*3,0,7);x.fillStyle=`rgba(232,86,42,${p.l*.12})`;x.fill()}
+    raf=requestAnimationFrame(loop)}
+}
+fire($("#fx"),{e:55,s:18,sx:.45,sw:.55});
+fire($("#fx2"),{e:40,s:14,sx:.15,sw:.7});
+}
 </script>
 </body>
 </html>
