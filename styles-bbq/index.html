@@ -12,7 +12,12 @@
 <meta name="description" content="Demo website preview for Styles BBQ, pitmaster Greco Styles' BBQ food truck in Kennesaw GA. Brisket, ribs, pulled pork and wings, plus truck bookings and catering. Made by Farq LLC. Not the official site.">
 <meta property="og:title" content="Styles BBQ: brisket, smoked low and slow">
 <meta property="og:description" content="Brisket, ribs, pulled pork and wings from Greco Styles' truck in Kennesaw. Book the truck for your next event.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image" content="https://rayyansheikh159-code.github.io/farq-demos/styles-bbq/img/hero.jpg">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="1238">
+<meta property="og:url" content="https://rayyansheikh159-code.github.io/farq-demos/styles-bbq/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +50,13 @@ h2 i{font-style:italic;font-weight:400;color:var(--gold)}
 .mark i{font-style:italic;font-weight:400;color:var(--gold)}
 .mark{gap:.5em}
 .coin{position:relative;display:block;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 215deg,#6b4c14,#f0c46a 12%,#fff1bf 20%,#d9a441 32%,#6b4c14 50%,#e9bb5c 64%,#fff1bf 72%,#b98a2e 84%,#6b4c14);box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.45)}
-.coin img{display:block;border-radius:50%;width:100%;height:auto;box-shadow:0 0 0 1px rgba(40,26,8,.7)}
+.coin{box-sizing:border-box;display:grid;place-items:center}
+.coin img{display:block;border-radius:50%;width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 1px rgba(40,26,8,.7)}
 .coin::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:radial-gradient(120% 90% at var(--gx,28%) var(--gy,12%),rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 26%,rgba(255,255,255,0) 46%),radial-gradient(90% 90% at 70% 100%,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 60%);box-shadow:inset 0 3px 6px rgba(0,0,0,.4),inset 0 -1px 2px rgba(255,255,255,.25)}
 .coin.sm{width:46px;height:46px}
-.coin.lg{width:144px;height:144px;padding:6px;box-shadow:0 2px 0 #8a651f,0 4px 0 #6b4c14,0 6px 0 #4c350d,0 22px 34px rgba(0,0,0,.65),0 0 60px rgba(217,164,65,.14),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 5px rgba(0,0,0,.5);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.coin.lg{width:144px;height:144px;padding:6px;box-shadow:0 0 0 1px #4c350d,0 18px 34px rgba(0,0,0,.65),0 0 60px rgba(217,164,65,.14),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.45);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
 .coin.lg::after{inset:6px}
-.flogo{display:inline-block;border-radius:50%;perspective:700px;margin-bottom:8px}
+.flogo{display:block;width:max-content;border-radius:50%;perspective:700px;margin:0 0 14px}
 @media (max-width:640px){.coin.sm{width:40px;height:40px;padding:2px}.coin.sm::after{inset:2px}}
 @media (prefers-reduced-motion:reduce){.coin.lg{transition:none;transform:none}}
 .nav nav{display:flex;gap:30px;margin-left:auto}
@@ -301,6 +307,7 @@ dialog.sheet{padding:26px 20px 22px}
 .fg,.tiles{grid-template-columns:minmax(0,1fr)}
 .wiz{padding:26px 20px}
 footer .cols{grid-template-columns:minmax(0,1fr)}
+footer .cols>div:first-child{text-align:center}footer .cols>div:first-child .flogo{margin:0 auto 16px}footer .cols>div:first-child p{max-width:34ch;margin-inline:auto}
 .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;padding:7px;border-radius:999px;background:rgba(26,20,17,.94);border:1px solid var(--line);transform:translateY(150%);transition:transform .45s var(--ease)}
 .mbar.on{transform:none}
 .live .body{padding:22px 20px}.live .acts .btn{flex:1 1 100%}
