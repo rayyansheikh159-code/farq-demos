@@ -101,11 +101,43 @@ h2 i{font-style:italic;font-weight:400;color:var(--gold)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:70px;align-items:start}
 .cat{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--gold);margin:46px 0 4px}
 .cat:first-child{margin-top:0}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
 .item h3{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.4vw,32px);line-height:1.1;letter-spacing:-.01em;transition:color .3s}
 .item small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
 .item .pr{font-family:var(--serif);font-weight:300;font-size:30px;color:var(--gold2)}
 .item .th{display:none}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.08);color:var(--gold2);font-size:24px;font-weight:400;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.qty button:hover{background:rgba(217,164,65,.2)}.qty button:active{transform:scale(.92)}
+.qty b{min-width:22px;text-align:center;font-weight:700}
+.qty .minus,.qty b{display:none}
+.qty.has .minus{display:grid}.qty.has b{display:block}
+.qty.has .plus{background:var(--gold);color:#1a1209;border-color:var(--gold)}
+.cartbar{position:fixed;right:24px;bottom:24px;z-index:66;display:none;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(26,20,17,.96);border:1px solid rgba(217,164,65,.5);box-shadow:0 20px 50px -10px #000;font-weight:700}
+body.hascart .cartbar{display:flex;animation:fadeup .4s var(--ease)}
+.cartbar span{display:flex;align-items:center;gap:10px}.cartbar .ic{color:var(--gold2)}
+.cartbar .btn{min-height:46px;padding:10px 22px}
+dialog.sheet{border:1px solid var(--line);border-radius:28px;background:var(--bg3);color:var(--bone);padding:34px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+dialog.sheet::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.sheet h3{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .qty button{width:38px;height:38px;font-size:20px}
+.line .lt{font-family:var(--serif);font-size:20px;color:var(--gold2);min-width:48px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700}.tot b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--gold2)}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;margin:16px 0 4px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--bg2)}
+.pick>.ic{font-size:22px;color:var(--mute);margin-top:2px}
+.pick small{display:block;font-size:13px;font-weight:800;color:var(--mute)}
+.pick b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.pick span{display:block;font-size:14.5px;color:var(--bone2)}
+.pick a{grid-column:1/-1;margin-top:10px;min-height:46px}
+.pick.on{border-color:rgba(110,200,120,.45)}.pick.on>.ic,.pick.on small{color:#8fdb97}
+.sheet .hint{font-size:14px;color:var(--bone2);margin:6px 0 16px}
+.sheet .send{display:grid;gap:10px;margin-top:20px}
+.sheet .empty{color:var(--bone2);padding:20px 0}
+.sheet .fine2{font-size:13.5px;color:var(--mute);text-align:center;margin-top:12px}
+.sheet .fine2 a{color:var(--gold);display:inline-block;padding:12px 2px;margin:-12px 0}
 .item:hover,.item.on{padding-left:14px}
 .item:hover h3,.item.on h3{color:var(--gold2)}
 .preview{position:sticky;top:110px}
@@ -179,6 +211,20 @@ summary .ic{color:var(--gold);font-size:20px}
 summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-weight:300;font-size:28px;line-height:1;color:var(--gold);transition:transform .35s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--bone2);margin:-10px 0 22px 34px}
+.live{margin-top:34px;border:1px solid var(--line);border-radius:26px;background:var(--bg2);overflow:hidden}
+.live .body{padding:26px 28px}
+.live .st{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--mute)}
+.live .st i{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.live.on{border-color:rgba(110,200,120,.45)}
+.live.on .st{color:#8fdb97}.live.on .st i{background:#6fd07a;animation:pingg 2s infinite}
+@keyframes pingg{0%{box-shadow:0 0 0 0 rgba(111,208,122,.6)}70%,100%{box-shadow:0 0 0 10px rgba(111,208,122,0)}}
+.live h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.1;margin-top:12px;overflow-wrap:anywhere}
+.live .meta{color:var(--bone2);margin-top:8px}
+.live .upd{font-size:13.5px;color:var(--mute);margin-top:4px}
+.live .acts{margin-top:20px}
+.live .map{display:none;height:230px;border-top:1px solid var(--line);background:var(--bg3) radial-gradient(circle at 50% 50%,rgba(217,164,65,.14),transparent 60%);position:relative}
+.live.on.geo .map{display:block}
+.live .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
 .facts{display:grid;gap:2px;margin-top:34px;color:var(--bone2);font-weight:600}
 .facts span,.facts a{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}.facts .ic{color:var(--gold);font-size:19px}.facts a:hover{color:var(--gold2)}
 footer{border-top:1px solid var(--line);padding:70px 0 120px;color:var(--mute);font-size:15px;overflow:hidden}
@@ -196,14 +242,14 @@ footer .cols p a,footer .cols p span{display:inline-flex;align-items:center;gap:
 .mgrid,.cater .wrap,.find .wrap{grid-template-columns:minmax(0,1fr);gap:50px}
 .steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:22px;align-items:center;padding:30px 26px}.step .ring{margin:0;grid-row:1/3}.step p{margin-top:6px}
 .preview{display:none}
-.item{grid-template-columns:72px minmax(0,1fr) auto;align-items:center}
+.item{grid-template-columns:72px minmax(0,1fr) auto auto;align-items:center}
 .item .th{display:block;width:72px;height:72px;border-radius:16px;overflow:hidden;background:var(--bg3)}
 .item .th img{width:100%;height:100%;object-fit:cover}
 .item .th span{display:grid;place-items:center;height:100%;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--gold)}
 .item:hover,.item.on{padding-left:0}
 footer .cols{grid-template-columns:1fr 1fr}
 }
-@media (max-width:359px){.nav nav a:last-child{display:none}.wiz h3{font-size:28px}}
+@media (max-width:359px){body .item small{display:none}body .item h3{font-size:19px}body .item{gap:9px;grid-template-columns:48px minmax(0,1fr) auto auto}body .item .th{width:48px;height:48px}body .item .pr{font-size:21px}body .item .qty button{width:40px;height:40px}.nav nav a:last-child{display:none}.wiz h3{font-size:28px}}
 @media (max-width:640px){
 body{font-size:16px}
 .wrap{width:calc(100% - 36px)}
@@ -220,14 +266,19 @@ body{font-size:16px}
 .hero .bottom{padding-bottom:34px}
 .hero .side{display:none}
 .menu,.cater,.find{padding:96px 0}.quote{padding:100px 0}
-.item{grid-template-columns:60px minmax(0,1fr) auto;gap:14px}
-.item .th{width:60px;height:60px}
+.item{grid-template-columns:56px minmax(0,1fr) auto auto;gap:11px}
+.item h3{font-size:21px}
+.cartbar{left:12px;right:12px;bottom:12px;justify-content:space-between}
+body.hascart .mbar{display:none}
+dialog.sheet{padding:26px 20px 22px}
+.item .th{width:56px;height:56px}
 .item .pr{font-size:24px}
 .fg,.tiles{grid-template-columns:minmax(0,1fr)}
 .wiz{padding:26px 20px}
 footer .cols{grid-template-columns:minmax(0,1fr)}
 .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;position:fixed;left:12px;right:12px;bottom:12px;z-index:65;padding:7px;border-radius:999px;background:rgba(26,20,17,.94);border:1px solid var(--line);transform:translateY(150%);transition:transform .45s var(--ease)}
 .mbar.on{transform:none}
+.live .body{padding:22px 20px}.live .acts .btn{flex:1 1 100%}
 .mbar .btn{min-height:46px;padding-inline:8px;gap:7px;font-size:14.5px}
 .order{padding:24px 22px;margin-top:40px}.order .btn{width:100%}
 .mbar.hide{transform:translateY(150%)}
@@ -235,7 +286,7 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-dish" viewBox="0 0 24 24"><path d="M2 19h20M4 19a8 8 0 0 1 16 0M12 8V5M10 5h4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6h13v11H1zM14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M2 21h20M4 16c1.5 0 1.5 1.5 3 1.5S8.500 16 10 16s1.5 1.5 3 1.5 1.5-1.5 3-1.500 1.500 1.500 4 1.500M12 7v4M12 3v1"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol><symbol id="i-fork" viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2zm0 0v7"/></symbol><symbol id="i-bun" viewBox="0 0 24 24"><path d="M4 10c0-3.300 3.600-6 8-6s8 2.700 8 6zM3 13.500h18M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0zM8 21h8M9 4c0 1.500 1.500 1.500 1.500 3M14 4c0 1.500 1.500 1.500 1.500 3"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 1-1 1.700M12 17h.01"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-dish" viewBox="0 0 24 24"><path d="M2 19h20M4 19a8 8 0 0 1 16 0M12 8V5M10 5h4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6h13v11H1zM14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M2 21h20M4 16c1.5 0 1.5 1.5 3 1.5S8.500 16 10 16s1.5 1.5 3 1.5 1.5-1.5 3-1.500 1.500 1.500 4 1.500M12 7v4M12 3v1"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol><symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8z"/></symbol><symbol id="i-fork" viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M21 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2zm0 0v7"/></symbol><symbol id="i-bun" viewBox="0 0 24 24"><path d="M4 10c0-3.300 3.600-6 8-6s8 2.700 8 6zM3 13.500h18M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0zM8 21h8M9 4c0 1.500 1.500 1.500 1.500 3M14 4c0 1.500 1.500 1.500 1.500 3"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 1-1 1.700M12 17h.01"/></symbol></defs></svg>
 <div class="demo"><b>Demo preview</b> made by Rayyan (Farq LLC) for Styles BBQ. Not the official site. Menu, prices and event info are from Styles BBQ's public pages.</div>
 
 <header class="nav" id="nav">
@@ -257,8 +308,8 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
       <div class="copy">
         <h1>Smoked low and slow <i>in Kennesaw.</i></h1>
         <p>Pitmaster Greco Styles' BBQ truck. Brisket, ribs, pulled pork and wings, with two sides on every plate.</p>
-        <div class="acts"><a class="btn gold" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>See the menu</a><a class="btn ghost" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order online</a></div>
-        <a class="today" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><i></i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Where's the truck today? See this week's stops</a>
+        <div class="acts"><a class="btn gold" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>See the menu</a><a class="btn ghost" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order now</a></div>
+        <a class="today" id="today" href="#find"><i></i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="todayt">Where's the truck right now?</span></a>
       </div>
       <div class="side"><div class="price">$19<small>Brisket plate, two sides included</small></div><div class="badges"><span><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Smoked low and slow</span><span><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Food truck and catering</span></div></div>
     </div>
@@ -293,8 +344,8 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
         <div class="cap"><span id="pname"></span><b id="pprice"></b></div>
       </aside>
     </div>
-    <div class="order"><div><h3>Hungry now?</h3><p>Order ahead online and pick it up at the truck.</p></div><a class="btn gold" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order online</a></div>
-    <p class="mnote">Prices and online ordering are from the Styles BBQ page on <a href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener">Goodfynd</a>.</p>
+    <div class="order"><div><h3>Hungry now?</h3><p>Tap + on anything above, then send your order to the truck. Pay at pickup.</p></div><button type="button" class="btn gold" id="openCart2"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Review my order</button></div>
+    <p class="mnote">Prices from the Styles BBQ menu on <a href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener">Goodfynd</a>.</p>
   </div>
 </section>
 
@@ -343,8 +394,18 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
     <div>
       <span class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Find the truck</span>
       <h2>Follow the <i>smoke.</i></h2>
-      <p class="lead">The truck moves, so every stop gets posted on Facebook and Instagram. Home base is Cobb Pkwy in Kennesaw.</p>
-      <div class="acts"><a class="btn gold" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Today's stop on Facebook</a><a class="btn ghost" href="https://www.instagram.com/gstylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram @gstylesbbq</a></div>
+      <p class="lead">The truck moves. See where it is right now, then come get a plate.</p>
+      <div class="live" id="live" aria-live="polite">
+        <div class="body">
+          <div class="st"><i></i><span id="lst">Not serving right now</span></div>
+          <h3 id="lpl">The truck is parked for now</h3>
+          <p class="meta" id="lme">When it rolls out, the spot shows up here. Upcoming stops are posted on Facebook and Instagram.</p>
+          <p class="upd" id="lup"></p>
+          <div class="acts" id="lac" hidden><a class="btn gold" id="ldir" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg>Get directions</a><a class="btn ghost" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order for pickup</a></div>
+        </div>
+        <div class="map" id="lmap"></div>
+      </div>
+      <div class="acts"><a class="btn gold" href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Upcoming stops on Facebook</a><a class="btn ghost" href="https://www.instagram.com/gstylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram @gstylesbbq</a></div>
       <div class="facts"><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Home base: Cobb Pkwy, Kennesaw, GA</span><a href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(770) 324-0919</a><span><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Lunch stops, campus days, festivals and private events</span></div>
     </div>
     <div id="faq"></div>
@@ -360,11 +421,28 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
       <div><h4>Contact</h4><p><a href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(770) 324-0919</a></p><p><a href="mailto:tastebudzbygstyles@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>tastebudzbygstyles@gmail.com</a></p><p><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Cobb Pkwy, Kennesaw, GA</span></p></div>
       <div><h4>Follow the truck</h4><p><a href="https://www.facebook.com/stylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></p><p><a href="https://www.instagram.com/gstylesbbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></p><p><a href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Goodfynd</a></p></div>
     </div>
-    <div class="fine"><span>This is a free demo built from Styles BBQ's public info. Like it? Talk to Rayyan and it can go live on your own domain. Some food photos are sample images until Styles BBQ's own are added.</span><span>Demo by Rayyan, Farq LLC, Kennesaw GA</span></div>
+    <div class="fine"><span>This is a free demo built from Styles BBQ's public info. Like it? Talk to Rayyan and it can go live on your own domain. Some food photos are sample images until Styles BBQ's own are added. <a href="truck/" style="text-decoration:underline;display:inline-block;padding:13px 0;margin:-13px 0">Owner: update truck location</a></span><span>Demo by Rayyan, Farq LLC, Kennesaw GA</span></div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn ghost" href="https://order.goodfynd.com/vendors/styles-bbq" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order</a><a class="btn gold" href="#catering"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book</a></div>
+<div class="cartbar" id="cartbar"><span><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span id="cbtxt"></span></span><button type="button" class="btn gold" id="openCart">Review order</button></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sh">
+  <div class="top"><h3 id="sh">Your order</h3><button type="button" class="x" id="closeCart" aria-label="Close">&times;</button></div>
+  <div id="lines"></div>
+  <div id="cform">
+    <div class="tot"><span>Total</span><b id="ctot"></b></div>
+    <div class="pick" id="pick"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><small id="pks">Pickup location</small><b id="pkp"></b><span id="pkm"></span></div><a class="btn ghost" id="pkd" href="#" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg>Get directions</a></div>
+    <p class="hint" id="chint"></p>
+    <div class="fg">
+      <div class="f"><label for="on">Your name</label><input id="on" autocomplete="name"></div>
+      <div class="f"><label for="ot">Pickup time</label><input id="ot" placeholder="Today, 12:30"></div>
+      <div class="f full"><label for="oo">Sides and notes</label><textarea id="oo" rows="2" placeholder="Which sides, sauce, anything else"></textarea></div>
+    </div>
+    <div class="send"><a class="btn gold" id="osms" href="#"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Text my order</a><a class="btn ghost" id="omail" href="#"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email it instead</a></div>
+    <p class="fine2">Opens your messages with the order filled in. Pay at the truck. Or call <a href="tel:+17703240919">(770) 324-0919</a>.</p>
+  </div>
+</dialog>
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+17703240919"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn ghost" href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Order</a><a class="btn gold" href="#catering"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book</a></div>
 
 <script>
 {
@@ -379,15 +457,60 @@ const one=`<b>Seen at</b>`+seen.map(s=>`<span>${s}</span>${fl}`).join("");
 $("#track").innerHTML=one+one+one+one;
 
 /* menu */
-const MENU=[["Plates",[["Brisket Plate","Choice of two sides",19,"img/brisket.jpg"],["Rib Plate","Choice of two sides",15,"img/ribs.jpg"],["Pulled Pork Plate","Choice of two sides",14,"img/pork.jpg"],["Wings Plate","Comes with two sides",14,"img/1.jpg"],["Hot Dog Plate","Choice of two sides",9]]],["Sandwiches and more",[["Brisket Sandwich","",14,"img/brisket-sand.jpg"],["Pulled Pork Sandwich","",14,"img/pork-sand.jpg"],["Ribs Only","3 bones",10,"img/ribs.jpg"]]],["Sides",[["Mac N Cheese","",4,"img/mac.jpg"],["Baked Beans","",3],["Cole Slaw","",3],["Potato Salad","",3]]]];
+const MENU=[["Plates",[["Brisket Plate","Choice of two sides",19,"img/brisket.jpg"],["Rib Plate","Choice of two sides",15,"img/ribs.jpg"],["Pulled Pork Plate","Choice of two sides",14,"img/pork.jpg"],["Wings Plate","Comes with two sides",14,"img/1.jpg"],["Hot Dog Plate","Choice of two sides",9,"img/hotdog.jpg"]]],["Sandwiches and more",[["Brisket Sandwich","",14,"img/brisket-sand.jpg"],["Pulled Pork Sandwich","",14,"img/pork-sand.jpg"],["Ribs Only","3 bones",10,"img/ribs.jpg"]]],["Sides",[["Mac N Cheese","",4,"img/mac.jpg"],["Baked Beans","",3,"img/beans.jpg"],["Cole Slaw","",3,"img/slaw.jpg"],["Potato Salad","",3,"img/potato.jpg"]]]];
 const ALL=[],CI={"Plates":"fork","Sandwiches and more":"bun","Sides":"bowl"};
-$("#mlist").innerHTML=MENU.map(([cat,items])=>`<p class="cat"><svg class="ic" aria-hidden="true"><use href="#i-${CI[cat]}"/></svg>${cat}</p>`+items.map(it=>{const k=ALL.push(it)-1;return `<div class="item" data-k="${k}" tabindex="0"><div class="th">${it[3]?`<img src="${it[3]}" alt="" loading="lazy">`:`<span>${it[0][0]}</span>`}</div><div><h3>${it[0]}</h3>${it[1]?`<small>${it[1]}</small>`:""}</div><span class="pr">$${it[2]}</span></div>`}).join("")).join("");
+$("#mlist").innerHTML=MENU.map(([cat,items])=>`<p class="cat"><svg class="ic" aria-hidden="true"><use href="#i-${CI[cat]}"/></svg>${cat}</p>`+items.map(it=>{const k=ALL.push(it)-1;return `<div class="item" data-k="${k}" tabindex="0"><div class="th">${it[3]?`<img src="${it[3]}" alt="" loading="lazy">`:`<span>${it[0][0]}</span>`}</div><div><h3>${it[0]}</h3>${it[1]?`<small>${it[1]}</small>`:""}</div><span class="pr">$${it[2]}</span><div class="qty" data-q="${k}"><button type="button" class="minus" aria-label="Take off one ${it[0]}">&minus;</button><b>0</b><button type="button" class="plus" aria-label="Add ${it[0]}">+</button></div></div>`}).join("")).join("");
 const srcs=[...new Set(ALL.map(a=>a[3]).filter(Boolean))];
 $("#pph").innerHTML=srcs.map(s=>`<img src="${s}" alt="" data-src="${s}">`).join("")+`<div class="none" id="pnone"></div>`;
 function show(k){const it=ALL[k];$$(".item").forEach(e=>e.classList.toggle("on",+e.dataset.k===k));$$("#pph img").forEach(im=>im.classList.toggle("on",im.dataset.src===it[3]));const n=$("#pnone");if(!it[3])n.textContent=it[0];n.classList.toggle("on",!it[3]);$("#pname").textContent=it[0];$("#pprice").textContent="$"+it[2]}
 $("#mlist").addEventListener("mouseover",e=>{const it=e.target.closest(".item");if(it)show(+it.dataset.k)});
 $("#mlist").addEventListener("focusin",e=>{const it=e.target.closest(".item");if(it)show(+it.dataset.k)});
 show(0);
+
+/* live truck location (shared with truck/ owner page) */
+const TKEY="stylesbbq.truck",MAXAGE=12*3600e3;
+function truckNow(){try{const t=JSON.parse(localStorage.getItem(TKEY)||"null");if(!t||!t.on)return null;const now=Date.now();if(now-t.at>MAXAGE)return null;if(t.until&&now>t.until)return null;return t}catch(e){return null}}
+const ago=ms=>{const m=Math.round(ms/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" hr ago"};
+const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+let lastSig="";
+function paintPick(t){const has=t&&t.lat!=null;$("#pick").classList.toggle("on",!!t);$("#pkd").hidden=!t;
+  if(!t){$("#pks").textContent="Pickup location";$("#pkp").textContent="The truck is not out right now";$("#pkm").textContent="You can still send your order and ask where to pick it up.";return}
+  const place=t.place||"The truck's live spot";$("#pks").textContent="Pick up at the truck";$("#pkp").textContent=place;
+  $("#pkm").textContent=(t.until?"Serving here until "+clock(t.until)+". ":"")+"Updated "+ago(Date.now()-t.at)+".";
+  $("#pkd").href="https://www.google.com/maps/dir/?api=1&destination="+(has?t.lat+","+t.lng:encodeURIComponent(place))}
+function paintTruck(){const t=truckNow(),L=$("#live"),has=t&&t.lat!=null;paintPick(t);
+  L.classList.toggle("on",!!t);L.classList.toggle("geo",!!has);$("#lac").hidden=!t;
+  if(!t){$("#lst").textContent="Not serving right now";$("#lpl").textContent="The truck is parked for now";$("#lme").textContent="When it rolls out, the spot shows up here. Upcoming stops are posted on Facebook and Instagram.";$("#lup").textContent="";$("#todayt").textContent="Where's the truck right now?";$("#lmap").innerHTML="";lastSig="";return}
+  const place=t.place||"Live location";
+  $("#lst").textContent="Serving right now";$("#lpl").textContent=place;
+  $("#lme").textContent=t.until?"Here until "+clock(t.until)+". Come hungry.":"Come hungry.";
+  $("#lup").textContent="Updated "+ago(Date.now()-t.at);
+  $("#todayt").textContent="Serving now: "+place;
+  $("#ldir").href="https://www.google.com/maps/dir/?api=1&destination="+(has?t.lat+","+t.lng:encodeURIComponent(place));
+  const sig=has?t.lat.toFixed(4)+","+t.lng.toFixed(4):"";
+  if(sig!==lastSig){lastSig=sig;$("#lmap").innerHTML=has?`<iframe title="Map of the truck's spot" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${t.lng-.006},${t.lat-.004},${t.lng+.006},${t.lat+.004}&layer=mapnik&marker=${t.lat},${t.lng}"></iframe>`:""}}
+paintTruck();addEventListener("storage",e=>{if(e.key===TKEY)paintTruck()});setInterval(paintTruck,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)paintTruck()});
+
+/* order cart */
+const cart={},sheet=$("#sheet");
+function sync(){let n=0,t=0;ALL.forEach((it,k)=>{const q=cart[k]||0;n+=q;t+=q*it[2];const el=$(`.qty[data-q="${k}"]`);el.classList.toggle("has",q>0);el.querySelector("b").textContent=q});
+  document.body.classList.toggle("hascart",n>0);$("#cbtxt").textContent=`${n} item${n===1?"":"s"} · $${t}`;
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);
+  $("#lines").innerHTML=ks.length?ks.map(k=>`<div class="line"><span>${ALL[k][0]}</span><div class="qty has" data-l="${k}"><button type="button" class="minus" aria-label="Take off one ${ALL[k][0]}">&minus;</button><b>${cart[k]}</b><button type="button" class="plus" aria-label="Add one ${ALL[k][0]}">+</button></div><span class="lt">$${cart[k]*ALL[k][2]}</span></div>`).join(""):`<p class="empty">Nothing here yet. Close this and tap + on the menu.</p>`;
+  $("#cform").hidden=!ks.length;$("#ctot").textContent="$"+t;
+  $("#chint").textContent=ks.some(k=>/Plate/.test(ALL[k][0]))?"Plates come with two sides: mac n cheese, baked beans, cole slaw or potato salad. Tell us which below.":"";
+  return{ks,t}}
+function bump(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);sync()}
+$("#mlist").addEventListener("click",e=>{const b=e.target.closest(".qty button");if(b)bump(+b.parentNode.dataset.q,b.classList.contains("plus")?1:-1)});
+$("#lines").addEventListener("click",e=>{const b=e.target.closest(".qty button");if(b)bump(+b.parentNode.dataset.l,b.classList.contains("plus")?1:-1)});
+const openCart=()=>{sync();sheet.showModal()};
+$("#openCart").onclick=openCart;$("#openCart2").onclick=openCart;$("#closeCart").onclick=()=>sheet.close();
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close()});
+function orderText(){const{ks,t}=sync();return "Order for Styles BBQ\n\n"+ks.map(k=>`${cart[k]} x ${ALL[k][0]} ($${cart[k]*ALL[k][2]})`).join("\n")+`\n\nTotal: $${t}\nName: ${$("#on").value.trim()}`+(truckNow()?`\nPickup at: ${truckNow().place||"the truck's live spot"}`:"\nPickup at: please tell me where")+($("#ot").value.trim()?`\nPickup: ${$("#ot").value.trim()}`:"")+($("#oo").value.trim()?`\nNotes: ${$("#oo").value.trim()}`:"")}
+function sendOrder(e,kind){const n=$("#on");if(!n.value.trim()){e.preventDefault();n.classList.toggle("bad",false);void n.offsetWidth;n.classList.add("bad");n.focus();return}
+  n.classList.toggle("bad",false);const body=encodeURIComponent(orderText());e.currentTarget.href=kind==="sms"?`sms:+17703240919?&body=${body}`:`mailto:tastebudzbygstyles@gmail.com?subject=${encodeURIComponent("Pickup order from "+n.value.trim())}&body=${body}`}
+$("#osms").addEventListener("click",e=>sendOrder(e,"sms"));$("#omail").addEventListener("click",e=>sendOrder(e,"mail"));
+sync();
 
 /* hero scroll + nav + bar */
 const nav=$("#nav"),shot=$("#shot"),bgp=$("#bgp"),how=$("#how"),word=$("#word"),mb=$("#mbar"),hero=$(".hero");
@@ -430,7 +553,7 @@ $("#wn").onclick=()=>{if(step<S-1){go(step+1);return}
   location.href="mailto:tastebudzbygstyles@gmail.com?subject="+encodeURIComponent("Booking request: "+f.get("type")+(f.get("date")?" on "+f.get("date"):""))+"&body="+encodeURIComponent(body)};
 wiz.addEventListener("submit",e=>e.preventDefault());go(0);
 
-$("#faq").innerHTML=[["Where is the truck today?","Every stop is posted on Facebook and Instagram. Follow @gstylesbbq so you don't miss it."],["Can I book the truck for my event?","Yes. Send a request above, call (770) 324-0919 or email tastebudzbygstyles@gmail.com with your date, location and guest count."],["Do you cater?","Yes, with catering trays for parties, offices and family events."],["What comes with a plate?","Two sides: mac n cheese, baked beans, cole slaw or potato salad."]].map((q,i)=>`<details${i?"":" open"}><summary><svg class="ic" aria-hidden="true"><use href="#i-${["pin","cal","dish","fork"][i]}"/></svg>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+$("#faq").innerHTML=[["Where is the truck today?","When the truck is serving, its spot shows at the top of this section with directions. Upcoming stops are posted on Facebook and Instagram @gstylesbbq."],["Can I book the truck for my event?","Yes. Send a request above, call (770) 324-0919 or email tastebudzbygstyles@gmail.com with your date, location and guest count."],["Do you cater?","Yes, with catering trays for parties, offices and family events."],["What comes with a plate?","Two sides: mac n cheese, baked beans, cole slaw or potato salad."]].map((q,i)=>`<details${i?"":" open"}><summary><svg class="ic" aria-hidden="true"><use href="#i-${["pin","cal","dish","fork"][i]}"/></svg>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 }
 </script>
 </body>
