@@ -2,7 +2,7 @@
  "slug": "posh-hair-studio-acworth",
  "name": "Posh Hair Studio of Acworth",
  "theme": "beauty",
- "eyebrow": "Hair salon \u00b7 Inside My Salon Suite \u00b7 Acworth, GA",
+ "eyebrow": "Hair salon · Inside My Salon Suite · Acworth, GA",
  "tagline": "Master stylist Sandra Schell's private studio for cuts, color, balayage, keratin and updos. Book online in a few taps.",
  "highlights": [
   "Book online 24/7",
@@ -172,5 +172,10 @@
   }
  ],
  "band_title": "Ready for a fresh look?",
- "band_text": "Pick a time that works for you and book online in seconds."
+ "band_text": "Pick a time that works for you and book online in seconds.",
+ "legal": {
+  "platforms": [
+   "Vagaro (online booking)"
+  ]
+ }
 }

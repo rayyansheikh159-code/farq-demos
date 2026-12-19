@@ -2,7 +2,7 @@
  "slug": "meztelen",
  "name": "Meztelen Pastries & Bakery",
  "theme": "bakery",
- "eyebrow": "Hungarian-American cottage bakery \u00b7 Kennesaw, GA",
+ "eyebrow": "Hungarian-American cottage bakery · Kennesaw, GA",
  "tagline": "Authentic European pastries and breads, from Hungarian strudel to beigli, baked in small batches by Melanie Bagyi.",
  "highlights": [
   "Always organic and/or non-GMO",
@@ -112,7 +112,7 @@
      "desc": "Simple, clean ingredients"
     },
     {
-     "name": "Jalape\u00f1o cheddar bread",
+     "name": "Jalapeño cheddar bread",
      "desc": "A little heat, lots of cheese"
     },
     {
@@ -162,7 +162,7 @@
   "Old-world Hungarian and European recipes",
   "Full ingredient list for every item"
  ],
- "badge": "Organic \u00b7 Non-GMO",
+ "badge": "Organic · Non-GMO",
  "stats": [
   {
    "n": "24",
@@ -200,5 +200,12 @@
   }
  ],
  "band_title": "Taste real European pastry",
- "band_text": "Order this week's bake, or catch Meztelen at the farmers' market."
+ "band_text": "Order this week's bake, or catch Meztelen at the farmers' market.",
+ "legal": {
+  "sells": true,
+  "cottage": true,
+  "platforms": [
+   "Google Forms (order and email-list forms)"
+  ]
+ }
 }

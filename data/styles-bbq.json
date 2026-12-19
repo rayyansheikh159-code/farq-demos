@@ -2,12 +2,12 @@
  "slug": "styles-bbq",
  "name": "Styles BBQ",
  "theme": "food",
- "eyebrow": "BBQ food truck \u00b7 Kennesaw, GA",
+ "eyebrow": "BBQ food truck · Kennesaw, GA",
  "tagline": "Good food and good vibes. Brisket, ribs and pulled pork, smoked low and slow and served from the truck.",
  "highlights": [
   "Black-owned",
   "Food truck + catering",
-  "Brisket \u00b7 Ribs \u00b7 Wings"
+  "Brisket · Ribs · Wings"
  ],
  "ctas": [
   {
@@ -158,5 +158,17 @@
  ],
  "band_title": "Hungry yet?",
  "band_text": "Catch the truck around Kennesaw or bring Styles BBQ to your next event.",
- "custom": true
+ "custom": true,
+ "legal": {
+  "sells": true,
+  "map": "osm",
+  "platforms": [
+   "Goodfynd"
+  ],
+  "forms": [
+   "Catering request: event type, date, number of guests, location, food choices, your name, phone and notes.",
+   "Pickup order: the items you pick, your name, pickup time and notes."
+  ],
+  "storage": "The order cart and the truck's current spot (set by the owner) are saved in your browser's local storage so they survive a page refresh."
+ }
 }

@@ -2,11 +2,11 @@
  "slug": "georgia-auto-crew",
  "name": "Georgia Auto Crew",
  "theme": "auto",
- "eyebrow": "Used cars \u00b7 Paint & body \u00b7 Acworth, GA",
+ "eyebrow": "Used cars · Paint & body · Acworth, GA",
  "tagline": "Quality pre-owned cars at fair prices, with personal service, plus paint and collision repair on the same lot.",
  "highlights": [
   "Paint & body shop rated 4.9 on Google (37 reviews)",
-  "Buy \u00b7 Sell \u00b7 Trade",
+  "Buy · Sell · Trade",
   "Bells Ferry Rd, Acworth"
  ],
  "about_title": "Buy, sell and fix, all in one place",
@@ -101,7 +101,7 @@
    "label": "Services on one lot"
   }
  ],
- "badge": "4.9 \u2605 paint & body",
+ "badge": "4.9 ★ paint & body",
  "why": [
   "Buy, sell, trade and repair on one lot",
   "Honest quotes, often repair instead of replace",
@@ -151,5 +151,8 @@
   8,
   9,
   13
- ]
+ ],
+ "legal": {
+  "vehicles": true
+ }
 }

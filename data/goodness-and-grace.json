@@ -2,7 +2,7 @@
  "slug": "goodness-and-grace",
  "name": "Goodness & Grace",
  "theme": "bakery",
- "eyebrow": "Boutique bakes & bites \u00b7 Acworth, GA",
+ "eyebrow": "Boutique bakes & bites · Acworth, GA",
  "tagline": "Custom cakes, hand-decorated sugar cookies, cupcakes and banana bread. Discover the goodness, served with grace.",
  "highlights": [
   "100% recommend on Facebook (33 reviews)",
@@ -133,7 +133,7 @@
   },
   {
    "n": "100%",
-   "label": "Recommend us"
+   "label": "Recommend on Facebook"
   },
   {
    "n": "33",
@@ -177,5 +177,8 @@
   2,
   3,
   4
- ]
+ ],
+ "legal": {
+  "sells": true
+ }
 }

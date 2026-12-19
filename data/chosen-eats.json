@@ -2,10 +2,10 @@
  "slug": "chosen-eats",
  "name": "Chosen Eats",
  "theme": "food",
- "eyebrow": "Jamaican x Southern food truck \u00b7 Acworth, GA",
+ "eyebrow": "Jamaican x Southern food truck · Acworth, GA",
  "tagline": "Bringing the heat with Jamaican spices and Southern comfort. From jerk chicken to smoked jerk BBQ ribs, the best of both worlds.",
  "highlights": [
-  "Jerk chicken \u00b7 Oxtails \u00b7 Brisket",
+  "Jerk chicken · Oxtails · Brisket",
   "Food truck + catering",
   "Mild or spicy, pick your heat"
  ],
@@ -125,5 +125,9 @@
  ],
  "use": [
   1
- ]
+ ],
+ "legal": {
+  "sells": true,
+  "platforms": []
+ }
 }
