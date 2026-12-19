@@ -2,8 +2,8 @@
  "slug": "sewing-embroidery-acworth",
  "name": "Sewing & Embroidery Done Just For You",
  "theme": "retail",
- "eyebrow": "Sewing \u00b7 Alterations \u00b7 Embroidery \u00b7 Acworth, GA",
- "tagline": "Hems, zippers, repairs and custom embroidery, done by hand with care, right here in Acworth.",
+ "eyebrow": "Sewing · Alterations · Embroidery · Acworth, GA",
+ "tagline": "Hems, zippers, repairs and custom embroidery, done with care, right here in Acworth.",
  "highlights": [
   "Alterations & repairs",
   "Custom embroidery",
@@ -62,10 +62,6 @@
   {
    "n": "1",
    "label": "Text to get started"
-  },
-  {
-   "n": "100%",
-   "label": "Local to Acworth"
   }
  ],
  "faq": [

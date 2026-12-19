@@ -808,5 +808,17 @@
  ],
  "drop_title": "Topped fresh, one piece at a time",
  "drop_text": "Every pie is built to order. Pick a house favorite like the Night Life Pizza, or create your own with as many toppings as you want.",
- "custom": true
+ "custom": true,
+ "legal": {
+  "sells": true,
+  "map": "google",
+  "marketing": true,
+  "platforms": [
+   "Night Life Pizza's online ordering site (nightlifepizzakennesaw.com)"
+  ],
+  "forms": [
+   "Catering request: your name, phone, event date, group size and order notes.",
+   "Deals list: your phone number or email, only if you choose to join."
+  ]
+ }
 }

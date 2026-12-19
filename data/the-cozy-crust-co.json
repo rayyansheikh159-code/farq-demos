@@ -2,7 +2,7 @@
  "slug": "the-cozy-crust-co",
  "name": "The Cozy Crust Co.",
  "theme": "bakery",
- "eyebrow": "Home micro bakery \u00b7 Acworth, GA",
+ "eyebrow": "Home micro bakery · Acworth, GA",
  "tagline": "Rising dough and baking joy. Sourdough, yeast breads and cookies, made from scratch in small weekly batches.",
  "highlights": [
   "Pre-order weekly bread drops",
@@ -28,7 +28,7 @@
      "price": "$10"
     },
     {
-     "name": "Sourdough, Jalape\u00f1o Cheddar",
+     "name": "Sourdough, Jalapeño Cheddar",
      "price": "$12"
     },
     {
@@ -130,5 +130,12 @@
   }
  ],
  "band_title": "This week's bread drop",
- "band_text": "Grab your favorite loaf before orders close."
+ "band_text": "Grab your favorite loaf before orders close.",
+ "legal": {
+  "sells": true,
+  "cottage": true,
+  "platforms": [
+   "Homegrown (findhomegrown.com) for pre-orders"
+  ]
+ }
 }

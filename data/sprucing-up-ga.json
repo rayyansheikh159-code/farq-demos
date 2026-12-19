@@ -2,7 +2,7 @@
  "slug": "sprucing-up-ga",
  "name": "Sprucing Up GA",
  "theme": "home",
- "eyebrow": "Lawn care & property maintenance \u00b7 Kennesaw, GA",
+ "eyebrow": "Lawn care & property maintenance · Kennesaw, GA",
  "tagline": "We make your entire property shine. Mowing, yard maintenance and property enhancements for homes and businesses.",
  "highlights": [
   "4.7 on Google (35 reviews)",
@@ -169,5 +169,10 @@
   12,
   11,
   10
- ]
+ ],
+ "legal": {
+  "platforms": [
+   "Yardbook (estimate requests)"
+  ]
+ }
 }
