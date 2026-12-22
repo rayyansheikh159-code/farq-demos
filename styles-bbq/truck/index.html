@@ -2,100 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Truck location | Styles BBQ owner page</title>
+<title>Styles BBQ preview · Farq LLC</title>
+<link rel="icon" type="image/png" href="../img/logo-192.png">
+<meta name="theme-color" content="#120e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120e0c;--bg2:#1a1411;--bg3:#241b16;--bone:#efe2d0;--bone2:#c9b9a4;--mute:#8d7d6c;--gold:#d9a441;--gold2:#f0c46a;--ember:#e2572b;--line:rgba(239,226,208,.13);--green:#6fd07a}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--bone);font:600 17px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh}
-[hidden]{display:none!important}
-.demo{background:#000;color:#bfb2a2;font-size:12.5px;font-weight:500;text-align:center;padding:6px 14px}.demo b{color:var(--gold)}
-main{width:min(520px,100% - 32px);margin:0 auto;padding:26px 0 60px}
-a{color:var(--gold)}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;text-decoration:none}
-h1{font:800 34px/1.05 Fraunces,serif;letter-spacing:-.02em;margin:10px 0 6px}
-.sub{color:var(--bone2);font-weight:500}
-.now{margin:24px 0;padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--bg2)}
-.now .st{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--mute)}
-.now .st i{width:10px;height:10px;border-radius:50%;background:var(--mute)}
-.now.on{border-color:rgba(110,200,120,.5)}.now.on .st{color:#8fdb97}.now.on .st i{background:var(--green)}
-.now h2{font:600 26px/1.15 Fraunces,serif;margin-top:8px;overflow-wrap:anywhere}
-.now p{color:var(--bone2);font-weight:500;font-size:15px;margin-top:4px}
-label{display:block;font-size:14px;font-weight:700;color:var(--bone2);margin:18px 0 7px}
-input,select{width:100%;min-height:54px;padding:14px 16px;font:inherit;font-size:17px;color:inherit;border-radius:14px;border:1px solid var(--line);background:var(--bg2);outline:none;color-scheme:dark}
-input:focus,select:focus{border-color:var(--gold)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:14px;padding:14px 20px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
-.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.go{background:var(--green);color:#0c1a0e;margin-top:24px}
-.stop{background:transparent;border:1px solid rgba(226,87,43,.6);color:#ff9d7d}
-.btn[disabled]{opacity:.6}
-.msg{min-height:24px;margin-top:14px;font-size:15px;color:var(--bone2);font-weight:500}
-.msg.bad{color:#ff9d7d}
-.gps{display:flex;align-items:center;gap:12px;margin-top:18px;min-height:44px;font-size:15.5px}
-.gps input{width:24px;height:24px;min-height:0;accent-color:var(--gold);flex:none}
-.gps label{margin:0;font-size:15.5px;color:var(--bone)}
-.note{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--mute)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#120e0c;color:#efe2d0;font-family:"Manrope",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+main{max-width:460px}
+img{width:72px;height:72px;border-radius:50%;margin-bottom:24px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(28px,6vw,38px);line-height:1.15;margin-bottom:14px}
+p{color:#cbbba6;font-size:17px;line-height:1.55;margin-bottom:28px}
+a.btn{display:inline-block;background:#d9a441;color:#120e0c;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:16px}
+a.btn:focus-visible{outline:3px solid #f0c46a;outline-offset:3px}
+small{display:block;margin-top:28px;color:#8f7f6e;font-size:13px}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo preview</b> of the owner page. In this demo, updates show on this device only.</div>
 <main>
-  <a class="back" href="../#find">&larr; Back to the site</a>
-  <h1>Where's the truck?</h1>
-  <p class="sub">One tap when you park. One tap when you leave. Customers see it on the website right away.</p>
-
-  <div class="now" id="now" aria-live="polite">
-    <div class="st"><i></i><span id="st">Customers see: not serving</span></div>
-    <h2 id="pl">Not on the map</h2>
-    <p id="me"></p>
-  </div>
-
-  <form id="f" novalidate>
-    <label for="place">Where are you parked?</label>
-    <input id="place" placeholder="Example: KSU campus green" autocomplete="off" maxlength="80">
-    <label for="until">Serving until</label>
-    <select id="until">
-      <option value="">No end time</option>
-    </select>
-    <div class="gps"><input type="checkbox" id="gps" checked><label for="gps">Pin my exact spot on the map (uses this phone's GPS)</label></div>
-    <button class="btn go" id="go" type="submit">I'm here now</button>
-    <button class="btn stop" id="stop" type="button" hidden>Closed for today</button>
-    <p class="msg" id="msg" role="status"></p>
-  </form>
-
-  <p class="note">The website hides the spot on its own once your end time passes, or after 12 hours, so a forgotten update never sends anyone to an empty lot.</p>
+<img src="../img/logo-192.png" alt="Styles BBQ logo">
+<h1>This preview has ended</h1>
+<p>The Styles BBQ website preview is closed for now. Text Rayyan and he'll reopen it for you.</p>
+<a class="btn" href="sms:+17706572990">Text Rayyan: 770-657-2990</a>
+<small>Website preview by Farq LLC</small>
 </main>
-<script>
-{
-const $=s=>document.querySelector(s),KEY="stylesbbq.truck",MAXAGE=12*3600e3;
-const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-/* end-time choices: next 16 half hours */
-{const sel=$("#until"),d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()<30?30:60);
- for(let i=0;i<16;i++){const o=document.createElement("option");o.value=d.getTime();o.textContent=clock(d.getTime());sel.appendChild(o);d.setMinutes(d.getMinutes()+30)}}
-function read(){try{const t=JSON.parse(localStorage.getItem(KEY)||"null");if(!t||!t.on)return null;const n=Date.now();if(n-t.at>MAXAGE||(t.until&&n>t.until))return null;return t}catch(e){return null}}
-function save(t){localStorage.setItem(KEY,JSON.stringify(t))}
-function paint(){const t=read();$("#now").classList.toggle("on",!!t);$("#stop").hidden=!t;
-  $("#go").textContent=t?"Update my spot":"I'm here now";
-  if(!t){$("#st").textContent="Customers see: not serving";$("#pl").textContent="Not on the map";$("#me").textContent="";return}
-  $("#st").textContent="Customers see: serving right now";$("#pl").textContent=t.place||"Live location";
-  $("#me").textContent=(t.until?"Until "+clock(t.until)+". ":"")+(t.lat!=null?"Map pin is on. ":"No map pin. ")+"Updated "+clock(t.at)+"."}
-function say(m,bad){const e=$("#msg");e.textContent=m;e.classList.toggle("bad",!!bad)}
-function locate(){return new Promise(res=>{if(!$("#gps").checked||!navigator.geolocation)return res(null);
-  navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>res(false),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})})}
-$("#f").addEventListener("submit",async e=>{e.preventDefault();const place=$("#place").value.trim(),go=$("#go");
-  go.disabled=true;say("Finding your spot...");
-  const pos=await locate();go.disabled=false;
-  if(!pos&&!place){say("Type where you're parked, or allow location so the map can pin you.",true);$("#place").focus();return}
-  const t={on:true,place,until:+$("#until").value||null,at:Date.now()};if(pos){t.lat=pos.lat;t.lng=pos.lng}
-  save(t);paint();say(pos===false?"Posted without a map pin, because this phone didn't share its location.":"Posted. Customers can see it now.")});
-$("#stop").addEventListener("click",()=>{save({on:false,at:Date.now()});paint();say("Marked closed. The website now shows not serving.")});
-const cur=read();if(cur&&cur.place)$("#place").value=cur.place;
-paint();setInterval(paint,30000);
-}
-</script>
 </body>
 </html>
